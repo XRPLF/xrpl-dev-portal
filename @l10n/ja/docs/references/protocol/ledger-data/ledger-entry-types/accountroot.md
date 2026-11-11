@@ -31,7 +31,7 @@ labels:
 }
 ```
 
-## {% $frontmatter.seo.title %}フィールド
+## {% $frontmatter.seo.title %}フィールド {% #accountroot-fields %}
 
 [共通フィールド](../common-fields.md)に加えて、{% code-page-name /%}エントリには次のフィールドがあります。
 
