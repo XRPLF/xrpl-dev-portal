@@ -94,7 +94,7 @@ labels:
 
 {% admonition type="info" name="注記" %}以下のストリームは Clioおよび[レポートモード][]の`xrpld`サーバからは利用できません: `server`、`peer_status`、`consensus`。これらのストリームを要求すると、どちらも`reportingUnsupported`エラーを返します。 {% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.8.1" %}更新: rippled 1.8.1{% /badge %} {% badge href="https://github.com/XRPLF/clio/releases/tag/2.0.0" %}新規: Clio v2.0{% /badge %}{% /admonition %}
 
-### Bookオブジェクト
+### Bookオブジェクト {% #book-objects %}
 
 `books`配列が指定されている場合、この配列の各要素は、以下のフィールドを持つオブジェクトです。
 
