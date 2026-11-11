@@ -148,7 +148,7 @@ XRPは、XRPの「drop」数を表す整数を含む文字列として指定し�
 詳細は、[通貨フォーマット](currency-formats.md)を参照してください。
 
 
-## 時間の指定
+## 時間の指定 {% #specifying-time %}
 
 `xrpld`サーバとそのAPIでは、時間を符号なし整数で表します。この数値は、「Rippleエポック」である2000年1月1日（00:00 UTC）から経過した秒数を表しています。これは[UNIXエポック](http://en.wikipedia.org/wiki/Unix_time)と同様に機能しますが、RippleエポックはUNIXエポックより946684800秒遅れています。
 
