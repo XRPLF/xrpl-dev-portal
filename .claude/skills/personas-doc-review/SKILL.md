@@ -3,8 +3,7 @@ name: personas-doc-review
 description: Review an XRPL documentation page through the reader personas relevant to its type. Detects the doc's section (folder) and topic, fans out the matching persona subagents in parallel, then collates findings and suggested fixes for you to act on. Use when asked to review, audit, or get persona feedback on a docs page.
 argument-hint: "docs/path/to/page.md  (optional; defaults to the open/most-recent doc)"
 allowed-tools: Agent, Read, Grep, Glob
-model: "claude-opus-4-8[1m]"
-effort: xhigh
+effort: high
 ---
 
 # Personas Doc Review
