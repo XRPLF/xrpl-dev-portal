@@ -4,6 +4,7 @@ import { Link } from "../../../../shared/components/Link/Link";
 import { CloseIcon, ChevronIcon } from "../icons";
 import { xrpSymbolBlack, globeIcon, chevronDown, modeToggleIcon, searchIcon } from "../constants/icons";
 import { navItems } from "../constants/navigation";
+import { CopyEndpointButton } from "../components/CopyEndpointButton";
 import { MobileMenuContent, type MobileMenuKey } from "./MobileMenuContent";
 import { MOBILE_MENU_ID } from "../controls/HamburgerButton";
 
@@ -120,6 +121,7 @@ export function MobileMenu({ isOpen, onClose, onSearch }: MobileMenuProps) {
               )}
             </React.Fragment>
           ))}
+          <CopyEndpointButton className="bds-mobile-menu__accordion-header" />
         </div>
       </div>
 

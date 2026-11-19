@@ -2566,3 +2566,31 @@ html.dark .bds-lang-dropdown {
     transform: translateY(0);
   }
 }
+
+// Top-level "MCP Server" copy-endpoint button (desktop; mobile reuses the accordion header styles)
+.bds-navbar__item.bds-navbar__copy-endpoint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+}
+
+// Overlay the alternate label (invisible) so the button keeps the wider label's width
+.bds-navbar__copy-label {
+  display: inline-grid;
+
+  > span,
+  &::after {
+    grid-area: 1 / 1;
+  }
+
+  &::after {
+    content: attr(data-reserve);
+    visibility: hidden;
+  }
+}
+
+.bds-navbar__copy-icon {
+  flex-shrink: 0;
+}
