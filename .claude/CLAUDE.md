@@ -45,6 +45,15 @@ If the user agrees, apply the changes directly to the file and let the user deci
 
 Before editing, confirm the file is in the project's `.claude/` directory (committed to the repo), not the user-level `~/.claude/` directory. If the correction is more of a personal preference than a project rule, suggest writing it to auto memory instead.
 
+## Public Content
+
+This repo is public, so anyone can read everything in it: docs, blog posts, code samples, theme code, config, `.claude/` files, and commit messages, as well as PR descriptions and comments on GitHub. When writing any of them:
+
+- Only add information from public sources: this repo, published packages, public specs and vendor docs, changelogs, and public GitHub PRs and issues.
+- Never add anything from private sources, such as chat channels, direct messages, email, internal docs or tickets, vendor support conversations, or non-public roadmap statements.
+- Never add personal or account details: emails, internal IDs (such as build, project, or org IDs), tokens, keys, or environment values, even if they appear in a log or the user shares them. Placeholder or testnet example values in docs and code samples are fine. Only name people where the content is meant to, such as a blog post byline.
+- If a finding is only supported by a private source, tell the user and leave it out until it can be confirmed publicly, for example by reproducing it or citing a public changelog entry.
+
 ## Token Efficiency
 
 If the conversation has accumulated significant context (~50+ exchange pairs, or you've worked through several distinct subtasks) AND the user moves to a new topic that doesn't depend on prior history, suggest cleaning up context:

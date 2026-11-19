@@ -7,6 +7,10 @@
     "xrpl.org": {
       "type": "http",
       "url": "https://xrpl.org/mcp"
+    },
+    "redocly": {
+      "type": "http",
+      "url": "https://redocly.com/mcp"
     }
   }
 }
