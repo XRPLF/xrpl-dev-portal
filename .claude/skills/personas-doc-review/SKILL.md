@@ -8,7 +8,7 @@ effort: high
 
 # Personas Doc Review
 
-This skill reviews a single XRPL documentation page by fanning out the **reader personas** (subagents in `.claude/agents/`) that are relevant to that page, then collating their findings into one report. It **does not** edit the doc — it reports and waits for you to decide.
+This skill reviews a single XRPL documentation page by fanning out the **reader personas** (subagents in `.claude/agents/personas/`) that are relevant to that page, then collating their findings into one report. It **does not** edit the doc — it reports and waits for you to decide.
 
 The personas are: `business-evaluator`, `founder-explorer`, `newcomer`, `software-engineer`, `infrastructure-architect`, `defi-builder`, `fintech-builder`, `rwa-builder`.
 
