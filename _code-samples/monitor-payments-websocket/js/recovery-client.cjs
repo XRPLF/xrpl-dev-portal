@@ -23,12 +23,13 @@ function coversLedgerRange(completeLedgers, from, to) {
 }
 
 class WebSocketRecoveryClient {
-  constructor({ socket, networkId, onTransaction, onDisconnect, timeoutMs = 10000 }) {
+  constructor({ socket, networkId, onTransaction, onDisconnect, onError = () => {}, timeoutMs = 10000 }) {
     if (!Number.isSafeInteger(networkId) || networkId < 0) throw new Error('expected network ID is required')
     this.socket = socket
     this.networkId = networkId
     this.onTransaction = onTransaction
     this.onDisconnect = onDisconnect
+    this.onError = onError
     this.timeoutMs = timeoutMs
     this.pending = new Map()
     this.nextId = 1
@@ -51,9 +52,12 @@ class WebSocketRecoveryClient {
 
   handleMessage(event) {
     let message
-    try { message = JSON.parse(event.data) } catch { this.socket.close(); return }
+    try {
+      message = JSON.parse(event.data)
+      if (!message || typeof message !== 'object' || Array.isArray(message)) throw new Error('invalid XRPL message')
+    } catch (error) { this.onError(error); this.socket.close(); return }
     if (message.type === 'transaction') {
-      Promise.resolve(this.onTransaction(message)).catch(() => this.socket.close())
+      Promise.resolve().then(() => this.onTransaction(message)).catch((error) => { this.onError(error); this.socket.close() })
       return
     }
     const request = this.pending.get(message.id)

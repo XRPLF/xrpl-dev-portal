@@ -470,6 +470,24 @@ $("#tx_read").click((event) => {
 })
 </script>
 
+## Recover payments after a disconnect
+
+A new subscription only reports future notifications. If the connection drops, use `account_tx` to check the validated history that may have been missed. The [JavaScript recovery example](https://github.com/XRPLF/xrpl-dev-portal/tree/master/_code-samples/monitor-payments-websocket/js) demonstrates this with a local SQLite database and a reconnecting WebSocket client. It is an instructional example, not a complete payment processor.
+
+After connecting, the example subscribes first and buffers notifications while it reads history. It fixes the replay end at the server's latest validated ledger, checks that the server reports the whole range as available, then requests every `account_tx` page from the saved checkpoint through that fixed end. It stores successful incoming Payment observations by transaction hash, using `meta.delivered_amount`. It advances the checkpoint only after the entire range has been processed, then drains the buffer. On restart, it replays the checkpoint ledger as well: hash deduplication makes that overlap safe, including for multiple payments in one ledger. Do not use the last transaction returned in a page as the checkpoint: transactions within a page are not necessarily ordered.
+
+If history is missing or the delivered amount is unavailable, the example stops with an error instead of advancing the replay checkpoint. A lost connection is retried; replay starts again from the saved checkpoint. The initial checkpoint must be a ledger through which your own application has already accounted for payments. Choosing a later checkpoint without that evidence can miss earlier payments.
+
+Run the example from the sample's JavaScript directory using Node.js 22.13 or later:
+
+```sh
+node monitor-recovery.cjs <websocket-url> <receiving-address> <network-id> <initial-ledger> <sqlite-file>
+```
+
+Supply an explicit server and address. The database is bound to the address and endpoint identifier supplied at creation; using a different endpoint requires a new database or an explicit migration. Secure WebSocket (`wss://`) is required for remote endpoints; local `ws://` is allowed. The example never asks for a seed, signs a transaction, or sends a payment. Stop it with Ctrl+C. The sample's README explains how to run its tests.
+
+The sample only records observations. It does not credit customer balances, handle other transaction types that can deliver value, or establish that a self-payment is an external deposit. A real application must separately design durable crediting, network and server trust, asset support, monitoring, and error recovery. The server's network ID alone does not uniquely identify every private network, and a server's stated history coverage is not independent proof that the server is trustworthy.
+
 ## Next Steps
 
 - [Look Up Transaction Results](../../../concepts/transactions/finality-of-results/look-up-transaction-results.md) to see exactly what a transaction did, and build your software to react appropriately.
