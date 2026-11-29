@@ -27,7 +27,7 @@ XRPL_STANDALONE_URL=ws://127.0.0.1:16007 node --test recovery-standalone.test.cj
 The endpoint must be a locally operated standalone `rippled` server with no peers. Do not use a public endpoint for this check.
 
 An additional local test against standalone `rippled` 3.4.1 used disposable test accounts and recovered a payment validated while the monitor was disconnected.
-An opt-in integration test exercises pagination, multiple same-ledger payments, a process killed during replay, and an actual stream/history overlap against a locally operated standalone `rippled` server. The test creates disposable accounts and payments on that server's isolated ledger. It requires the repository's `xrpl` dependency and an explicitly started standalone server; never use a public network or a real wallet:
+An opt-in integration test exercises pagination, multiple same-ledger payments, a process killed during replay, and an actual stream/history overlap against a locally operated standalone `rippled` server. The test creates disposable accounts and payments on that server's isolated ledger. It requires the repository's `xrpl` dependency and an explicitly started standalone server; never use a public network or a real wallet. From a fresh checkout, first run `npm ci` at the repository root, then return to this sample directory:
 
 ```sh
 XRPL_STANDALONE_MUTATING_TESTS=1 XRPL_STANDALONE_URL=ws://127.0.0.1:6006 node --test recovery-real-integration.test.cjs

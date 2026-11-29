@@ -21,7 +21,7 @@ function parseOptions(args) {
 }
 
 // Resolves on a dropped connection and rejects on data or processing errors.
-async function runSession({ endpoint, account, networkId, store, WebSocketClass = WebSocket, signal }) {
+async function runSession({ endpoint, account, networkId, store, WebSocketClass = WebSocket, signal, connectTimeoutMs = 10000 }) {
   if (signal?.aborted) return
   const socket = new WebSocketClass(endpoint)
   let monitor
@@ -29,6 +29,7 @@ async function runSession({ endpoint, account, networkId, store, WebSocketClass 
   let settle
   const ended = new Promise(resolve => { settle = resolve })
   const closeSocket = () => { try { socket.close() } catch { /* socket may already be closed */ } }
+  const connectTimer = setTimeout(() => { closeSocket(); settle() }, connectTimeoutMs)
   const onAbort = () => { closeSocket(); settle() }
   signal?.addEventListener('abort', onAbort, { once: true })
   socket.addEventListener('close', () => settle(), { once: true })
@@ -38,6 +39,7 @@ async function runSession({ endpoint, account, networkId, store, WebSocketClass 
       new Promise(resolve => socket.addEventListener('open', () => resolve(true), { once: true })),
       ended.then(() => false),
     ])
+    clearTimeout(connectTimer)
     if (!opened || signal?.aborted) return
     const client = new WebSocketRecoveryClient({ socket, networkId,
       onTransaction: event => monitor.receive(event),
@@ -54,6 +56,7 @@ async function runSession({ endpoint, account, networkId, store, WebSocketClass 
     }
     if (terminalError) throw terminalError
   } finally {
+    clearTimeout(connectTimer)
     signal?.removeEventListener('abort', onAbort)
     closeSocket()
   }
