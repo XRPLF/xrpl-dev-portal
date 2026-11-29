@@ -484,7 +484,7 @@ Run the example from the sample's JavaScript directory using Node.js 22.13 or la
 node monitor-recovery.cjs <websocket-url> <receiving-address> <network-id> <initial-ledger> <sqlite-file>
 ```
 
-Supply an explicit server and address. The database is bound to the address and endpoint identifier supplied at creation; using a different endpoint requires a new database or an explicit migration. Secure WebSocket (`wss://`) is required for remote endpoints; local `ws://` is allowed. The example never asks for a seed, signs a transaction, or sends a payment. Stop it with Ctrl+C. The sample's README explains how to run its tests.
+Supply an explicit server and address. The database is bound to the address and endpoint identifier supplied at creation; using a different endpoint requires a new database or an explicit migration. Secure WebSocket (`wss://`) is required for remote endpoints; local `ws://` is allowed. The example never asks for a seed, signs a transaction, or sends a payment. Stop it with Ctrl+C. The sample's `RECOVERY-DRAFT.md` explains how to run its tests.
 
 The sample only records observations. It does not credit customer balances, handle other transaction types that can deliver value, or establish that a self-payment is an external deposit. A real application must separately design durable crediting, network and server trust, asset support, monitoring, and error recovery. The server's network ID alone does not uniquely identify every private network, and a server's stated history coverage is not independent proof that the server is trustworthy.
 

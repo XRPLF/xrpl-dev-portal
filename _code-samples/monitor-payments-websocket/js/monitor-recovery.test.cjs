@@ -34,6 +34,17 @@ test('session replays a missed payment and stops on disconnect', async () => {
   } finally { store.close() }
 })
 
+test('a connection that never opens times out so the caller can retry', async () => {
+  let socket
+  class StalledSocket extends EventTarget {
+    constructor() { super(); socket = this }
+    close() { this.closed = true }
+  }
+  await runSession({ endpoint: 'ws://localhost', account: 'receiver', networkId: 0,
+    store: {}, WebSocketClass: StalledSocket, connectTimeoutMs: 10 })
+  assert.equal(socket.closed, true)
+})
+
 test('socket handler reports malformed messages and processing exceptions', async () => {
   const { WebSocketRecoveryClient } = require('./recovery-client.cjs')
   class Socket extends EventTarget { close() { this.closed = true } }
