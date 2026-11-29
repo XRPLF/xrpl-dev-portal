@@ -26,12 +26,19 @@ XRPL_STANDALONE_URL=ws://127.0.0.1:16007 node --test recovery-standalone.test.cj
 
 The endpoint must be a locally operated standalone `rippled` server with no peers. Do not use a public endpoint for this check.
 
-An additional local test against standalone `rippled` 3.4.1 used disposable test accounts and recovered a payment validated while the monitor was disconnected. Pagination, live-buffer overlap and interruption during pagination have not yet been tested end to end against a real server.
+An additional local test against standalone `rippled` 3.4.1 used disposable test accounts and recovered a payment validated while the monitor was disconnected.
+An opt-in integration test exercises pagination, multiple same-ledger payments, a process killed during replay, and an actual stream/history overlap against a locally operated standalone `rippled` server. The test creates disposable accounts and payments on that server's isolated ledger. It requires the repository's `xrpl` dependency and an explicitly started standalone server; never use a public network or a real wallet:
+
+```sh
+XRPL_STANDALONE_MUTATING_TESTS=1 XRPL_STANDALONE_URL=ws://127.0.0.1:6006 node --test recovery-real-integration.test.cjs
+```
+
+With standalone `rippled` 3.4.1, the test verified 25 payments in one ledger across three replay pages, recovery after the replay process was forcibly stopped following its first page, and deduplication of a real subscription notification also returned in history. It verifies the test scenario, not all deployments, network failure modes, or payment types.
 
 ## Open work and review questions
 
 - Review whether the reconnecting client and tutorial text are clear and appropriately scoped.
-- Exercise pagination, same-ledger payments, live-buffer overlap, and restart recovery against standalone `rippled`.
+- Extend integration coverage beyond the tested standalone server version and test-ledger scenarios.
 - Review server trust, network identity, asset handling, storage failures, and operational limits before considering production use. A network ID alone does not uniquely identify every private network.
 - The SQLite store atomically records an observation and its transaction hash; it does not make an external credit atomic or guarantee exactly-once processing by a separate system. Applications must define their own accounting and durable delivery boundaries.
 - A self-payment can have the monitored account as both source and destination; it must not automatically be treated as an external deposit.
