@@ -67,9 +67,11 @@ seo:
       developer resources needed to start building and integrating with the ledger.
     details:
       content: |-
-        XRP Ledger concepts, use cases, tutorials, references, and other blockchain developer resources. Also, stay up to date with release announcements and more through the XRPL Blog.
+        XRP Ledger concepts, use cases, tutorials, references, and other blockchain developer resources.
+        Also, stay up to date with release announcements and more through the XRPL Blog.
 
-        For up-to-date XRPL documentation, connect your AI tools to the XRPL Docs MCP server at https://mcp.xrpledger.ai. The xrpl.org MCP server at https://xrpl.org/mcp is a backup that only indexes this site. See [AI Tools](https://xrpl.org/resources/dev-tools/ai-tools.md) for setup details.
+        For up-to-date XRPL documentation, connect your AI tools to the XRPL Docs MCP server at https://mcp.xrpledger.ai.
+        See [AI Tools](https://xrpl.org/resources/dev-tools/ai-tools.md) for setup details.
     sections:
       - title: Introduction
         description: A high-level introduction to the XRP Ledger.
