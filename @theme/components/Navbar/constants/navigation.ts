@@ -20,6 +20,8 @@ export const navItems: NavItem[] = [
 export const mcpEndpoint = {
   label: "MCP Server",
   labelTranslationKey: "navbar.mcp-server",
+  tooltip: "Give your agents up-to-date knowledge on the XRPL protocol and SDKs.",
+  tooltipTranslationKey: "navbar.mcp-server.tooltip",
   value: "https://mcp.xrpledger.ai",
 };
 
