@@ -1,6 +1,19 @@
 {
   "tutorials": [
     {
+      "path": "/docs/tutorials/tokens/fungible-tokens/delete-a-trust-line/",
+      "title": "Delete a Trust Line",
+      "description": "Reset your side of a trust line to its default state so that it no longer costs a reserve and, if possible, is deleted.",
+      "lastModified": "2026-12-01T00:00:00.000Z",
+      "category": "tokens",
+      "labels": [
+        "Tokens"
+      ],
+      "languages": [
+        "javascript"
+      ]
+    },
+    {
       "path": "/docs/tutorials/defi/dex/add-assets-to-amm-in-javascript/",
       "title": "Add Assets to an AMM in JavaScript",
       "description": "Deposit assets into an existing Automated Market Maker (AMM), vote on its trading fee, and redeem LP tokens using JavaScript.",
