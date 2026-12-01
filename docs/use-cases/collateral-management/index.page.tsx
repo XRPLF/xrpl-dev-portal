@@ -18,7 +18,7 @@ export const frontmatter = {
 };
 
 // TODO: Placeholder hrefs pending final URLs from PM.
-const GET_STARTED_HREF = '#';
+const GET_STARTED_HREF = 'https://xrpl-sample-confidential-atomic-swa-gules.vercel.app/';
 const EXPLORE_DOCS_HREF = '#';
 const START_BUILDING_HREF = 'https://xrpl-sample-confidential-atomic-swa-gules.vercel.app/';
 const CUSTODIAN_ONBOARDING_HREF = '#'; // Custodian onboarding guide in progress.
@@ -38,12 +38,12 @@ export default function CollateralManagement() {
           'Trillions in institutional fund assets sit trapped in settlement delays and static buffers. XRPL enables authorized institutions to issue, distribute, and mobilize tokenized assets through atomic, private settlement with sub-5-second finality, 24/7. One stack, one integration, no smart contracts.'
         )}
         primaryCta={{
-          label: translate('Get Started'),
+          label: translate('Try Guided Demo'),
           href: GET_STARTED_HREF,
         }}
         secondaryCta={{
-          label: translate('Explore the Docs'),
-          href: EXPLORE_DOCS_HREF,
+          label: translate('Custodian Onboarding'),
+          href: CUSTODIAN_ONBOARDING_HREF,
         }}
         media={{
           src: require('../../../static/img/bds-2026/use-cases-tokenization-hero-media.jpg'),
