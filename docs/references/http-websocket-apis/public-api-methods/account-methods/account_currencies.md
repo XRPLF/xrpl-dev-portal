@@ -59,6 +59,8 @@ The request includes the following parameters:
 | `account`      | String - [Address][] | Yes       | Look up currencies this account can send or receive. {% badge href="https://github.com/XRPLF/rippled/releases/tag/1.11.0" %}Updated in: rippled 1.11.0{% /badge %} |
 | `ledger_hash`  | String               | No        | The unique hash of the ledger version to use. (See [Specifying Ledgers][]) |
 | `ledger_index` | Number or String     | No        | The [ledger index][] of the ledger to use, or a shortcut string to choose a ledger automatically. (See [Specifying Ledgers][]) |
+| `limit`        | Number               | No        | The maximum number of entries to examine in one response from the account's owner directory. This counts every entry the account owns, so a response can list anywhere from zero to `limit` currencies. Must be within the inclusive range 10 to 10,000, and the default is 10,000. Positive values outside this range are replaced with the closest valid option, except on admin connections where the range isn't enforced. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %} |
+| `marker`       | [Marker][]           | No        | Value from a previous paginated response, used to resume retrieving data where that response left off. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %} |
 
 The following fields are deprecated and should not be provided: `account_index`, `strict`.
 
@@ -161,16 +163,24 @@ The response follows the [standard format][], with a successful result containin
 |:---------------------|:---------------------------|:-------------------------|
 | `ledger_hash`        | String - [Hash][]          | (May be omitted) The identifying hash of the ledger version used to retrieve this data, as hex. |
 | `ledger_index`       | Integer - [Ledger Index][] | The ledger index of the ledger version used to retrieve this data. |
+| `limit`              | Number                     | (May be omitted) The `limit` that was applied to this response. Only included if the response also has a `marker`. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %} |
+| `marker`             | [Marker][]                 | (May be omitted) A server-defined value that marks where the next page of results starts. Pass it as the marker in your next request to retrieve that page. Omitted when there are no more pages. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %} |
 | `receive_currencies` | Array of Strings           | Array of [Currency Code][]s for currencies that this account can receive. |
 | `send_currencies`    | Array of Strings           | Array of [Currency Code][]s for currencies that this account can send. |
 | `validated`          | Boolean                    | If `true`, this data comes from a validated ledger. |
+
+### Paginating Results
+
+If the account owns more entries than the `limit`, the response includes a `marker`. To get the next page, pass the `marker` back unchanged in your next request and repeat until a response has no `marker`. Each page lists only the currencies from the entries it examined, so the same currency can appear on more than one page. Merge the pages to get the full list.
+
+To keep the pages consistent, use the same validated ledger for every request by passing its `ledger_index` or `ledger_hash` each time. If you use the `current` or `validated` shortcuts, the ledger can change between pages. A page might then skip entries that were added since the previous one, and a `marker` whose entry has since been deleted returns an `invalidParams` error. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %}
 
 {% admonition type="info" name="Note" %}The currencies that an account can send or receive are defined based on a check of its trust lines. If an account has a trust line for a currency and enough room to increase its balance, it can receive that currency. If the trust line's balance can go down, the account can send that currency. This method _doesn't_ check whether the trust line is [frozen](../../../../concepts/tokens/fungible-tokens/freezes.md) or authorized.{% /admonition %}
 
 ## Possible Errors
 
 * Any of the [universal error types][].
-* `invalidParams` - One or more fields are specified incorrectly, or one or more required fields are missing.
+* `invalidParams` - One or more fields are specified incorrectly, or one or more required fields are missing. This includes a `limit` of 0 or one that isn't a number, and a `marker` that isn't valid or whose entry has been deleted from the ledger. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}Updated in: xrpld 3.5.0{% /badge %}
 * `actNotFound` - The address specified in the `account` field of the request does not correspond to an account in the ledger.
 * `lgrNotFound` - The ledger specified by the `ledger_hash` or `ledger_index` does not exist, or it does exist but the server does not have it.
 
