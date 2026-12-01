@@ -171,9 +171,9 @@ The response follows the [standard format][], with a successful result containin
 
 ### Paginating Results
 
-If the account owns more entries than the `limit`, the response includes a `marker`. To get the next page, pass the `marker` back unchanged in your next request and repeat until a response has no `marker`. Each page lists only the currencies from the entries it examined, so the same currency can appear on more than one page. Merge the pages to get the full list.
+If the account owns more entries than the `limit`, the response includes a `marker`. To get the next page, pass the `marker` back unchanged in your next request and repeat until a response has no `marker`. Each page lists only the currencies from the entries it examined, so the same currency can appear on more than one page. Merge the pages to get the full list. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %}
 
-To keep the pages consistent, use the same validated ledger for every request by passing its `ledger_index` or `ledger_hash` each time. If you use the `current` or `validated` shortcuts, the ledger can change between pages. A page might then skip entries that were added since the previous one, and a `marker` whose entry has since been deleted returns an `invalidParams` error. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %}
+To keep the pages consistent, specify the same validated ledger in every request, using its `ledger_index` or `ledger_hash`. If you don't specify a ledger, or you use a shortcut such as `validated` or `current` (see [Specifying Ledgers][]), each request can use a newer ledger. A page might then skip entries that were added since the previous one. A `marker` whose entry has since been deleted returns an `invalidParams` error.
 
 {% admonition type="info" name="Note" %}The currencies that an account can send or receive are defined based on a check of its trust lines. If an account has a trust line for a currency and enough room to increase its balance, it can receive that currency. If the trust line's balance can go down, the account can send that currency. This method _doesn't_ check whether the trust line is [frozen](../../../../concepts/tokens/fungible-tokens/freezes.md) or authorized.{% /admonition %}
 
