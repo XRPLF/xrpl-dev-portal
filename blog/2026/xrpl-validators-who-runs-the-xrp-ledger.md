@@ -1,6 +1,6 @@
 ---
 category: 2026
-date: "2026-12-01"
+date: "2026-12-02"
 template: '../../@theme/templates/blogpost'
 seo:
     description: Learn who runs XRPL validators, what they do, why they earn no direct reward, and why that matters for institutions.
