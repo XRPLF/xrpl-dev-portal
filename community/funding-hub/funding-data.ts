@@ -199,7 +199,7 @@ export const FUNDING_ORGANIZATIONS: readonly FundingOrganization[] = [
     // Ripple publishes no RippleX logo for light backgrounds; this is the
     // Ripple logo exactly as the ripple.com header shows it (2026-10-02).
     logo: require("../../static/img/logos/ripple-color.svg"),
-    showNameWithLogo: true,
+    showNameWithLogo: false,
     programGroups: [
       {
         heading: "University Blockchain Research Initiative (UBRI)",
@@ -221,14 +221,15 @@ export const FUNDING_ORGANIZATIONS: readonly FundingOrganization[] = [
       {
         heading: "RippleX Ecosystem Growth Programs",
         links: [
-          { programId: "ripplex-ecosystem-programs" },
-          { programId: "fintech-program", label: "FinTech Program" },
+          { programId: "xrpl-grants",
+            label: "XRPL Grants",
+          },
         ],
       },
       {
         // Partner-run accelerators, listed here only rather than as program
         // cards. Tenity publishes one SFIIP page per cohort year; update it.
-        heading: "Accelerator Program partners",
+        heading: "Accelerator Program Partners",
         links: [
           {
             name: "Hong Kong Financial Innovation Program (HFIP)",
@@ -388,9 +389,9 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
     url: "https://ripple.com/legal/bug-bounty/",
   },
   {
-    // Ripple's single intake for its ecosystem programs, including grants.
-    id: "ripplex-ecosystem-programs",
-    name: "RippleX Ecosystem Programs",
+    // XRPL Grants intake for ecosystem programs.
+    id: "xrpl-grants",
+    name: "XRPL Grants",
     organizationId: "ripplex",
     type: "Incentives and support",
     summary:
@@ -398,19 +399,5 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
     personas: ["founder", "business", "developer"],
     stage: "launch",
     url: "https://xrplgrants.org/",
-  },
-  {
-    // Announced February 2026 with no program page yet; the announcement is
-    // a placeholder until Ripple publishes one.
-    id: "fintech-program",
-    name: "FinTech Program",
-    organizationId: "ripplex",
-    type: "FinTech program",
-    summary:
-      "Ripple's program for startups building institutional-grade financial apps. Launching soon.",
-    personas: ["business", "founder"],
-    stage: "grow",
-    url: "https://ripple.com/insights/supporting-innovation-on-the-xrp-ledger/",
-    ctaLabel: "Read the Announcement",
   },
 ];
