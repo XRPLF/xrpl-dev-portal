@@ -12,7 +12,7 @@ The template below shows the full structure a tutorial should follow. HTML comme
 
 If the tutorial doesn't already link to a specific code sample, prompt the user for which code samples to use.
 
-After adding, moving, retitling, or re-describing a tutorial, start the dev server (`npm start`) so the `tutorial-metadata` plugin regenerates `@theme/data/tutorials-metadata.json`, and include that file in the change. The Tutorials landing page's `.md` version reads it; see Tutorials Landing in `resources/contribute-documentation/markdoc-tags.md`.
+The Tutorials landing page (`docs/tutorials/index.page.tsx`) lists tutorials automatically. The `tutorial-metadata` plugin collects every tutorial under the Tutorials section of `sidebars.yaml`, with its title, description, last change, topic, labels, and languages, so adding a tutorial to the sidebar adds it to the page. `docs/tutorials/sections.config.ts` renames a topic, adds a description, pins tutorials to the front of a topic, and lists community sample apps.
 
 ---
 

@@ -1,40 +1,14 @@
 // @ts-check
-// Languages per tutorial page, read on the tutorials landing page as
-// `usePageSharedData('tutorial-languages')`.
+// Detect the programming languages a tutorial has code for. Used by the
+// per-tutorial loader in plugin.js for the language icons and filter on the
+// tutorials landing page.
 //
 // Detection methods (in priority order):
 // 1. Tab labels in the markdown (for multi-language tutorials)
 // 2. Filename patterns like "-js.md", "-py.md" (for single-language tutorials)
 // 3. Title containing language name (for single-language tutorials)
 
-import { createEntityLoader } from '@redocly/framework/plugin'
-
-import { attachTo } from './blog-posts.js'
 import { isNode, visit } from './markdoc-text.js'
-
-const SHARED_DATA_KEY = 'tutorial-languages'
-const ROUTES = ['/docs/tutorials', '/ja/docs/tutorials', '/es-es/docs/tutorials']
-
-export const tutorialLanguagesLoader = createEntityLoader('xrpl:tutorial-languages', async (ctx) => {
-  /** @type {Record<string, string[]>} */
-  const languagesByUrl = {}
-  for (const { path, key } of ctx.args.tutorials) {
-    const { languages } = await ctx.entities.load(key)
-    if (languages.length > 0) {
-      languagesByUrl['/' + path.replace(/\.md$/, '/')] = languages
-    }
-  }
-  return { value: languagesByUrl }
-})
-
-/** `tutorials`: the tutorial files and the keys of their per-file entities. */
-export function tutorialLanguages(ctx, tutorials) {
-  const ref = tutorialLanguagesLoader.withArgs(
-    { tutorials: tutorials.map(({ path, key }) => ({ path, key })) },
-    { stableKey: 'xrpl:tutorial-languages' },
-  )
-  return { entities: [ref], attach: attachTo(ctx, ROUTES, SHARED_DATA_KEY, ref) }
-}
 
 /**
  * Extract language names from tab labels in the markdown AST
@@ -151,6 +125,9 @@ export function detectLanguageFromPathAndTitle(relativePath, title) {
   }
   if (titleLower.includes('php')) {
     return 'php'
+  }
+  if (titleLower.includes('http') || titleLower.includes('websocket')) {
+    return 'http'
   }
 
   return null
