@@ -2,51 +2,155 @@
 // Tutorial metadata with last-modified dates (git, the same as "Last updated"), read on
 // the tutorials landing page as `usePageSharedData('tutorial-metadata')`.
 // Only tutorials that appear in the sidebar navigation (sidebars.yaml) are included.
+// The same data is written to @theme/data/tutorials-metadata.json for the landing
+// tag's renderForLlms, which runs at build time without access to shared data.
 
+import { join } from 'node:path';
 import { createEntityLoader } from '@redocly/framework/plugin';
 
 import { attachTo } from './blog-posts.js';
 
 const SHARED_DATA_KEY = 'tutorial-metadata';
+const LANDING_PAGE = 'docs/tutorials/index.md';
 const ROUTES = ['/docs/tutorials', '/ja/docs/tutorials', '/es-es/docs/tutorials'];
+const SNAPSHOT_PATH = '@theme/data/tutorials-metadata.json';
+
+/**
+ * @typedef {object} Tutorial
+ * @property {string} path URL path, such as /docs/tutorials/payments/send-xrp/
+ * @property {string} title
+ * @property {string} description From the page's seo.description frontmatter
+ * @property {string} lastModified ISO date of the last git commit to the page
+ * @property {string} category Id of the sidebar group the page sits in
+ * @property {string[]} labels Topic labels from the page's frontmatter, matched by the landing page's search
+ * @property {string[]} languages Language keys the page has code for, see tutorial-languages.js
+ */
+
+/**
+ * @typedef {object} TutorialFile A tutorial listed in the sidebar
+ * @property {string} path Content-relative path of the file
+ * @property {string} slug Route slug of the page
+ * @property {string} key Key of the page's per-file entity, see tutorialLoader in plugin.js
+ * @property {string} category
+ * @property {string} description
+ * @property {string[]} labels
+ */
+
+/**
+ * @typedef {object} TranslatedFile A locale's own copy of a tutorial
+ * @property {string} locale
+ * @property {string} slug Route slug of the English page, the key the landing page looks up
+ * @property {string} key Key of the translated file's per-file entity
+ * @property {string} description
+ */
 
 export const tutorialMetadataLoader = createEntityLoader('xrpl:tutorial-metadata', async (ctx) => {
-  const { tutorials: files, categories } = ctx.args;
-  /** @type {Array<{path: string, title: string, description: string, lastModified: string, category: string}>} */
+  const { tutorials: files, categories, locales, translated } = ctx.args;
+  /** @type {Tutorial[]} */
   const tutorials = [];
 
-  for (const { path, key, category, description } of files) {
-    const { title, lastModified } = await ctx.entities.load(key);
+  for (const { slug, key, category, description, labels } of files) {
+    const { title, languages, lastModified } = await ctx.entities.load(key);
     if (!lastModified || !title) continue;
     tutorials.push({
-      path: '/' + path.replace(/\/index\.md$/, '/').replace(/\.md$/, '/'),
+      path: toUrlPath(slug),
       title,
       description,
       lastModified,
       category,
+      labels,
+      languages,
     });
   }
 
+  // Newest first, for the landing page's What's New row
   tutorials.sort((a, b) => new Date(b.lastModified).getTime() - new Date(a.lastModified).getTime());
-  return { value: { tutorials, categories } };
+
+  // Translated title and description per locale, keyed by the English URL path
+  /** @type {Record<string, Record<string, {title: string, description: string}>>} */
+  const translations = Object.fromEntries(locales.map((locale) => [locale, {}]));
+  for (const { locale, slug, key, description } of translated) {
+    const { title } = await ctx.entities.load(key);
+    if (!title) continue;
+    translations[locale][toUrlPath(slug)] = { title, description };
+  }
+
+  const value = { tutorials, categories, translations };
+  await writeSnapshot(ctx, join(ctx.contentDir, SNAPSHOT_PATH), value);
+  return { value };
 });
 
-/** `tutorials`: the tutorial files and the keys of their per-file entities. */
+/**
+ * `tutorials`: every tutorial file, translations included, with the key of its
+ * per-file entity. Only files listed in the sidebar become tutorials; a locale's
+ * file for one of them becomes a translation.
+ */
 export async function tutorialMetadata(ctx, tutorials) {
   const { pageCategory, categories } = extractSidebarData(await ctx.io.readFile('sidebars.yaml'));
-  const listed = tutorials
-    .filter(({ path }) => pageCategory.has(path))
-    .map(({ path, key, frontmatter }) => ({
+  const { localeContext } = ctx;
+
+  /** @type {TutorialFile[]} */
+  const listed = [];
+  /** @type {Map<string, TutorialFile>} */
+  const byPath = new Map();
+  for (const { path, key, frontmatter } of tutorials) {
+    if (localeContext.isL10nPath(path) || !pageCategory.has(path)) continue;
+    const slug = ctx.routes.byFilePath(path)?.slug ?? defaultSlug(path);
+    const tutorial = {
       path,
+      slug,
       key,
       category: pageCategory.get(path),
       description: frontmatter?.seo?.description || '',
-    }));
+      labels: Array.isArray(frontmatter?.labels) ? frontmatter.labels.map(String) : [],
+    };
+    listed.push(tutorial);
+    byPath.set(path, tutorial);
+  }
+
+  // A locale with no file of its own serves the English page at its own URL,
+  // so only a file under @l10n counts as a translation.
+  /** @type {TranslatedFile[]} */
+  const translated = [];
+  for (const { path, key, frontmatter } of tutorials) {
+    if (!localeContext.isL10nPath(path)) continue;
+    const { locale, canonicalPath } = localeContext.splitLocaleFromPath(path);
+    const tutorial = byPath.get(canonicalPath);
+    if (!tutorial) continue;
+    translated.push({ locale, slug: tutorial.slug, key, description: frontmatter?.seo?.description || '' });
+  }
+
   const ref = tutorialMetadataLoader.withArgs(
-    { tutorials: listed, categories },
+    { tutorials: listed, categories, locales: localeContext.locales, translated },
     { stableKey: 'xrpl:tutorial-metadata' },
   );
   return { entities: [ref], attach: attachTo(ctx, ROUTES, SHARED_DATA_KEY, ref) };
+}
+
+/** Route slug to the URL path used in links and sections.config.ts: always with a trailing slash */
+function toUrlPath(slug) {
+  return slug.endsWith('/') ? slug : `${slug}/`;
+}
+
+/** The slug a content path gets when its frontmatter does not override it */
+function defaultSlug(path) {
+  return '/' + path.replace(/\/index\.md$/, '').replace(/\.md$/, '');
+}
+
+/**
+ * Write the data to a JSON file for the tutorials landing tag's renderForLlms,
+ * which runs at build time without access to shared data. Skips the write when
+ * nothing changed so the dev server's file watcher is not retriggered.
+ * @param {import('@redocly/framework/plugin').EntityLoaderContext} ctx
+ * @param {string} filePath
+ * @param {unknown} data
+ */
+async function writeSnapshot(ctx, filePath, data) {
+  const next = JSON.stringify(data, null, 2) + '\n';
+  const current = (await ctx.io.exists(filePath)) ? await ctx.io.readFile(filePath) : null;
+  if (current !== next) {
+    await ctx.io.writeFile(filePath, next);
+  }
 }
 
 /**
@@ -79,7 +183,7 @@ export function extractSidebarData(content) {
       const indent = line.search(/\S/);
 
       // Detect the tutorials section
-      if (trimmed.includes('page: docs/tutorials/index.page.tsx')) {
+      if (trimmed.includes(`page: ${LANDING_PAGE}`)) {
         inTutorials = true;
         entryIndent = indent;
         continue;

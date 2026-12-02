@@ -4,7 +4,7 @@
       "path": "/docs/tutorials/defi/dex/add-assets-to-amm-in-javascript/",
       "title": "Add Assets to an AMM in JavaScript",
       "description": "Deposit assets into an existing Automated Market Maker (AMM), vote on its trading fee, and redeem LP tokens using JavaScript.",
-      "lastModified": "2026-11-03T19:19:55.000Z",
+      "lastModified": "2026-11-26T13:58:00.000Z",
       "category": "defi",
       "labels": [],
       "languages": [
@@ -15,11 +15,56 @@
       "path": "/docs/tutorials/defi/dex/use-amm-auction-slot-for-lower-fees/",
       "title": "Use the AMM Auction Slot for Lower Fees",
       "description": "Bid on an Automated Market Maker (AMM) auction slot to trade against the pool at a discounted fee.",
-      "lastModified": "2026-11-03T19:19:55.000Z",
+      "lastModified": "2026-11-26T13:58:00.000Z",
       "category": "defi",
       "labels": [],
       "languages": [
         "javascript"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/get-started/get-started-go/",
+      "title": "Get Started Using Go Library",
+      "description": "Build a Go application that interacts with the XRP Ledger.",
+      "lastModified": "2026-11-19T09:30:24.000Z",
+      "category": "get-started",
+      "labels": [
+        "Development"
+      ],
+      "languages": [
+        "go"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/best-practices/transaction-sending/send-a-multi-account-batch-transaction/",
+      "title": "Send a Multi-Account Batch Transaction",
+      "description": "Send a Batch transaction containing transactions from multiple accounts.",
+      "lastModified": "2026-11-05T16:12:41.000Z",
+      "category": "best-practices",
+      "labels": [
+        "Batch",
+        "Transactions"
+      ],
+      "languages": [
+        "javascript",
+        "python",
+        "go"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/best-practices/transaction-sending/send-a-single-account-batch-transaction/",
+      "title": "Send a Single Account Batch Transaction",
+      "description": "Send a Batch transaction from a single account.",
+      "lastModified": "2026-11-05T16:12:41.000Z",
+      "category": "best-practices",
+      "labels": [
+        "Batch",
+        "Transactions"
+      ],
+      "languages": [
+        "javascript",
+        "python",
+        "go"
       ]
     },
     {
@@ -70,9 +115,9 @@
       ]
     },
     {
-      "path": "/docs/tutorials/tokens/fungible-tokens/issue-a-fungible-token/",
-      "title": "Issue a Fungible Token",
-      "description": "Create your own token and issue it on the XRP Ledger Testnet.",
+      "path": "/docs/tutorials/tokens/fungible-tokens/enable-no-freeze/",
+      "title": "Enable No Freeze",
+      "description": "Permanently give up your account's ability to freeze tokens it issues.",
       "lastModified": "2026-10-12T08:27:27.000Z",
       "category": "tokens",
       "labels": [
@@ -80,8 +125,7 @@
       ],
       "languages": [
         "javascript",
-        "python",
-        "java"
+        "http"
       ]
     },
     {
@@ -115,9 +159,9 @@
       ]
     },
     {
-      "path": "/docs/tutorials/tokens/fungible-tokens/enable-no-freeze/",
-      "title": "Enable No Freeze",
-      "description": "Permanently give up your account's ability to freeze tokens it issues.",
+      "path": "/docs/tutorials/tokens/fungible-tokens/issue-a-fungible-token/",
+      "title": "Issue a Fungible Token",
+      "description": "Create your own token and issue it on the XRP Ledger Testnet.",
       "lastModified": "2026-10-12T08:27:27.000Z",
       "category": "tokens",
       "labels": [
@@ -125,7 +169,103 @@
       ],
       "languages": [
         "javascript",
-        "http"
+        "python",
+        "java"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/tokens/nfts/assign-an-authorized-minter-js/",
+      "title": "Assign an Authorized Minter Using JavaScript",
+      "description": "Authorize another account to mint NFTs for you.",
+      "lastModified": "2026-10-12T08:27:27.000Z",
+      "category": "tokens",
+      "labels": [
+        "Accounts",
+        "Quickstart",
+        "XRP",
+        "NFTs, NFTokens"
+      ],
+      "languages": [
+        "javascript"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/tokens/nfts/assign-an-authorized-minter-py/",
+      "title": "Assign an Authorized Minter Using Python",
+      "description": "Authorize another account to mint NFTs for you.",
+      "lastModified": "2026-10-12T08:27:27.000Z",
+      "category": "tokens",
+      "labels": [
+        "Accounts",
+        "Quickstart",
+        "XRP",
+        "NFTs, NFTokens"
+      ],
+      "languages": [
+        "python"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/tokens/nfts/batch-mint-nfts-js/",
+      "title": "Batch Mint NFTs Using JavaScript",
+      "description": "Mint multiple NFTs with the press of a button.",
+      "lastModified": "2026-10-12T08:27:27.000Z",
+      "category": "tokens",
+      "labels": [
+        "Accounts",
+        "NFTs",
+        "Batch",
+        "XRP"
+      ],
+      "languages": [
+        "javascript"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/tokens/nfts/batch-mint-nfts-py/",
+      "title": "Batch Mint NFTs Using Python",
+      "description": "Mint multiple NFTs with the press of a button.",
+      "lastModified": "2026-10-12T08:27:27.000Z",
+      "category": "tokens",
+      "labels": [
+        "Accounts",
+        "Quickstart",
+        "NFTs",
+        "XRP"
+      ],
+      "languages": [
+        "python"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/tokens/nfts/broker-an-nft-sale-js/",
+      "title": "Broker an NFT Sale Using JavaScript",
+      "description": "Broker a sale between a sell offer and a buy offer.",
+      "lastModified": "2026-10-12T08:27:27.000Z",
+      "category": "tokens",
+      "labels": [
+        "Broker",
+        "NFT",
+        "XRP"
+      ],
+      "languages": [
+        "javascript"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/tokens/nfts/broker-an-nft-sale-py/",
+      "title": "Broker an NFT Sale Using Python",
+      "description": "Broker a sale between a sell offer and a buy offer.",
+      "lastModified": "2026-10-12T08:27:27.000Z",
+      "category": "tokens",
+      "labels": [
+        "Accounts",
+        "Quickstart",
+        "Broker",
+        "XRP"
+      ],
+      "languages": [
+        "python"
       ]
     },
     {
@@ -172,101 +312,6 @@
       ]
     },
     {
-      "path": "/docs/tutorials/tokens/nfts/batch-mint-nfts-js/",
-      "title": "Batch Mint NFTs Using JavaScript",
-      "description": "Mint multiple NFTs with the press of a button.",
-      "lastModified": "2026-10-12T08:27:27.000Z",
-      "category": "tokens",
-      "labels": [
-        "Accounts",
-        "NFTs",
-        "Batch",
-        "XRP"
-      ],
-      "languages": [
-        "javascript"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/tokens/nfts/batch-mint-nfts-py/",
-      "title": "Batch Mint NFTs Using Python",
-      "description": "Mint multiple NFTs with the press of a button.",
-      "lastModified": "2026-10-12T08:27:27.000Z",
-      "category": "tokens",
-      "labels": [
-        "Accounts",
-        "Quickstart",
-        "NFTs",
-        "XRP"
-      ],
-      "languages": [
-        "python"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/tokens/nfts/assign-an-authorized-minter-js/",
-      "title": "Assign an Authorized Minter Using JavaScript",
-      "description": "Authorize another account to mint NFTs for you.",
-      "lastModified": "2026-10-12T08:27:27.000Z",
-      "category": "tokens",
-      "labels": [
-        "Accounts",
-        "Quickstart",
-        "XRP",
-        "NFTs, NFTokens"
-      ],
-      "languages": [
-        "javascript"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/tokens/nfts/assign-an-authorized-minter-py/",
-      "title": "Assign an Authorized Minter Using Python",
-      "description": "Authorize another account to mint NFTs for you.",
-      "lastModified": "2026-10-12T08:27:27.000Z",
-      "category": "tokens",
-      "labels": [
-        "Accounts",
-        "Quickstart",
-        "XRP",
-        "NFTs, NFTokens"
-      ],
-      "languages": [
-        "python"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/tokens/nfts/broker-an-nft-sale-py/",
-      "title": "Broker an NFT Sale Using Python",
-      "description": "Broker a sale between a sell offer and a buy offer.",
-      "lastModified": "2026-10-12T08:27:27.000Z",
-      "category": "tokens",
-      "labels": [
-        "Accounts",
-        "Quickstart",
-        "Broker",
-        "XRP"
-      ],
-      "languages": [
-        "python"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/tokens/nfts/broker-an-nft-sale-js/",
-      "title": "Broker an NFT Sale Using JavaScript",
-      "description": "Broker a sale between a sell offer and a buy offer.",
-      "lastModified": "2026-10-12T08:27:27.000Z",
-      "category": "tokens",
-      "labels": [
-        "Broker",
-        "NFT",
-        "XRP"
-      ],
-      "languages": [
-        "javascript"
-      ]
-    },
-    {
       "path": "/docs/tutorials/payments/use-payment-channels/",
       "title": "Use Payment Channels",
       "description": "Payment Channels are an advanced feature for sending \"asynchronous\" XRP payments that can be divided into very small increments and settled later. This tutorial walks through the entire process of using a payment channel, with examples using the JSON-RPC API of a local xrpld server.",
@@ -279,19 +324,6 @@
       "languages": [
         "javascript",
         "python"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/get-started/get-started-go/",
-      "title": "Get Started Using Go Library",
-      "description": "Build a Go application that interacts with the XRP Ledger.",
-      "lastModified": "2026-09-25T10:06:32.000Z",
-      "category": "get-started",
-      "labels": [
-        "Development"
-      ],
-      "languages": [
-        "go"
       ]
     },
     {
@@ -344,81 +376,6 @@
       ]
     },
     {
-      "path": "/docs/tutorials/defi/lending/use-the-lending-protocol/create-a-loan-broker/",
-      "title": "Create a Loan Broker",
-      "description": "Create a loan broker on the XRP Ledger.",
-      "lastModified": "2026-09-13T03:14:43.000Z",
-      "category": "defi",
-      "labels": [
-        "Lending Protocol"
-      ],
-      "languages": [
-        "javascript",
-        "python",
-        "go"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/defi/lending/use-the-lending-protocol/claw-back-cover/",
-      "title": "Claw Back First-Loss Capital",
-      "description": "Claw back tokens that have been deposited into a LoanBroker entry as first-loss capital.",
-      "lastModified": "2026-09-13T03:14:43.000Z",
-      "category": "defi",
-      "labels": [
-        "Lending Protocol"
-      ],
-      "languages": [
-        "javascript",
-        "python",
-        "go"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/defi/lending/use-the-lending-protocol/deposit-and-withdraw-cover/",
-      "title": "Deposit and Withdraw First-Loss Capital",
-      "description": "Deposit and withdraw first-loss capital from a LoanBroker entry on the XRP Ledger.",
-      "lastModified": "2026-09-13T03:14:43.000Z",
-      "category": "defi",
-      "labels": [
-        "Lending Protocol"
-      ],
-      "languages": [
-        "javascript",
-        "python",
-        "go"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/defi/lending/use-the-lending-protocol/create-a-loan/",
-      "title": "Create a Loan",
-      "description": "Create a loan on the XRP Ledger using the Lending Protocol.",
-      "lastModified": "2026-09-13T03:14:43.000Z",
-      "category": "defi",
-      "labels": [
-        "Lending Protocol"
-      ],
-      "languages": [
-        "javascript",
-        "python",
-        "go"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/defi/lending/use-the-lending-protocol/pay-off-a-loan/",
-      "title": "Pay Off a Loan",
-      "description": "Pay off a loan and delete it from the XRP Ledger.",
-      "lastModified": "2026-09-13T03:14:43.000Z",
-      "category": "defi",
-      "labels": [
-        "Lending Protocol"
-      ],
-      "languages": [
-        "javascript",
-        "python",
-        "go"
-      ]
-    },
-    {
       "path": "/docs/tutorials/defi/lending/use-single-asset-vaults/create-a-single-asset-vault/",
       "title": "Create a Single Asset Vault",
       "description": "Create a single asset vault on the XRP Ledger.",
@@ -461,6 +418,81 @@
       ]
     },
     {
+      "path": "/docs/tutorials/defi/lending/use-the-lending-protocol/claw-back-cover/",
+      "title": "Claw Back First-Loss Capital",
+      "description": "Claw back tokens that have been deposited into a LoanBroker entry as first-loss capital.",
+      "lastModified": "2026-09-13T03:14:43.000Z",
+      "category": "defi",
+      "labels": [
+        "Lending Protocol"
+      ],
+      "languages": [
+        "javascript",
+        "python",
+        "go"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/defi/lending/use-the-lending-protocol/create-a-loan-broker/",
+      "title": "Create a Loan Broker",
+      "description": "Create a loan broker on the XRP Ledger.",
+      "lastModified": "2026-09-13T03:14:43.000Z",
+      "category": "defi",
+      "labels": [
+        "Lending Protocol"
+      ],
+      "languages": [
+        "javascript",
+        "python",
+        "go"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/defi/lending/use-the-lending-protocol/create-a-loan/",
+      "title": "Create a Loan",
+      "description": "Create a loan on the XRP Ledger using the Lending Protocol.",
+      "lastModified": "2026-09-13T03:14:43.000Z",
+      "category": "defi",
+      "labels": [
+        "Lending Protocol"
+      ],
+      "languages": [
+        "javascript",
+        "python",
+        "go"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/defi/lending/use-the-lending-protocol/deposit-and-withdraw-cover/",
+      "title": "Deposit and Withdraw First-Loss Capital",
+      "description": "Deposit and withdraw first-loss capital from a LoanBroker entry on the XRP Ledger.",
+      "lastModified": "2026-09-13T03:14:43.000Z",
+      "category": "defi",
+      "labels": [
+        "Lending Protocol"
+      ],
+      "languages": [
+        "javascript",
+        "python",
+        "go"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/defi/lending/use-the-lending-protocol/pay-off-a-loan/",
+      "title": "Pay Off a Loan",
+      "description": "Pay off a loan and delete it from the XRP Ledger.",
+      "lastModified": "2026-09-13T03:14:43.000Z",
+      "category": "defi",
+      "labels": [
+        "Lending Protocol"
+      ],
+      "languages": [
+        "javascript",
+        "python",
+        "go"
+      ]
+    },
+    {
       "path": "/docs/tutorials/sample-apps/build-a-browser-wallet-in-javascript/",
       "title": "Build a Browser Wallet in JavaScript",
       "description": "Build a graphical browser wallet for the XRPL using Javascript.",
@@ -469,6 +501,22 @@
       "labels": [],
       "languages": [
         "javascript"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/best-practices/account-management/manage-a-sponsorship-pool/",
+      "title": "Manage a Sponsorship Pool",
+      "description": "Create, spend, top up, and delete a pre-funded sponsorship pool on the XRP Ledger.",
+      "lastModified": "2026-08-26T10:28:02.000Z",
+      "category": "best-practices",
+      "labels": [
+        "Accounts",
+        "Fees",
+        "Sponsorship"
+      ],
+      "languages": [
+        "javascript",
+        "python"
       ]
     },
     {
@@ -491,22 +539,6 @@
       "path": "/docs/tutorials/best-practices/account-management/sponsor-a-transaction-with-a-pre-funded-pool/",
       "title": "Sponsor a Transaction with a Pre-funded Pool",
       "description": "Create a sponsorship pool that lets a sponsee submit sponsored transactions without the sponsor co-signing each one.",
-      "lastModified": "2026-08-26T10:28:02.000Z",
-      "category": "best-practices",
-      "labels": [
-        "Accounts",
-        "Fees",
-        "Sponsorship"
-      ],
-      "languages": [
-        "javascript",
-        "python"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/best-practices/account-management/manage-a-sponsorship-pool/",
-      "title": "Manage a Sponsorship Pool",
-      "description": "Create, spend, top up, and delete a pre-funded sponsorship pool on the XRP Ledger.",
       "lastModified": "2026-08-26T10:28:02.000Z",
       "category": "best-practices",
       "labels": [
@@ -597,6 +629,35 @@
       ]
     },
     {
+      "path": "/docs/tutorials/advanced-developer-topics/client-library-development/monitor-incoming-payments-with-websocket/",
+      "title": "Monitor Incoming Payments with WebSocket",
+      "description": "Use the WebSocket API to actively monitor for new XRP payments (and more).",
+      "lastModified": "2026-07-10T21:03:02.000Z",
+      "category": "advanced-developer-topics",
+      "labels": [
+        "Payments"
+      ],
+      "languages": [
+        "javascript",
+        "go",
+        "python"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/compliance-features/require-destination-tags/",
+      "title": "Require Destination Tags",
+      "description": "Require users to specify a destination tag when sending to your address.",
+      "lastModified": "2026-07-10T21:03:02.000Z",
+      "category": "compliance-features",
+      "labels": [
+        "Accounts"
+      ],
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
       "path": "/docs/tutorials/defi/dex/create-an-automated-market-maker/",
       "title": "Create an Automated Market Maker",
       "description": "Set up an Automated Market Maker (AMM)",
@@ -627,58 +688,16 @@
       ]
     },
     {
-      "path": "/docs/tutorials/compliance-features/require-destination-tags/",
-      "title": "Require Destination Tags",
-      "description": "Require users to specify a destination tag when sending to your address.",
-      "lastModified": "2026-07-10T21:03:02.000Z",
-      "category": "compliance-features",
-      "labels": [
-        "Accounts"
-      ],
-      "languages": [
-        "javascript",
-        "python"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/advanced-developer-topics/client-library-development/monitor-incoming-payments-with-websocket/",
-      "title": "Monitor Incoming Payments with WebSocket",
-      "description": "Use the WebSocket API to actively monitor for new XRP payments (and more).",
-      "lastModified": "2026-07-10T21:03:02.000Z",
-      "category": "advanced-developer-topics",
-      "labels": [
-        "Payments"
-      ],
-      "languages": [
-        "javascript",
-        "go",
-        "python"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/get-started/get-started-javascript/",
-      "title": "Get Started Using JavaScript Library",
-      "description": "Build an entry-level JavaScript application for querying the XRP Ledger.",
+      "path": "/docs/tutorials/get-started/get-started-http-websocket-apis/",
+      "title": "Get Started Using HTTP / WebSocket APIs",
+      "description": "Unleash the full power of the XRP Ledger's native APIs.",
       "lastModified": "2026-06-17T20:46:52.000Z",
       "category": "get-started",
       "labels": [
         "Development"
       ],
       "languages": [
-        "javascript"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/get-started/get-started-python/",
-      "title": "Get Started Using Python Library",
-      "description": "Build a Python app that interacts with the XRP Ledger.",
-      "lastModified": "2026-06-17T20:46:52.000Z",
-      "category": "get-started",
-      "labels": [
-        "Development"
-      ],
-      "languages": [
-        "python"
+        "http"
       ]
     },
     {
@@ -695,6 +714,19 @@
       ]
     },
     {
+      "path": "/docs/tutorials/get-started/get-started-javascript/",
+      "title": "Get Started Using JavaScript Library",
+      "description": "Build an entry-level JavaScript application for querying the XRP Ledger.",
+      "lastModified": "2026-06-17T20:46:52.000Z",
+      "category": "get-started",
+      "labels": [
+        "Development"
+      ],
+      "languages": [
+        "javascript"
+      ]
+    },
+    {
       "path": "/docs/tutorials/get-started/get-started-php/",
       "title": "Get Started Using PHP Library",
       "description": "Build a PHP app that interacts with the XRP Ledger.",
@@ -708,16 +740,16 @@
       ]
     },
     {
-      "path": "/docs/tutorials/get-started/get-started-http-websocket-apis/",
-      "title": "Get Started Using HTTP / WebSocket APIs",
-      "description": "Unleash the full power of the XRP Ledger's native APIs.",
+      "path": "/docs/tutorials/get-started/get-started-python/",
+      "title": "Get Started Using Python Library",
+      "description": "Build a Python app that interacts with the XRP Ledger.",
       "lastModified": "2026-06-17T20:46:52.000Z",
       "category": "get-started",
       "labels": [
         "Development"
       ],
       "languages": [
-        "http"
+        "python"
       ]
     },
     {
@@ -733,25 +765,35 @@
       "languages": []
     },
     {
-      "path": "/docs/tutorials/sample-apps/build-a-desktop-wallet-in-javascript/",
-      "title": "Build a Desktop Wallet in JavaScript",
-      "description": "Build a graphical desktop wallet for the XRPL using JavaScript.",
+      "path": "/docs/tutorials/advanced-developer-topics/protocol-development/testing-devnet-features/",
+      "title": "Test Pre-Release Transaction Types",
+      "description": "Guide on using pre-release transaction types on the XRP Ledger for developers.",
       "lastModified": "2026-06-12T20:02:02.000Z",
-      "category": "sample-apps",
-      "labels": [],
+      "category": "advanced-developer-topics",
+      "labels": [
+        "Development",
+        "Customization",
+        "Devnet"
+      ],
       "languages": [
-        "javascript"
+        "javascript",
+        "python"
       ]
     },
     {
-      "path": "/docs/tutorials/sample-apps/build-a-desktop-wallet-in-python/",
-      "title": "Build a Desktop Wallet in Python",
-      "description": "Build a graphical desktop wallet for the XRPL in Python.",
+      "path": "/docs/tutorials/best-practices/transaction-sending/use-tickets/",
+      "title": "Use Tickets",
+      "description": "Use Tickets to send a transaction outside the normal Sequence order.",
       "lastModified": "2026-06-12T20:02:02.000Z",
-      "category": "sample-apps",
-      "labels": [],
+      "category": "best-practices",
+      "labels": [
+        "Accounts",
+        "Transactions"
+      ],
       "languages": [
-        "python"
+        "javascript",
+        "python",
+        "go"
       ]
     },
     {
@@ -781,34 +823,24 @@
       ]
     },
     {
-      "path": "/docs/tutorials/best-practices/transaction-sending/use-tickets/",
-      "title": "Use Tickets",
-      "description": "Use Tickets to send a transaction outside the normal Sequence order.",
+      "path": "/docs/tutorials/sample-apps/build-a-desktop-wallet-in-javascript/",
+      "title": "Build a Desktop Wallet in JavaScript",
+      "description": "Build a graphical desktop wallet for the XRPL using JavaScript.",
       "lastModified": "2026-06-12T20:02:02.000Z",
-      "category": "best-practices",
-      "labels": [
-        "Accounts",
-        "Transactions"
-      ],
+      "category": "sample-apps",
+      "labels": [],
       "languages": [
-        "javascript",
-        "python",
-        "go"
+        "javascript"
       ]
     },
     {
-      "path": "/docs/tutorials/advanced-developer-topics/protocol-development/testing-devnet-features/",
-      "title": "Test Pre-Release Transaction Types",
-      "description": "Guide on using pre-release transaction types on the XRP Ledger for developers.",
+      "path": "/docs/tutorials/sample-apps/build-a-desktop-wallet-in-python/",
+      "title": "Build a Desktop Wallet in Python",
+      "description": "Build a graphical desktop wallet for the XRPL in Python.",
       "lastModified": "2026-06-12T20:02:02.000Z",
-      "category": "advanced-developer-topics",
-      "labels": [
-        "Development",
-        "Customization",
-        "Devnet"
-      ],
+      "category": "sample-apps",
+      "labels": [],
       "languages": [
-        "javascript",
         "python"
       ]
     },
@@ -873,22 +905,9 @@
       ]
     },
     {
-      "path": "/docs/tutorials/payments/send-a-check/",
-      "title": "Send a Check",
-      "description": "Send a Check whose intended recipient can cash it to be paid later.",
-      "lastModified": "2026-04-17T20:49:15.000Z",
-      "category": "payments",
-      "labels": [
-        "Checks"
-      ],
-      "languages": [
-        "javascript"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/payments/cash-a-check-for-an-exact-amount/",
-      "title": "Cash a Check for an Exact Amount",
-      "description": "Cash a Check for any exact amount up to the amount it specifies.",
+      "path": "/docs/tutorials/payments/cancel-a-check/",
+      "title": "Cancel a Check",
+      "description": "Cancel a Check without sending money.",
       "lastModified": "2026-04-17T20:49:15.000Z",
       "category": "payments",
       "labels": [
@@ -912,6 +931,19 @@
       ]
     },
     {
+      "path": "/docs/tutorials/payments/cash-a-check-for-an-exact-amount/",
+      "title": "Cash a Check for an Exact Amount",
+      "description": "Cash a Check for any exact amount up to the amount it specifies.",
+      "lastModified": "2026-04-17T20:49:15.000Z",
+      "category": "payments",
+      "labels": [
+        "Checks"
+      ],
+      "languages": [
+        "javascript"
+      ]
+    },
+    {
       "path": "/docs/tutorials/payments/look-up-checks/",
       "title": "Look Up Checks",
       "description": "Get a list of pending checks sent from or to an account.",
@@ -925,9 +957,9 @@
       ]
     },
     {
-      "path": "/docs/tutorials/payments/cancel-a-check/",
-      "title": "Cancel a Check",
-      "description": "Cancel a Check without sending money.",
+      "path": "/docs/tutorials/payments/send-a-check/",
+      "title": "Send a Check",
+      "description": "Send a Check whose intended recipient can cash it to be paid later.",
       "lastModified": "2026-04-17T20:49:15.000Z",
       "category": "payments",
       "labels": [
@@ -1126,34 +1158,6 @@
         "javascript",
         "python"
       ]
-    },
-    {
-      "path": "/docs/tutorials/best-practices/transaction-sending/send-a-single-account-batch-transaction/",
-      "title": "Send a Single Account Batch Transaction",
-      "description": "Send a Batch transaction from a single account.",
-      "lastModified": "2025-08-18T20:38:57.000Z",
-      "category": "best-practices",
-      "labels": [
-        "Batch",
-        "Transactions"
-      ],
-      "languages": [
-        "javascript"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/best-practices/transaction-sending/send-a-multi-account-batch-transaction/",
-      "title": "Send a Multi-Account Batch Transaction",
-      "description": "Send a Batch transaction containing transactions from multiple accounts.",
-      "lastModified": "2025-08-18T20:38:57.000Z",
-      "category": "best-practices",
-      "labels": [
-        "Batch",
-        "Transactions"
-      ],
-      "languages": [
-        "javascript"
-      ]
     }
   ],
   "categories": [
@@ -1195,15 +1199,8 @@
     }
   ],
   "translations": {
+    "es-ES": {},
     "ja": {
-      "/docs/tutorials/payments/use-payment-channels/": {
-        "title": "Payment Channelの使用",
-        "description": "Payment Channelは、少額の単位に分割可能な「非同期」のXRPペイメントを送信し、後日決済する高度な機能です。このチュートリアルでは、全体的なPayment Channelの使用方法を、ローカルのxrpldサーバのJSON-RPC APIを使用する例を使って説明します。"
-      },
-      "/docs/tutorials/payments/send-xrp/": {
-        "title": "XRPの送金",
-        "description": "Test Netを使用してXRPの送金をテストします。"
-      },
       "/docs/tutorials/advanced-developer-topics/client-library-development/monitor-incoming-payments-with-websocket/": {
         "title": "WebSocketを使用した着信ペイメントの監視",
         "description": "WebSocket APIを使用して、新しいXRPペイメントなどを積極的に監視します。"
@@ -1211,6 +1208,14 @@
       "/docs/tutorials/best-practices/key-management/offline-account-setup/": {
         "title": "オフラインでのアカウント設定のチュートリアル",
         "description": "物理的に隔離されたオフラインのマシンを使用して暗号鍵を保管するXRP Ledgerアカウントを設定します。"
+      },
+      "/docs/tutorials/payments/send-xrp/": {
+        "title": "XRPの送金",
+        "description": "Test Netを使用してXRPの送金をテストします。"
+      },
+      "/docs/tutorials/payments/use-payment-channels/": {
+        "title": "Payment Channelの使用",
+        "description": "Payment Channelは、少額の単位に分割可能な「非同期」のXRPペイメントを送信し、後日決済する高度な機能です。このチュートリアルでは、全体的なPayment Channelの使用方法を、ローカルのxrpldサーバのJSON-RPC APIを使用する例を使って説明します。"
       }
     }
   }

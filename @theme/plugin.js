@@ -8,15 +8,11 @@ import { blogPosts, blogPostsLoader } from './plugins/blog-posts.js';
 import { codeSamples, codeSamplesLoader } from './plugins/code-samples.js';
 import { indexPageItemsLoader, indexPages } from './plugins/index-pages.js';
 import { extractFirstHeading } from './plugins/markdoc-text.js';
-import {
-  detectLanguageFromPathAndTitle,
-  extractLanguagesFromAst,
-  tutorialLanguages,
-  tutorialLanguagesLoader,
-} from './plugins/tutorial-languages.js';
+import { detectLanguageFromPathAndTitle, extractLanguagesFromAst } from './plugins/tutorial-languages.js';
 import { tutorialMetadata, tutorialMetadataLoader } from './plugins/tutorial-metadata.js';
 
-const TUTORIAL_RE = /^docs\/tutorials\/.*\.md$/;
+// Tutorial pages and their translations under @l10n
+const TUTORIAL_RE = /^(?:@l10n\/[^/]+\/)?docs\/tutorials\/.*\.md$/;
 
 /** Per tutorial file: its title, languages and git last-modified date. */
 const tutorialLoader = createEntityLoader('xrpl:tutorial', async (ctx) => {
@@ -34,13 +30,12 @@ const tutorialKey = (path) => `xrpl:tutorial:${path}`;
 
 export default defineContentPlugin({
   id: 'xrpl',
-  version: '1.1.0',
+  version: '1.2.0',
   loaders: [
     tutorialLoader,
     blogPostsLoader,
     codeSamplesLoader,
     indexPageItemsLoader,
-    tutorialLanguagesLoader,
     tutorialMetadataLoader,
   ],
   content: {
@@ -62,7 +57,6 @@ export default defineContentPlugin({
       blogPosts(ctx),
       await codeSamples(ctx),
       await indexPages(ctx),
-      tutorialLanguages(ctx, tutorials),
       await tutorialMetadata(ctx, tutorials),
     ];
     return {
