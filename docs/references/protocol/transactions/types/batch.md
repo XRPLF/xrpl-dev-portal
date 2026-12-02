@@ -171,11 +171,17 @@ Transactions of the `Batch` type support additional values in the [`Flags` field
 
 ## Special Transaction Cost
 
-A `Batch` [transaction cost][] is higher than a standard transaction. The fee is calculated as the sum of:
+A `Batch` [transaction cost][] is higher than a standard transaction. The minimum fee is the sum of:
 
 - {% $env.PUBLIC_BASE_FEE %} * 2.
-- An additional {% $env.PUBLIC_BASE_FEE %} for each signature in the outer transaction.
-- The sum of all inner transaction fees.
+- An additional {% $env.PUBLIC_BASE_FEE %} for each signature that is counted beyond the outer transaction's own single signature. This includes each signature in the `BatchSigners` field (an entry that uses a single signature counts once; an entry that uses `Signers` counts once for each member of that `Signers` array) and each member of the `Signers` array if the outer transaction is multi-signed. The outer transaction's own single signature adds nothing.
+- The transaction cost of each inner transaction, calculated as if that transaction were submitted on its own. This is {% $env.PUBLIC_BASE_FEE %} for most transaction types, but it can be higher for some types, such as `AccountDelete`. Each inner transaction's own `Fee` field is `"0"`, so it can't be used to calculate this amount.
+
+For example, a single-account batch of two inner transactions has a minimum fee of 4 * {% $env.PUBLIC_BASE_FEE %}. A multi-account batch of two inner transactions from two accounts, where the second account authorizes with a single signature in `BatchSigners`, has a minimum fee of 5 * {% $env.PUBLIC_BASE_FEE %}. A higher `Fee` than the minimum is also valid, but the extra amount is destroyed.
+
+
+
+
 
 
 ## Error Cases
