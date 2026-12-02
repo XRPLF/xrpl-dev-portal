@@ -25,7 +25,7 @@ Header Hero Split Media supports both neutral and accent surface treatments and 
 | `description` | `string` | - | Description text below title section (body-l typography) |
 | `primaryCta` | `{ label: string; href: string }` | - | Primary CTA button configuration |
 | `secondaryCta` | `{ label: string; href: string }` | - | Secondary/Tertiary CTA button configuration |
-| `media` | `{ src: string; alt: string }` | *required* | Hero media (image) configuration |
+| `media` | `{ type?: 'image'; src: string; alt: string } \| { type: 'iframe'; src: string; title: string; allow?: string }` | *required* | Hero media: an image (default) or an embedded video iframe. Video media renders in a square (1:1) area on all breakpoints. |
 | `className` | `string` | - | Additional CSS classes |
 
 ## Variants

@@ -4,6 +4,22 @@ import { Button } from '../../components/Button/Button';
 import { XrplArrowInternalLinkIcon } from '../../components/Icons';
 import { PageGrid } from '../../components/PageGrid/page-grid';
 
+export interface HeaderHeroSplitMediaImage {
+  type?: 'image';
+  src: string;
+  alt: string;
+}
+
+export interface HeaderHeroSplitMediaIframe {
+  type: 'iframe';
+  /** Embed URL (e.g. https://www.youtube-nocookie.com/embed/VIDEO_ID) */
+  src: string;
+  /** Accessible title for the iframe */
+  title: string;
+  /** Optional iframe `allow` attribute override */
+  allow?: string;
+}
+
 export interface HeaderHeroSplitMediaProps {
   /** Surface variant - 'accent' adds green background behind hero title */
   surface?: 'default' | 'accent';
@@ -25,11 +41,8 @@ export interface HeaderHeroSplitMediaProps {
     label: string;
     href: string;
   };
-  /** Hero media (image) configuration */
-  media: {
-    src: string;
-    alt: string;
-  };
+  /** Hero media configuration - an image (default) or an embedded video iframe */
+  media: HeaderHeroSplitMediaImage | HeaderHeroSplitMediaIframe;
   /** Additional CSS classes */
   className?: string;
 }
@@ -62,6 +75,12 @@ export interface HeaderHeroSplitMediaProps {
  *   primaryCta={{ label: "Get Started", href: "/docs" }}
  *   secondaryCta={{ label: "Learn More", href: "/about" }}
  *   media={{ src: "/img/hero.png", alt: "Hero illustration" }}
+ * />
+ *
+ * @example Video
+ * <HeaderHeroSplitMedia
+ *   title="..."
+ *   media={{ type: 'iframe', src: "https://www.youtube-nocookie.com/embed/VIDEO_ID", title: "Product demo video" }}
  * />
  */
 export const HeaderHeroSplitMedia: React.FC<HeaderHeroSplitMediaProps> = ({
@@ -139,15 +158,31 @@ export const HeaderHeroSplitMedia: React.FC<HeaderHeroSplitMediaProps> = ({
   );
 
   // Render hero media section
-  const renderHeroMedia = () => (
-    <div className="bds-hero-split-media__media">
-      <img
-        src={media.src}
-        alt={media.alt}
-        className="bds-hero-split-media__media-img"
-      />
-    </div>
-  );
+  const renderHeroMedia = () =>
+    media.type === 'iframe' ? (
+      <div className="bds-hero-split-media__media bds-hero-split-media__media--iframe">
+        <iframe
+          src={media.src}
+          title={media.title}
+          className="bds-hero-split-media__media-iframe"
+          allow={
+            media.allow ??
+            'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+          }
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+      </div>
+    ) : (
+      <div className="bds-hero-split-media__media">
+        <img
+          src={media.src}
+          alt={media.alt}
+          className="bds-hero-split-media__media-img"
+        />
+      </div>
+    );
 
   return (
     <section className={rootClasses}>

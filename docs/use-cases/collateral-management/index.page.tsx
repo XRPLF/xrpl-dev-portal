@@ -22,6 +22,8 @@ const GET_STARTED_HREF = 'https://xrpl-sample-confidential-atomic-swa-gules.verc
 const EXPLORE_DOCS_HREF = '#';
 const START_BUILDING_HREF = 'https://xrpl-sample-confidential-atomic-swa-gules.vercel.app/';
 const CUSTODIAN_ONBOARDING_HREF = '#'; // Custodian onboarding guide in progress.
+// TODO: Replace with the final hero video embed URL.
+const HERO_VIDEO_EMBED_URL = 'https://www.youtube-nocookie.com/embed/VIDEO_ID';
 
 export default function CollateralManagement() {
   const { useTranslate } = useThemeHooks();
@@ -46,8 +48,9 @@ export default function CollateralManagement() {
           href: CUSTODIAN_ONBOARDING_HREF,
         }}
         media={{
-          src: require('../../../static/img/bds-2026/use-cases-tokenization-hero-media.jpg'),
-          alt: translate('Abstract architectural form representing connected collateral assets'),
+          type: 'iframe',
+          src: HERO_VIDEO_EMBED_URL,
+          title: translate('Collateral management on the XRP Ledger video'),
         }}
       />
 
