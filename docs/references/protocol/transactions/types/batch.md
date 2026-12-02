@@ -179,11 +179,6 @@ A `Batch` [transaction cost][] is higher than a standard transaction. The minimu
 
 For example, a single-account batch of two inner transactions has a minimum fee of 4 * {% $env.PUBLIC_BASE_FEE %}. A multi-account batch of two inner transactions from two accounts, where the second account authorizes with a single signature in `BatchSigners`, has a minimum fee of 5 * {% $env.PUBLIC_BASE_FEE %}. A higher `Fee` than the minimum is also valid, but the extra amount is destroyed.
 
-
-
-
-
-
 ## Error Cases
 
 Besides errors that can occur for all transactions, {% $frontmatter.seo.title %} transactions can result in the following [transaction result codes][]:
