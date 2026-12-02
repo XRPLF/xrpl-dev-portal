@@ -72,11 +72,21 @@ The request includes the following parameters:
 | `accounts`          | Array  | No        | Array with the unique [addresses][Address] of accounts to monitor for validated transactions. The server sends a `transaction` type message whenever a transaction affects at least one of these accounts. |
 | `accounts_proposed` | Array  | No        | Like `accounts`, but include transactions that are not yet finalized. |
 | `books`             | Array  | No        | Order books to monitor for updates. Each member of the array must be a [book object](#book-objects), as defined below. The server sends a `transaction` type message whenever a transaction affects this account. |
+| `mpt_issuances`     | Array  | No        | Array of [MPT issuance IDs](../../../protocol/ledger-data/ledger-entry-types/mptokenissuance.md#mptokenissuanceid) to monitor, as hex strings. The server sends a `transaction` type message (in the same format as the `transactions` stream) for each validated transaction whose metadata affects one of these issuances. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %} |
 | `url`               | String | Optional for Websocket; Required for JSON-RPC | **(Admin only)** URL where the server sends JSON-RPC callbacks for each event. |
 | `url_username`      | String | No        | Username to provide for basic authentication at the callback URL. |
 | `url_password`      | String | No        | Password to provide for basic authentication at the callback URL. |
 
 The following parameters are deprecated and may be removed without further notice: `user`, `password`, `rt_accounts`.
+
+### Subscription Limits
+
+The server limits how much a single connection can subscribe to. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %}
+
+- A connection can hold up to 100,000 subscriptions total across `accounts`, `accounts_proposed`, `account_history_tx_stream`, `books`, and `mpt_issuances`. Each entry in `books` counts as one subscription, or two if its `both` field is `true`. Server operators can change this limit with the `[max_subscriptions_per_connection]` setting in the config file.
+- One request can ask for up to 100 order book snapshots. Each entry in `books` with `snapshot` set to `true` counts as one snapshot, or two if `both` is also `true`.
+
+A request that exceeds either limit fails with an `invalidParams` error.
 
 The `streams` parameter provides access to the following default streams of information:
 
@@ -138,7 +148,7 @@ The response follows the [standard format][]. The fields contained in the respon
 ## Possible Errors
 
 * Any of the [universal error types][].
-* `invalidParams` - One or more fields are specified incorrectly, or one or more required fields are missing.
+* `invalidParams` - One or more fields are specified incorrectly, or one or more required fields are missing. This includes an `mpt_issuances` value that is an empty array, isn't an array, or contains an invalid MPT issuance ID, and a request that exceeds the [subscription limits](#subscription-limits). {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}Updated in: xrpld 3.5.0{% /badge %}
 * `noPermission` - The request included the `url` field, but you are not connected as an admin.
 * `unknownStream` - One or more the members of the `streams` field of the request is not a valid stream name.
 * `malformedStream` - The `streams` field of the request is not formatted properly.
@@ -251,6 +261,7 @@ Many subscriptions result in messages about transactions, including the followin
 * `accounts` subscriptions
 * `accounts_proposed` subscriptions
 * `book` (Order Book) subscriptions
+* `mpt_issuances` subscriptions
 
 The `transactions_proposed` stream, strictly speaking, is a superset of the `transactions` stream: it includes all validated transactions, as well as some suggested transactions that have not yet been included in a validated ledger and may never be. You can identify these "in-flight" transactions by their fields:
 
