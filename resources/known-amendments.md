@@ -21,7 +21,10 @@ The following is a list of [amendments](../docs/concepts/networks-and-servers/am
 
 | Name                              | Status                                    | Additional Information         |
 |:----------------------------------|:------------------------------------------|:-------------------------------|
+| [ConfidentialMPTKeyRotation][]    | {% badge %}In Development: TBD{% /badge %} |  |
+| [Cosign][]                        | {% badge %}In Development: TBD{% /badge %} |  |
 | [InvariantsV1_1][]                | {% badge %}In Development: TBD{% /badge %} |  |
+| [LendingProtocolV1_2][]           | {% badge %}In Development: TBD{% /badge %} |  |
 | [MPTokensV2][]                    | {% badge %}In Development: TBD{% /badge %} | [XLS-82 MPT DEX Integration](https://opensource.ripple.com/docs/xls-82-mpt-dex) |
 | [SmartEscrow][]                   | {% badge %}In Development: TBD{% /badge %} | [XLS-100 Smart Escrows](https://opensource.ripple.com/docs/xls-100-smart-escrows) |
 
@@ -206,6 +209,19 @@ Also extends the `deposit_authorized` API method to check for credential-based a
 For more details, see [XLS-70: Credentials specification](https://github.com/XRPLF/XRPL-Standards/tree/master/XLS-0070-credentials).
 
 
+### ConfidentialMPTKeyRotation
+[ConfidentialMPTKeyRotation]: #confidentialmptkeyrotation
+
+| Amendment    | ConfidentialMPTKeyRotation |
+|:-------------|:---------------------------|
+| Amendment ID | 21443807BD06F33664D679289C81B3649E4B97BEB3F0314C39D0C1781B2BE775 |
+| Status       | In Development |
+| Default Vote (Latest stable release) | No |
+| Pre-amendment functionality retired? | No |
+
+Adds support for rotating the encryption keys used by [Confidential Transfers](/docs/concepts/tokens/fungible-tokens/confidential-transfers.md). Adds the `ConfidentialMPTHolderKeyUpdate` transaction to rotate or recover a holder's ElGamal encryption key or cancels a pending recovery. Also adds the `ConfidentialMPTMirrorUpdate` transaction to update a holder's issuer and auditor encrypted amounts with a zero-knowledge proof. Extends `MPTokenIssuanceSet` so an issuer can rotate its encryption key, and tracks key epochs in the other confidential transactions.
+
+
 ### ConfidentialTransfer
 [ConfidentialTransfer]: #confidentialtransfer
 
@@ -219,6 +235,19 @@ For more details, see [XLS-70: Credentials specification](https://github.com/XRP
 Provides institutional-grade privacy for Multi-Purpose Tokens (MPTs) using advanced cryptography (EC-ElGamal and ZKPs). Individual balances and transfer amounts remain shielded from the public ledger while maintaining compliance mechanisms for authorized parties (issuers, auditors, or designated entities) to verify total supply and meet regulatory obligations.
 
 For more details, see [XLS-96: Confidential Transfers](https://opensource.ripple.com/docs/xls-96-confidential-transfers).
+
+
+### Cosign
+[Cosign]: #cosign
+
+| Amendment    | Cosign |
+|:-------------|:-------|
+| Amendment ID | B37D84617C705B74B7291E9D03CF1F1195DD3A71E746494C4272D86E43F26A37 |
+| Status       | In Development |
+| Default Vote (Latest stable release) | No |
+| Pre-amendment functionality retired? | No |
+
+Adds the `TransactionProposalCreate` and `TransactionProposalCancel` transactions. Also adds the `TransactionProposal` ledger entry to post an unsigned transaction on the ledger so that signatures can be collected over time. The proposed transaction becomes fully signed when its own account (or that account's delegate) signs it, or when the weight of the collected signatures meets the account's quorum. At that point, anyone can copy the stored transaction and submit it.
 
 
 ### CryptoConditions
@@ -735,8 +764,8 @@ This amendment fixes the improper handling of large synthetic AMM offers in the 
 |:-------------|:--------|
 | Amendment ID | 35291ADD2D79EB6991343BDA0912269C817D0F094B02226C1C14AD2858962ED4 |
 | Status       | {% amendment-disclaimer name="fixAMMv1_1" statusOnly=true /%} |
-| Default Vote (Latest stable release) | No |
-| Pre-amendment functionality retired? | No |
+| Default Vote (Latest stable release) | N/A |
+| Pre-amendment functionality retired? | Yes |
 
 Fixes AMM offer rounding and low quality order book offers from blocking the AMM.
 
@@ -923,6 +952,36 @@ This amendment is a collection of fixes for Single Asset Vaults, the Lending Pro
 - Changes ending a sponsorship to check that the sponsee can carry the reserve on its own afterward.
 - Adds distinct signing prefixes for `SponsorSignature` and `CounterpartySignature`, so a signature can no longer be moved from one role to another.
 - Changes `PaymentBurn`-only delegated payments to reject an amount that would cross a zero balance into a mint, unless the delegate also holds `PaymentMint`.
+
+
+### fixCleanup3_5_0
+[fixCleanup3_5_0]: #fixcleanup3_5_0
+
+| Amendment    | fixCleanup3_5_0 |
+|:-------------|:----------------|
+| Amendment ID | 7300E10109D19BF1E87ACE63D3A79CD4ED6B9851C37D93ED94DE9BD41CF56835 |
+| Status       | {% amendment-disclaimer name="fixCleanup3_5_0" statusOnly=true /%} |
+| Default Vote (Latest stable release) | No |
+| Pre-amendment functionality retired? | No |
+
+This amendment is a collection of fixes for transaction signing, payments, Automated Market Makers, MPTs, Escrow, Batch, Single Asset Vaults, the Lending Protocol, and pseudo-accounts:
+
+- Rejects known-invalid Ed25519 public key encodings in transaction signing keys, the `MessageKey` of `AccountSet`, the public key of `PaymentChannelCreate` and `PaymentChannelClaim`, and the public key of XChain attestation transactions. Invalid signing keys fail with `temBAD_SIGNATURE`; the other fields fail with `temMALFORMED`.
+- Rejects a multi-signed `SponsorSignature`, `CounterpartySignature`, or `BatchSigner` that has a present but empty `SigningPubKey` with `temBAD_SIGNATURE`.
+- Changes `Payment` to reject non-canonical path elements with `temBAD_PATH`.
+- Changes an all-or-nothing `Batch` to be rejected in the open ledger if an inner transaction uses a `Sequence` or `Ticket` that is already consumed. Without this amendment, the batch pays its outer fee and then always fails.
+- Detects int64 overflow in XRP and MPT amounts, clamps invalid XRP amounts in order book quality calculations, and uses exact integer arithmetic for MPT costs in `Payment`, so a payment never charges more than `SendMax`.
+- Requires an account to be authorized for both assets in an AMM pool before it can spend LPTokens in `AMMBid` or acquire LPTokens with `OfferCreate`. When crossing offers, removes any LPToken offer whose owner is no longer authorized for the pool's assets.
+- Changes `AMMBid` to fail if the price or the burned amount rounds to zero LPTokens. Without this amendment, the bidder gets the auction slot for free.
+- Fixes a passive `OfferCreate` admitting every offer when the taker's price is not representable.
+- Changes `EscrowFinish` to reject malformed conditions and fulfillments during preflight.
+- Charges the asset's transfer fee when `VaultWithdraw` sends assets to a different account than the one withdrawing, as long as neither is the issuer. Without this amendment, vault withdrawals never pay the transfer fee.
+- Makes `VaultClawback` reject a holder that doesn't exist before charging the transaction fee.
+- Rejects `VaultCreate`, `VaultSet`, and Lending Protocol amounts that are out of range for the asset.
+- Enforces asset authorization on `LoanBrokerDelete`, waives the `CanTransfer` check on loan defaults and `LoanBrokerDelete`, and changes `LoanSet` to reject an overpayment charge of 100% or more.
+- Changes `SponsorshipTransfer` to reject an all-zero object ID, and `LedgerStateFix` to reject an all-zero `BookDirectory`.
+- Adds an invariant that a pseudo-account can only own ledger entries that belong to its AMM, vault, or loan broker.
+- Adds an invariant that no transaction can clear a flag on an MPT issuance.
 
 
 ### fixDirectoryLimit
@@ -1496,6 +1555,8 @@ Without this amendment, the [XChainBridge][] amendment has an incompatibility wi
 
 This amendment restores the intended rounding behavior. It has no effect unless both the [XChainBridge][] and [fixUniversalNumber][] amendments are also enabled.
 
+This amendment is obsolete as of `xrpld` version 3.5.0. Servers running that version or later no longer vote for it.
+
 
 ### Flow
 [Flow]: #flow
@@ -1626,6 +1687,19 @@ Specification: [XLS-66](https://github.com/XRPLF/XRPL-Standards/tree/master/XLS-
 | Pre-amendment functionality retired? | No |
 
 Extends the [LendingProtocol][] and [SingleAssetVault][] amendments with a new _closed-ended_ vault and _cash-basis_ accounting. Closed-ended vaults have a defined lifecycle split into three phases: subscription, investment, and redemption; these phases determine when assets can be deposited into vaults, loans can be originated, and when assets can be redeemed. After the amendment is enabled, new loan brokers can only be created against closed-ended vaults. Cash-basis accounting changes vault accounting to only realize interest as income when payments are actually made, shifting from an _instant interest recognition_ model where all scheduled interest was recognized at the time of loan origination.
+
+
+### LendingProtocolV1_2
+[LendingProtocolV1_2]: #lendingprotocolv1_2
+
+| Amendment    | LendingProtocolV1_2 |
+|:-------------|:--------------------|
+| Amendment ID | 5AE2B8F0B54FFB81E7B27BD7005C8401D9555E4F399369CA22D041F22815C824 |
+| Status       | In Development |
+| Default Vote (Latest stable release) | No |
+| Pre-amendment functionality retired? | No |
+
+Extends the [LendingProtocolV1_1][] amendment. New vaults use fixed-precision accounting which lowers the maximum IOU scale of a new vault from 18 to 10, and `VaultSet` requires `AssetsMaximum` to be exactly representable at the vault's scale. Also adds support for permissioned domains on loan brokers through the `DomainID` field of `LoanBrokerSet`, and allows Single Asset Vault and Lending Protocol transactions to be inner transactions of a `Batch`.
 
 
 ### MPTokensV1
@@ -2165,6 +2239,8 @@ Adds new ledger entry types:
 - XChainOwnedCreateAccountClaimID - Collects attestations for creating an account via a cross-chain transfer.
 
 Adds several new transaction result codes.
+
+This amendment is obsolete as of `xrpld` version 3.5.0. Servers running that version or later no longer vote for it.
 
 
 ### XRPFees
