@@ -57,8 +57,6 @@ Some requests count for more than others:
 
 A request that the server rejects before it can be processed counts as a malformed request. This includes a body that isn't valid JSON, a malformed `batch`, and a request with an invalid `api_version`. A client that keeps sending requests like these is disconnected. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}Updated in: xrpld 3.5.0{% /badge %}
 
-The usage rate drops off exponentially over time, so a client that does not make requests automatically has its access restored after a period of seconds to minutes.
-
 ## Bypassing Rate Limits for Trusted Clients
 
 ### Admin Access

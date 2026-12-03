@@ -97,14 +97,14 @@ A JSON-RPC request can be up to 1,000,000 bytes. For anything larger, the server
 
 To send several requests in one HTTP request, set `method` to `batch` and `params` to an array of requests. A batch can contain up to 100 requests (including on admin connections).
 
-Each request in the array uses the JSON-RPC format described on this page. For example, this batch contains two requests:
+Unlike a single request, each request in a batch puts its parameters at the same level as its `method` field instead of in a nested `params` array. For example, this batch contains two requests:
 
 ```json
 {
   "method": "batch",
   "params": [
     {"method": "server_info"},
-    {"method": "ledger", "params": [{"ledger_index": "validated"}]}
+    {"method": "ledger", "ledger_index": "validated"}
   ]
 }
 ```
