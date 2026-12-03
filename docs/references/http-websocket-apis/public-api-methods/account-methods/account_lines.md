@@ -121,9 +121,9 @@ Each trust line object has some combination of the following fields:
 ## Possible Errors
 
 * Any of the [universal error types][].
-* `invalidParams` - One or more fields are specified incorrectly, or one or more required fields are missing.
+* `invalidParams` - One or more fields are specified incorrectly, or one or more required fields are missing. This includes a `marker` that isn't valid or whose entry has been deleted from the ledger.
 * `actNotFound` - The [Address][] specified in the `account` field of the request does not correspond to an account in the ledger.
 * `lgrNotFound` - The ledger specified by the `ledger_hash` or `ledger_index` does not exist, or it does exist but the server does not have it.
-* `actMalformed` - If the `marker` field provided is not acceptable.
+* `actMalformed` - The `account` or `peer` field isn't a validly formatted [Address][].
 
 {% raw-partial file="/docs/_snippets/common-links.md" /%}

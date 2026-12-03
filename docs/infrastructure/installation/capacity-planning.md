@@ -13,14 +13,11 @@ The load on an XRP Ledger server varies based on multiple factors. One is the ac
 
 You should consider these factors to ensure that your server has the capacity to handle XRP Ledger network activity today and in the future.
 
-
-
 ## Configuration Settings
 
 The default configuration file contains settings for a broad range of common use cases. You can get better performance by customizing the settings for your specific hardware and intended usage pattern.
 
 The settings in this section are parameters in the `xrpld.cfg` file. You can access an example config file, `xrpld-example.cfg`, in the {% source-link name="cfg directory" path="cfg/xrpld-example.cfg" /%} in the `rippled` GitHub repo. The settings in the example config file match the default config installed alongside the server.
-
 
 ### Node Size
 
@@ -44,6 +41,20 @@ To tune your server, it may be useful to start with `tiny` and increase the size
 
 If you set the `[node_size]` parameter to an invalid value, the [server fails to start](../troubleshooting/server-wont-start.md#bad-node_size-value).
 
+### Ledger Build Cache
+
+The `max_cached_items` parameter in the `[ledger_build]` stanza sets the maximum number of ledger entries that `xrpld` caches while it builds a ledger. Transactions in the same ledger often read the same entries, such as order books, AMM pools, and accounts. With the cache, the server parses each entry once and reuses it for later reads in the same build. This setting changes how fast the server builds a ledger and how much memory it uses. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %}
+
+The setting limits the number of entries, not bytes. The default is `250000`, and the maximum is `10000000`. Set the value to `0` to turn off the cache.
+
+A cached entry typically takes about 2 KB of memory. The default cache usually uses under 500 MB and only while the server builds a ledger. Entries with large arrays, such as NFToken and directory pages, take more.
+
+```
+[ledger_build]
+max_cached_items=250000
+```
+
+If the value isn't a number from `0` to `10000000`, the server fails to start.
 
 ### Node DB Type
 
@@ -123,7 +134,6 @@ The example `xrpld-example.cfg` file sets the logging verbosity to `warning` in 
 
 {% admonition type="warning" name="Caution" %}If you omit the `log_level` command from the `[rpc_startup]` stanza, the server writes logs to disk at the `debug` level and outputs `warning` level logs to the console. Logging at the `debug` level requires several more GB of disk space per day than `warning` level, depending on transaction volumes and client activity.{% /admonition %}
 
-
 ## Network and Hardware
 
 Each server in the XRP Ledger network performs all of the transaction processing work of the network. Total activity on the network varies but has mostly increased over time, so you should choose hardware with greater capacity than you need for the current network activity.
@@ -188,7 +198,7 @@ Make sure the `path` of your `[node_db]` stanza and your `[database_path]` both 
 
 #### RAM/Memory
 
-Memory requirements are mainly a function of the `node_size` configuration setting and the amount of client traffic retrieving historical data. For more information about memory requirements, see [Node Size](#node-size).
+Memory requirements are mainly a function of the `node_size` configuration setting and the amount of client traffic retrieving historical data. For more information about memory requirements, see [Node Size](#node-size). The [ledger build cache](#ledger-build-cache) also uses memory while the server builds a ledger.
 
 #### Network
 

@@ -234,6 +234,7 @@ The response follows the [standard format][], with a successful result containin
 
 * Any of the [universal error types][].
 * `invalidParams` - One or more fields are specified incorrectly, or one or more required fields are missing.
+* `alreadySingleSig` - The `tx_json` already has a `TxnSignature` field, so the server can't add a multi-signature.
 * `srcActNotFound` - If the `Account` from the transaction is not a funded address in the ledger.
 * `srcActMalformed` - If the signing address (`account` field) from the request is not validly formed.
 * `badSeed` - The seed value supplied was invalidly-formatted.
