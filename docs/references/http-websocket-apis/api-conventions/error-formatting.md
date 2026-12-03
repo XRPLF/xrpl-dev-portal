@@ -117,6 +117,7 @@ All methods can potentially return any of the following values for the `error` c
 - `noClosed` - The server does not have a closed ledger, typically because it has not finished starting up.
 - `noCurrent` - The server does not know what the current ledger is, due to high load, network problems, validator failures, incorrect configuration, or some other problem.
 - `noNetwork` - The server is having trouble connecting to the rest of the XRP Ledger peer-to-peer network (and is not running in stand-alone mode).
+- `notSupported` - The server doesn't support this method for your connection. Server operators can disable methods for non-admin clients with the `[disabled_public_rpcs]` setting. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}Updated in: xrpld 3.5.0{% /badge %}
 - `tooBusy` - The server is under too much load to do this command right now. Generally not returned if you are connected as an admin.
 - `unknownCmd` - The request does not contain a [command](../index.md) that the `xrpld` server recognizes.
 - `wsTextRequired` - (WebSocket only) The request's [opcode](https://tools.ietf.org/html/rfc6455#section-5.2) is not text. <!-- SPELLING_IGNORE: opcode -->
