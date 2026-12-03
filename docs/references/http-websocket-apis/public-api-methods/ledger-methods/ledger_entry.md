@@ -329,7 +329,7 @@ Retrieve a [Check entry][], which is a potential payment that can be cashed by i
 
 | Field           | Type                 | Required? | Description                                  |
 |:----------------|:---------------------|:----------|:---------------------------------------------|
-| `check`         | Object or String     | Yes       | The [Check entry][] to retrieve. If it's a string, it must be the [ledger entry ID][] of the Check as hexadecimal. If it's an object, it also requires the `check.account` and `check.seq` sub-fields. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %} |
+| `check`         | Object or String     | Yes       | The [Check entry][] to retrieve. If it's a string, it must be the [ledger entry ID][] of the Check as hexadecimal. If it's an object, it also requires the `check.account` and `check.seq` sub-fields. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}Updated in: xrpld 3.5.0{% /badge %} |
 | `check.account` | String - [Address][] | Yes       | The account that created the Check (the sender). {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %} |
 | `check.seq`     | Unsigned Integer     | Yes       | The [Sequence Number][] of the transaction that created the Check entry. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %} |
 
@@ -1073,7 +1073,7 @@ Retrieve an [NFTokenOffer entry][], which represents an offer to buy, sell, or t
 
 | Field             | Type                 | Required? | Description |
 |:------------------|:---------------------|:----------|:------------|
-| `nft_offer`       | Object or String     | Yes       | The NFT offer to retrieve. If it's a string, it must be the [ledger entry ID][] of the NFT offer as hexadecimal. If it's an object, it also requires the `nft_offer.owner` and `nft_offer.seq` sub-fields. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %} |
+| `nft_offer`       | Object or String     | Yes       | The NFT offer to retrieve. If it's a string, it must be the [ledger entry ID][] of the NFT offer as hexadecimal. If it's an object, it also requires the `nft_offer.owner` and `nft_offer.seq` sub-fields. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}Updated in: xrpld 3.5.0{% /badge %} |
 | `nft_offer.owner` | String - [Address][] | Yes       | The account that created the offer. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %} |
 | `nft_offer.seq`   | Unsigned Integer     | Yes       | The [Sequence Number][] of the transaction that created the NFT offer. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %} |
 
@@ -1232,7 +1232,7 @@ Retrieve a [PayChannel entry](../../../protocol/ledger-data/ledger-entry-types/p
 
 | Field                         | Type                 | Required? | Description                                     |
 |:------------------------------|:---------------------|:----------|:------------------------------------------------|
-| `payment_channel`             | Object or String     | Yes       | The `PayChannel` entry to retrieve. If it's a string, it must be the [ledger entry ID][] of the `PayChannel` as hexadecimal. If it's an object, it also requires the `payment_channel.account`, `payment_channel.destination`, and `payment_channel.seq` sub-fields. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %} |
+| `payment_channel`             | Object or String     | Yes       | The `PayChannel` entry to retrieve. If it's a string, it must be the [ledger entry ID][] of the `PayChannel` as hexadecimal. If it's an object, it also requires the `payment_channel.account`, `payment_channel.destination`, and `payment_channel.seq` sub-fields. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}Updated in: xrpld 3.5.0{% /badge %} |
 | `payment_channel.account`     | String - [Address][] | Yes       | The source account that created the payment channel. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %} |
 | `payment_channel.destination` | String - [Address][] | Yes       | The destination account of the payment channel. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %} |
 | `payment_channel.seq`         | Unsigned Integer     | Yes       | The [Sequence Number][] of the transaction that created the payment channel. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %} |
@@ -1393,7 +1393,7 @@ Retrieve a [SignerList entry][], which contains a list of accounts that, as a gr
 
 | Field                 | Type                 | Required? | Description |
 |:----------------------|:---------------------|:----------|:------------|
-| `signer_list`         | Object or String     | Yes       | The `SignerList` entry to retrieve. If it's a string, it must be the [ledger entry ID][] of the `SignerList` as hexadecimal. If it's an object, it also requires the `signer_list.account` sub-field. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %} |
+| `signer_list`         | Object or String     | Yes       | The `SignerList` entry to retrieve. If it's a string, it must be the [ledger entry ID][] of the `SignerList` as hexadecimal. If it's an object, it also requires the `signer_list.account` sub-field. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}Updated in: xrpld 3.5.0{% /badge %} |
 | `signer_list.account` | String - [Address][] | Yes       | The account whose signer list to retrieve. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %} |
 
 {% tabs %}
