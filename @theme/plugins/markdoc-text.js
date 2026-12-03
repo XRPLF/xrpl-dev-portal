@@ -1,7 +1,6 @@
 // @ts-check
 // Text helpers over a parsed Markdoc AST (the shape `ctx.markdown.parseCached` returns).
 
-import { join } from 'node:path';
 
 /** Inner text of Markdoc nodes, the way classic Realm's `getInnerText` builds it. */
 export function getInnerText(nodes) {
@@ -73,6 +72,6 @@ export function toTitleCase(value) {
 }
 
 export async function parseContentFile(ctx, path) {
-  const source = await ctx.io.readFile(join(ctx.contentDir, path));
+  const source = await ctx.io.readFile(path);
   return ctx.markdown.parseCached(source);
 }

@@ -16,7 +16,7 @@ const TUTORIAL_RE = /^(?:@l10n\/[^/]+\/)?docs\/tutorials\/.*\.md$/;
 
 /** Per tutorial file: its title, languages and git last-modified date. */
 const tutorialLoader = createEntityLoader('xrpl:tutorial', async (ctx) => {
-  const ast = ctx.markdown.parseCached(await ctx.io.readFile(ctx.file.absolutePath));
+  const ast = ctx.markdown.parseCached(await ctx.io.readFile(ctx.file.path));
   const title = extractFirstHeading(ast) || '';
   let languages = extractLanguagesFromAst(ast);
   if (languages.length === 0) {
