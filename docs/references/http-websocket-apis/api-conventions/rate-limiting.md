@@ -50,6 +50,15 @@ The server calculates a client's usage rate based on the number of requests made
 
 The usage rate drops off exponentially over time, so a client that does not make requests automatically has its access restored after a period of seconds to minutes.
 
+Some requests count for more than others:
+
+- `account_currencies` and `noripple_check` count as medium requests, or as heavy requests if they inspect more than 400 entries in the account's owner directory. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}Updated in: xrpld 3.5.0{% /badge %}
+- The cost of a [subscribe method][] or [unsubscribe method][] request increases with the number of items in its `accounts`, `accounts_proposed`, and `mpt_issuances` fields. Admin connections aren't affected. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}Updated in: xrpld 3.5.0{% /badge %}
+
+A request that the server rejects before it can be processed counts as a malformed request. This includes a body that isn't valid JSON, a malformed `batch`, and a request with an invalid `api_version`. A client that keeps sending requests like these is disconnected. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}Updated in: xrpld 3.5.0{% /badge %}
+
+The usage rate drops off exponentially over time, so a client that does not make requests automatically has its access restored after a period of seconds to minutes.
+
 ## Bypassing Rate Limits for Trusted Clients
 
 ### Admin Access

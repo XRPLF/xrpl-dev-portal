@@ -60,6 +60,10 @@ After you open a WebSocket to the `xrpld` server, you can send commands as a [JS
 
 See [Response Formatting](response-formatting.md) for the response from the server.
 
+### WebSocket request size limit
+
+A WebSocket request can be up to 1,000,000 bytes. For anything larger, the server refuses the request by closing the connection with the close code `1009` and doesn't send an error response. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %}
+
 ## JSON-RPC Format
 
 To make a JSON-RPC request, send an HTTP **POST** request to the root path (`/`) on the port and IP where the `xrpld` server is listening for JSON-RPC connections. You can use HTTP/1.0 or HTTP/1.1. If you use HTTPS, you should use TLS version 1.2. For security reasons, `rippled` _does not support_ SSL version 3 or earlier.
@@ -84,6 +88,30 @@ The object inside the `params` array can contain the following fields:
 | (Method Parameters) | (Various) | Provide any parameters to the method here. |
 
 See [Response Formatting](response-formatting.md) for the response from the server.
+
+### JSON-RPC request size limit
+
+A JSON-RPC request can be up to 1,000,000 bytes. For anything larger, the server rejects the request with HTTP status 400.
+
+### Batch requests
+
+To send several requests in one HTTP request, set `method` to `batch` and `params` to an array of requests. A batch can contain up to 100 requests (including on admin connections).
+
+Each request in the array uses the JSON-RPC format described on this page. For example, this batch contains two requests:
+
+```json
+{
+  "method": "batch",
+  "params": [
+    {"method": "server_info"},
+    {"method": "ledger", "params": [{"ledger_index": "validated"}]}
+  ]
+}
+```
+
+The response is an array that contains the response to each request, in order. The server refuses a larger batch with HTTP status 400 and the message `Batch has too many entries`. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %}
+
+If the server is too loaded to serve a request in the batch, it returns an error for that specific request and doesn't process the requests after it. The response then contains fewer entries than the original batch. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %}
 
 ## Commandline Format
 
