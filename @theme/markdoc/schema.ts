@@ -4,6 +4,7 @@ import { sourceLinkForLlms } from '../components/SourceLink';
 import { ResposiveGraphicForLlms } from '../components/ResponsiveGraphic'
 import { amendmentsTableForLlms, amendmentDisclaimerForLlms, obsoleteAmendmentsTableForLlms } from '../components/Amendments';
 import { tutorialsLandingForLlms } from '../components/Tutorials/forLlms';
+import { buildProbeForLlms } from '../components/BuildProbe';
 
 export const tutorialsLanding: MarkdocTagSchema & { tagName: string } = {
   tagName: 'tutorials-landing',
@@ -331,4 +332,12 @@ export const responsiveGraphic: Schema & { tagName: string } = {
   render: 'ResponsiveGraphic',
   renderForLlms: ResposiveGraphicForLlms,
   selfClosing: true,
+};
+
+// Temporary build-order probe for a preview build. Don't merge.
+export const buildProbe: MarkdocTagSchema & { tagName: string } = {
+  tagName: 'build-probe',
+  render: 'BuildProbe',
+  selfClosing: true,
+  renderForLlms: buildProbeForLlms,
 };
