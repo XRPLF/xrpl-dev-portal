@@ -5,7 +5,6 @@
 // The same data is written to @theme/data/tutorials-metadata.json for the landing
 // tag's renderForLlms, which runs at build time without access to shared data.
 
-import { join } from 'node:path';
 import { createEntityLoader } from '@redocly/framework/plugin';
 
 import { attachTo } from './blog-posts.js';
@@ -76,7 +75,7 @@ export const tutorialMetadataLoader = createEntityLoader('xrpl:tutorial-metadata
   }
 
   const value = { tutorials, categories, translations };
-  await writeSnapshot(ctx, join(ctx.contentDir, SNAPSHOT_PATH), value);
+  await writeSnapshot(ctx, SNAPSHOT_PATH, value);
   return { value };
 });
 
