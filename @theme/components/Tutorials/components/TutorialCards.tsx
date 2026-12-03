@@ -1,4 +1,4 @@
-import { useThemeHooks } from "@redocly/theme/core/hooks"
+import { useIsMarkdownRender, useThemeHooks } from "@redocly/theme/core/hooks"
 import { Link as RouteLink } from "@redocly/theme/components/Link/Link"
 import { useState } from "react"
 import clsx from "clsx"
@@ -9,8 +9,17 @@ import { formatDate, shownLanguages, type ExternalTutorial, type InternalTutoria
 function LanguageIcons({ languages }: { languages: string[] }) {
   const { useTranslate } = useThemeHooks()
   const { translate } = useTranslate()
+  const isMarkdownRender = useIsMarkdownRender()
   const shown = shownLanguages(languages)
   const names = shown.map((lang) => translate(lang.label)).join(", ")
+  // The Markdown copy keeps text only, so it gets the names instead of the icons
+  if (isMarkdownRender) {
+    return (
+      <span className="tutorial-card__langs">
+        {translate("Languages")}: {names}
+      </span>
+    )
+  }
   return (
     <span className="tutorial-card__langs" role="img" aria-label={`${translate("Languages")}: ${names}`}>
       {shown.map((lang) => (
