@@ -20,13 +20,15 @@ PR titles and descriptions are public: follow the public-content rule in `.claud
 
 ## 2. Wait for the preview build
 
-Reunite reports each build to GitHub as checks on the PR. Poll `gh pr checks <pr>` until the `Project preview` check passes or fails, checking about once a minute (pending means it's still building). If it hasn't finished after about 30 minutes, stop and report that.
+Reunite reports each build to GitHub as checks on the PR. Poll `gh pr checks <pr>` until the `Project preview` check passes or fails, checking about once a minute (pending means it's still building). If it hasn't finished after about 10 minutes, stop and report that.
 
 What GitHub has: each check's state, a one-line description, and a link. The build log isn't on GitHub; it's on Reunite behind a login, so if the check fails or a test needs the log, ask the user to paste it.
 
+A pasted build log and the check links contain project and build IDs, environment variable names, and other account details. Never copy them into PR text, reports, or files; quote only the log lines a test needs.
+
 ## 3. Fetch the preview
 
-When `Project preview` passes, its link is the preview site (`https://xrpl-dev-portal--<branch>.preview.redocly.app`). Fetch pages with `curl`:
+When `Project preview` passes, its link is the preview site (`https://xrpl-dev-portal--<id>.preview.redocly.app`, where `<id>` is a short ID, not the branch name). Always take the URL from the check; don't build it yourself. Fetch pages with `curl`:
 - `.md` pages (`<path>.md`, `text/markdown`) and `/llms.txt` (`text/plain`) hold the production LLM output.
 - A `202` with an HTML body means the preview is still starting: wait a few seconds and retry until you get a `200` with the expected content type.
 
@@ -36,4 +38,4 @@ Run each test in the list you were given. For each one, record pass or fail with
 
 ## 5. Report and clean up
 
-Report the results as a table, then list anything that needs the build log. Finally, ask the user whether to close the draft PR you opened or delete the branch; never do either without approval.
+Report the results as a table, then list anything that needs the build log. Finally, ask the user whether to close the draft PR you opened or delete the branch; never do either without approval. Closing the PR leaves the branch on GitHub, so ask separately before running `git push origin --delete <branch>`.
