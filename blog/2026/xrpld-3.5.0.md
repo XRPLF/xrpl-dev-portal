@@ -4,7 +4,7 @@ date: "2026-12-04"
 template: '../../@theme/templates/blogpost'
 seo:
     title: Introducing XRP Ledger version 3.5.0
-    description: xrpld version 3.5.0 is now available. This version introduces the fixCleanup3_5_0 amendment, registers four amendments that are not yet supported, retires the fixAMMv1_1 amendment, and includes API changes, new configuration options, and assorted bug fixes.
+    description: xrpld version 3.5.0 is now available. This version introduces the fixCleanup3_5_0 amendment, retires the fixAMMv1_1 amendment, and includes API changes, new configuration options, and assorted bug fixes.
 labels:
     - xrpld Release Notes
 markdown:
@@ -15,10 +15,9 @@ markdown:
 
 Version 3.5.0 of `xrpld`, the reference server implementation of the XRP Ledger protocol, is now available.
 
-This release introduces one new amendment that servers can vote for, registers four amendments that are not yet supported, and changes the status of three existing amendments:
+This release introduces one new amendment and changes the status of three existing amendments:
 
 - **fixCleanup3_5_0**: Bundles amendment-gated fixes.
-- **Cosign**, **SmartEscrow**, **LendingProtocolV1_2**, and **ConfidentialMPTKeyRotation**: These amendments are registered in this release but are not yet supported, so servers running 3.5.0 do not vote for them.
 - **fixAMMv1_1**: This amendment is retired, making it a permanent part of the protocol.
 - **XChainBridge** and **fixXChainRewardRounding**: These amendments are marked obsolete. Servers running 3.5.0 no longer vote for them.
 
@@ -65,10 +64,6 @@ For other platforms, please [build from source](https://github.com/XRPLF/rippled
     - Ranks payment strands again when an unusable offer at the top of a book skewed the earlier ranking, so a multi-path payment fills strands in ranking order. ([`7307ec804`](https://github.com/XRPLF/rippled/commit/7307ec804))
     - Leaves a payment strand out of the ranking when its top offer's quality overflows once the transfer fee is applied, instead of failing the transaction with `tecINTERNAL`. ([`2e915e047`](https://github.com/XRPLF/rippled/commit/2e915e047))
     - Fails a payment strand cleanly when IOU step amounts overflow as they are summed. ([`5bdfe6329`](https://github.com/XRPLF/rippled/commit/5bdfe6329))
-- **Cosign**: Adds the `TransactionProposalCreate` and `TransactionProposalCancel` transactions and the `TransactionProposal` ledger entry, which post an unsigned transaction on the ledger while signatures are collected. It also adds the `terTICKET_RESERVED` result code. Not yet supported. ([#8205](https://github.com/XRPLF/rippled/pull/8205), [#8538](https://github.com/XRPLF/rippled/pull/8538), [#8130](https://github.com/XRPLF/rippled/pull/8130))
-- **SmartEscrow**: Adds `Bytecode` and `Data` fields to escrows, a `Gas` field to `EscrowFinish`, and fee voting for the gas limit, bytecode size limit, and gas price. It also adds the result codes `temINVALID_BYTECODE`, `tefNO_BYTECODE`, `tefBYTECODE_NOT_INCLUDED`, `tefTEMP_DISABLED`, `tefEXCEEDS_LIMIT`, `tecOUT_OF_GAS`, and `tecBYTECODE_REJECTED`. Not yet supported. ([#8157](https://github.com/XRPLF/rippled/pull/8157), [#8214](https://github.com/XRPLF/rippled/pull/8214), [#8215](https://github.com/XRPLF/rippled/pull/8215))
-- **LendingProtocolV1_2**: Extends `LendingProtocolV1_1` with fixed-precision accounting for vaults and loans, permissioned domain and credential checks, and lending transactions as inner transactions of a `Batch`. Not yet supported. ([#8185](https://github.com/XRPLF/rippled/pull/8185), [#8257](https://github.com/XRPLF/rippled/pull/8257), [#8460](https://github.com/XRPLF/rippled/pull/8460), [#8271](https://github.com/XRPLF/rippled/pull/8271), [#8260](https://github.com/XRPLF/rippled/pull/8260), [#8258](https://github.com/XRPLF/rippled/pull/8258), [#6517](https://github.com/XRPLF/rippled/pull/6517), [#8244](https://github.com/XRPLF/rippled/pull/8244))
-- **ConfidentialMPTKeyRotation**: Adds the `ConfidentialMPTHolderKeyUpdate` and `ConfidentialMPTMirrorUpdate` transactions, which rotate or recover a holder's encryption key, and key rotation support in `MPTokenIssuanceSet`. Not yet supported. ([#7915](https://github.com/XRPLF/rippled/pull/7915), [#8192](https://github.com/XRPLF/rippled/pull/8192), [#8210](https://github.com/XRPLF/rippled/pull/8210), [#8266](https://github.com/XRPLF/rippled/pull/8266), [#8325](https://github.com/XRPLF/rippled/pull/8325))
 - The `fixAMMv1_1` amendment is retired. ([#8226](https://github.com/XRPLF/rippled/pull/8226))
 - The `XChainBridge` and `fixXChainRewardRounding` amendments are marked obsolete. ([`0861e7f61`](https://github.com/XRPLF/rippled/commit/0861e7f61))
 
@@ -111,7 +106,6 @@ These changes can affect existing clients. For the complete list of API changes,
 - `maximum_txn_per_account` in `[transaction_queue]` now also limits how many transactions from the network the server holds for one account to retry in the next open ledger. ([`a2e85db56`](https://github.com/XRPLF/rippled/commit/a2e85db56))
 - `max_untrusted_count` in `[overlay]` now sets how many manifests the server relays and serves for validators it does not list. The server also holds manifests for unlisted validators in a local probation tier, four times that size, until it sees the validator validating. The default is 300. ([`3d0dfea2b`](https://github.com/XRPLF/rippled/commit/3d0dfea2b), [`1d952bdc2`](https://github.com/XRPLF/rippled/commit/1d952bdc2))
 - With `[relay_proposals]` and `[relay_validations]` set to `trusted`, the server now also relays untrusted proposals and validations that come from cluster peers. With `[relay_validations]` set to `all`, it relays untrusted validations from cluster peers too. ([`2540c3e65`](https://github.com/XRPLF/rippled/commit/2540c3e65))
-- Added the `gas_limit`, `bytecode_size_limit`, and `gas_price` options to `[voting]`, for voting on Smart Escrow fee settings. They have no effect until the `SmartEscrow` amendment is supported. ([#8214](https://github.com/XRPLF/rippled/pull/8214))
 - The `--ledgerfile` option now rejects a ledger file whose `close_time_resolution` is not 10, 20, 30, 60, 90, or 120 seconds. ([`0c9096760`](https://github.com/XRPLF/rippled/commit/0c9096760))
 
 
