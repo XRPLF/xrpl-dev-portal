@@ -1,6 +1,5 @@
 // Data model for the tutorials landing page. Pure TypeScript with no React or
-// Node imports, so both the page component and the Markdown rendering for AI
-// readers in forLlms.ts can share it.
+// Node imports.
 import { sectionConfig, type PinnedExternalTutorial, type PinnedTutorial } from "docs/tutorials/sections.config"
 
 // ── Types ───────────────────────────────────────────────────────────────────
@@ -26,7 +25,7 @@ export interface SidebarCategory {
 /** Translated title and description per locale, keyed by the English URL path */
 export type TutorialTranslations = Record<string, Record<string, { title: string; description: string }>>
 
-/** Shared data from the tutorial-metadata plugin, also written to @theme/data/tutorials-metadata.json */
+/** Shared data from the tutorial-metadata plugin */
 export interface TutorialMetadata {
   tutorials: InternalTutorial[]
   categories: SidebarCategory[]
@@ -62,8 +61,8 @@ const MAX_WHATS_NEW = 3
 // collapsing nine to six would hide one row behind a click.
 export const MAX_PER_TOPIC = 6
 export const COLLAPSE_THRESHOLD = 9
-// Mirrors seo.siteUrl in redocly.yaml. Used for the absolute URLs in JSON-LD and
-// the LLM Markdown, neither of which has access to the site config at render time.
+// Mirrors seo.siteUrl in redocly.yaml. Used for the absolute URLs in JSON-LD,
+// which has no access to the site config at render time.
 export const SITE_URL = "https://xrpl.org"
 const DEFAULT_LOCALE = "en-US"
 export const DIRECTORY_ID = "all-tutorials"
@@ -90,9 +89,8 @@ export const WHATS_NEW = sectionConfig["whats-new"]
 export const WHATS_NEW_TITLE = WHATS_NEW?.title ?? "What's New"
 
 // ── Page copy ───────────────────────────────────────────────────────────────
-// Every heading, sentence and link that is not tutorial data lives here, so
-// the React page and the LLM Markdown render the same content. Edit copy here,
-// not in the renderers.
+// Every heading, sentence and link that is not tutorial data lives here. Edit
+// copy here, not in the components.
 
 export const NETWORKS = [
   { id: "mainnet", name: "Mainnet", ws: "wss://xrplcluster.com", rpc: "https://xrplcluster.com" },
@@ -208,8 +206,7 @@ function localizeTutorials(
 export interface TutorialsLanding {
   /**
    * URL prefix for the locale, "" for English. Realm's Link localizes internal
-   * paths itself; this is only for absolute URLs built by hand (JSON-LD, the
-   * LLM Markdown).
+   * paths itself; this is only for absolute URLs built by hand (JSON-LD).
    */
   prefix: string
   sections: TutorialSection[]
@@ -218,8 +215,7 @@ export interface TutorialsLanding {
 
 /**
  * Everything the page shows for one locale: translated titles where a translated
- * page exists, topics in config order, and the What's New row. Shared by the
- * React page and the LLM Markdown renderer.
+ * page exists, topics in config order, and the What's New row.
  */
 export function buildLanding(metadata: TutorialMetadata | undefined, locale: string | undefined): TutorialsLanding {
   const prefix = localePrefix(locale)

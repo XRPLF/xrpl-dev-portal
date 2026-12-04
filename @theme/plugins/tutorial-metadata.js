@@ -1,15 +1,15 @@
 // @ts-check
+// Tutorial metadata with last-modified dates (git, the same as "Last updated"), read on
+// the tutorials landing page as `usePageSharedData('tutorial-metadata')`.
+// Only tutorials that appear in the sidebar navigation (sidebars.yaml) are included.
 
-// Realm has no public API for reading another plugin's shared data; this is
-// the same internal helper index-pages.js uses to read the resolved sidebar.
-import { readSharedData } from '@redocly/realm/dist/server/utils/shared-data.js';
-import { readFile, writeFile } from 'fs/promises';
-import { resolve } from 'path';
-import { detectTutorialLanguages } from './tutorial-languages.js';
+import { createEntityLoader } from '@redocly/framework/plugin';
 
-const LANDING_PAGE = 'docs/tutorials/index.md';
+import { attachTo } from './blog-posts.js';
+
 const SHARED_DATA_KEY = 'tutorial-metadata';
-const SNAPSHOT_PATH = '@theme/data/tutorials-metadata.json';
+const LANDING_PAGE = 'docs/tutorials/index.page.tsx';
+const ROUTES = ['/docs/tutorials', '/ja/docs/tutorials', '/es-es/docs/tutorials'];
 
 /**
  * @typedef {object} Tutorial
@@ -23,138 +23,102 @@ const SNAPSHOT_PATH = '@theme/data/tutorials-metadata.json';
  */
 
 /**
- * @typedef {object} NavItem Resolved sidebar entry, see ResolvedNavItem in @redocly/config
- * @property {string} [type] "link" or "group"
- * @property {string} [label]
- * @property {string} [fsPath] Content-relative path of the page
- * @property {NavItem[]} [items]
+ * @typedef {object} TutorialFile A tutorial listed in the sidebar
+ * @property {string} path Content-relative path of the file
+ * @property {string} slug Route slug of the page
+ * @property {string} key Key of the page's per-file entity, see tutorialLoader in plugin.js
+ * @property {string} category
+ * @property {string} description
+ * @property {string[]} labels
  */
 
 /**
- * @typedef {object} TutorialSidebar
- * @property {Array<{id: string, title: string}>} categories Topics in sidebar order
- * @property {Map<string, string>} pageCategory Content-relative page path to its category id
+ * @typedef {object} TranslatedFile A locale's own copy of a tutorial
+ * @property {string} locale
+ * @property {string} slug Route slug of the English page, the key the landing page looks up
+ * @property {string} key Key of the translated file's per-file entity
+ * @property {string} description
  */
 
-/**
- * Plugin that collects the data behind the tutorials landing page: every
- * tutorial in the sidebar with its title, description, last change, topic,
- * labels and languages, plus translated titles for each locale.
- *
- * Runs after routes are created so it can read Realm's resolved sidebar,
- * route slugs, nav titles and git dates instead of parsing files itself.
- * The result is shared data on the landing page in every locale, and a JSON
- * snapshot for the page's LLM Markdown rendering.
- */
-export function tutorialMetadata() {
-  // Result of the last full run. The dev server re-runs this hook on every
-  // change, and on some of those runs the sidebar shared data is not available
-  // yet; the previous result is kept rather than publishing an empty page.
-  let lastData = null;
+export const tutorialMetadataLoader = createEntityLoader('xrpl:tutorial-metadata', async (ctx) => {
+  const { tutorials: files, categories, locales, translated } = ctx.args;
+  /** @type {Tutorial[]} */
+  const tutorials = [];
 
-  /** @type {import('@redocly/realm/dist/server/types').ExternalPlugin} */
-  const instance = {
-    id: 'tutorial-metadata',
-    afterRoutesCreated: async (actions, { fs, cache, logger }) => {
-      try {
-        const sidebar = await readTutorialSidebar(actions);
-        const locales = getLocales(actions, fs);
-        const data = sidebar ? await collectTutorials(sidebar, locales, actions, fs, cache) : lastData;
-        if (!data) {
-          logger.warn('[tutorial-metadata] Tutorials section not found in sidebar');
-          return;
-        }
-        lastData = data;
-
-        const dataId = await actions.createSharedData(SHARED_DATA_KEY, data);
-        for (const locale of [locales.defaultLocale, ...locales.translated]) {
-          const route = actions.getRouteByFsPath(locales.pathFor(locale, LANDING_PAGE));
-          if (route) actions.addRouteSharedData(route.slug, SHARED_DATA_KEY, dataId);
-        }
-
-        await writeSnapshot(resolve(actions.contentDir, SNAPSHOT_PATH), data);
-      } catch (e) {
-        logger.error('[tutorial-metadata] Failed to collect tutorials: %s', e instanceof Error ? e.stack ?? e.message : String(e));
-      }
-    },
-  };
-  return instance;
-}
-
-/**
- * Every tutorial in the sidebar with its metadata, newest first, plus the
- * categories and translations the landing page needs.
- *
- * @param {TutorialSidebar} sidebar
- * @param {ReturnType<typeof getLocales>} locales
- * @param {import('@redocly/realm/dist/server/types').AfterRoutesCreatedActions} actions
- * @param {import('@redocly/realm/dist/server/fs/content-fs').ContentFs} fs
- * @param {import('@redocly/realm/dist/server/fs/cache').Cache} cache
- */
-async function collectTutorials({ categories, pageCategory }, locales, actions, fs, cache) {
-  /** @type {Array<{fsPath: string, tutorial: Tutorial}>} */
-  const pages = [];
-  for (const [fsPath, category] of pageCategory) {
-    const route = actions.getRouteByFsPath(fsPath);
-    const title = await route?.getNavText?.();
-    const lastModified = await fs.getLastModified(fsPath);
-    if (!route || !title || !lastModified) continue;
-
-    const { data: { frontmatter } } = await cache.load(fsPath, 'markdown-frontmatter');
-    const { data: { ast } } = await cache.load(fsPath, 'markdown-ast');
-
-    pages.push({
-      fsPath,
-      tutorial: {
-        path: toUrlPath(route.slug),
-        title,
-        description: frontmatter?.seo?.description || '',
-        lastModified,
-        category,
-        labels: Array.isArray(frontmatter?.labels) ? frontmatter.labels.map(String) : [],
-        languages: detectTutorialLanguages(ast, fsPath, title),
-      },
+  for (const { slug, key, category, description, labels } of files) {
+    const { title, languages, lastModified } = await ctx.entities.load(key);
+    if (!lastModified || !title) continue;
+    tutorials.push({
+      path: toUrlPath(slug),
+      title,
+      description,
+      lastModified,
+      category,
+      labels,
+      languages,
     });
   }
 
   // Newest first, for the landing page's What's New row
-  pages.sort((a, b) => Date.parse(b.tutorial.lastModified) - Date.parse(a.tutorial.lastModified));
+  tutorials.sort((a, b) => new Date(b.lastModified).getTime() - new Date(a.lastModified).getTime());
 
-  return {
-    tutorials: pages.map((page) => page.tutorial),
-    categories,
-    translations: await readTranslations(pages, locales, actions, fs, cache),
-  };
-}
+  // Translated title and description per locale, keyed by the English URL path
+  /** @type {Record<string, Record<string, {title: string, description: string}>>} */
+  const translations = Object.fromEntries(locales.map((locale) => [locale, {}]));
+  for (const { locale, slug, key, description } of translated) {
+    const { title } = await ctx.entities.load(key);
+    if (!title) continue;
+    translations[locale][toUrlPath(slug)] = { title, description };
+  }
+
+  return { value: { tutorials, categories, translations } };
+});
 
 /**
- * Topics and page membership from the tutorials section of the resolved
- * sidebar. Each top-level group under Tutorials is a category; pages under it
- * (at any depth) belong to it. Pages directly under Tutorials, such as
- * public-servers.md, are not tutorials and are skipped.
- *
- * @param {import('@redocly/realm/dist/server/types').AfterRoutesCreatedActions} actions
- * @returns {Promise<TutorialSidebar | null>} Null when the sidebar is not available on this run
+ * `tutorials`: every tutorial file, translations included, with the key of its
+ * per-file entity. Only files listed in the sidebar become tutorials; a locale's
+ * file for one of them becomes a translation.
  */
-async function readTutorialSidebar(actions) {
-  const sidebarId = actions.getRouteSharedDataByFsPath(LANDING_PAGE)?.sidebar;
-  const sidebar = /** @type {{ items?: NavItem[] } | undefined} */ (
-    sidebarId ? await readSharedData(sidebarId, actions.outdir) : undefined
-  );
-  const landing = findNavItem(sidebar?.items ?? [], (item) => item.fsPath === LANDING_PAGE);
-  if (!landing) return null;
+export async function tutorialMetadata(ctx, tutorials) {
+  const { pageCategory, categories } = extractSidebarData(await ctx.io.readFile('sidebars.yaml'));
+  const { localeContext } = ctx;
 
-  /** @type {Array<{id: string, title: string}>} */
-  const categories = [];
-  /** @type {Map<string, string>} */
-  const pageCategory = new Map();
-  for (const group of landing.items ?? []) {
-    if (group.type !== 'group' || !group.label) continue;
-    const id = group.label.toLowerCase().replace(/\s+/g, '-');
-    categories.push({ id, title: group.label });
-    for (const fsPath of collectPagePaths(group)) pageCategory.set(fsPath, id);
+  /** @type {TutorialFile[]} */
+  const listed = [];
+  /** @type {Map<string, TutorialFile>} */
+  const byPath = new Map();
+  for (const { path, key, frontmatter } of tutorials) {
+    if (localeContext.isL10nPath(path) || !pageCategory.has(path)) continue;
+    const slug = ctx.routes.byFilePath(path)?.slug ?? defaultSlug(path);
+    const tutorial = {
+      path,
+      slug,
+      key,
+      category: pageCategory.get(path),
+      description: frontmatter?.seo?.description || '',
+      labels: Array.isArray(frontmatter?.labels) ? frontmatter.labels.map(String) : [],
+    };
+    listed.push(tutorial);
+    byPath.set(path, tutorial);
   }
-  return { categories, pageCategory };
+
+  // A locale with no file of its own serves the English page at its own URL,
+  // so only a file under @l10n counts as a translation.
+  /** @type {TranslatedFile[]} */
+  const translated = [];
+  for (const { path, key, frontmatter } of tutorials) {
+    if (!localeContext.isL10nPath(path)) continue;
+    const { locale, canonicalPath } = localeContext.splitLocaleFromPath(path);
+    const tutorial = byPath.get(canonicalPath);
+    if (!tutorial) continue;
+    translated.push({ locale, slug: tutorial.slug, key, description: frontmatter?.seo?.description || '' });
+  }
+
+  const ref = tutorialMetadataLoader.withArgs(
+    { tutorials: listed, categories, locales: localeContext.locales, translated },
+    { stableKey: 'xrpl:tutorial-metadata' },
+  );
+  return { entities: [ref], attach: attachTo(ctx, ROUTES, SHARED_DATA_KEY, ref) };
 }
 
 /** Route slug to the URL path used in links and sections.config.ts: always with a trailing slash */
@@ -162,98 +126,85 @@ function toUrlPath(slug) {
   return slug.endsWith('/') ? slug : `${slug}/`;
 }
 
-/**
- * Depth-first search of a nav tree
- * @param {NavItem[]} items
- * @param {(item: NavItem) => boolean} predicate
- * @returns {NavItem | undefined}
- */
-function findNavItem(items, predicate) {
-  for (const item of items) {
-    if (predicate(item)) return item;
-    const found = findNavItem(item.items ?? [], predicate);
-    if (found) return found;
-  }
-  return undefined;
+/** The slug a content path gets when its frontmatter does not override it */
+function defaultSlug(path) {
+  return '/' + path.replace(/\/index\.md$/, '').replace(/\.md$/, '');
 }
 
 /**
- * Content-relative paths of every page inside a nav group, including nested groups
- * @param {NavItem} group
- */
-function collectPagePaths(group) {
-  /** @type {string[]} */
-  const paths = [];
-  for (const item of group.items ?? []) {
-    if (item.type === 'group') paths.push(...collectPagePaths(item));
-    else if (item.fsPath) paths.push(item.fsPath);
-  }
-  return paths;
-}
-
-/**
- * Locales from the site config, with a helper that turns a content-relative
- * path into the path of its copy in a locale (unchanged for the default locale).
+ * Extract tutorial page paths and categories from sidebars.yaml.
  *
- * @param {import('@redocly/realm/dist/server/types').AfterRoutesCreatedActions} actions
- * @param {import('@redocly/realm/dist/server/fs/content-fs').ContentFs} fs
- */
-function getLocales(actions, fs) {
-  const l10n = actions.getConfig().l10n;
-  const defaultLocale = l10n?.defaultLocale ?? '';
-  const translated = (l10n?.locales ?? [])
-    .map((locale) => locale.code)
-    .filter((code) => code !== defaultLocale);
-  const pathFor = (locale, relativePath) =>
-    locale === defaultLocale ? relativePath : `${fs.localizationFolder}/${locale}/${relativePath}`;
-  return { defaultLocale, translated, pathFor };
-}
-
-/**
- * Translated title and description per locale, keyed by the English URL path.
- * Realm gives every page a route in every locale. When a locale has no
- * translated file, that route just serves the English page, so only a locale
- * with its own file counts as translated.
+ * Returns:
+ * - pageCategory: Map of relativePath to category id (slug)
+ * - categories: Array of { id, title } in sidebar display order
  *
- * @param {Array<{fsPath: string, tutorial: Tutorial}>} pages
- * @param {ReturnType<typeof getLocales>} locales
- * @param {import('@redocly/realm/dist/server/types').AfterRoutesCreatedActions} actions
- * @param {import('@redocly/realm/dist/server/fs/content-fs').ContentFs} fs
- * @param {import('@redocly/realm/dist/server/fs/cache').Cache} cache
- * @returns {Promise<Record<string, Record<string, {title: string, description: string}>>>}
+ * Top-level groups under the tutorials section become categories.
+ * Pages not inside a group (e.g. public-servers.md) are skipped.
  */
-async function readTranslations(pages, locales, actions, fs, cache) {
-  /** @type {Record<string, Record<string, {title: string, description: string}>>} */
-  const translations = {};
-  for (const locale of locales.translated) {
-    translations[locale] = {};
-    for (const { fsPath, tutorial } of pages) {
-      const localizedPath = locales.pathFor(locale, fsPath);
-      const file = fs.getFileInfo(localizedPath);
-      if (!file || file.isVirtual) continue; // no translated file; Realm points the route at the English page
-      const route = actions.getRouteByFsPath(localizedPath);
-      if (!route) continue;
+export function extractSidebarData(content) {
+  /** @type {Map<string, string>} */
+  const pageCategory = new Map();
+  /** @type {Array<{id: string, title: string}>} */
+  const categories = [];
 
-      const title = await route.getNavText?.();
-      if (!title) continue;
-      const { data: { frontmatter } } = await cache.load(localizedPath, 'markdown-frontmatter');
-      translations[locale][tutorial.path] = { title, description: frontmatter?.seo?.description || '' };
+  try {
+    const lines = content.split('\n');
+
+    let inTutorials = false;
+    let entryIndent = -1;       // indent of the tutorials entry itself
+    let topItemIndent = -1;     // indent of direct children (groups/pages)
+    let currentCategory = null; // current top-level group { id, title }
+
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+      const indent = line.search(/\S/);
+
+      // Detect the tutorials section
+      if (trimmed.includes(`page: ${LANDING_PAGE}`)) {
+        inTutorials = true;
+        entryIndent = indent;
+        continue;
+      }
+
+      if (!inTutorials) continue;
+
+      // Exit tutorials when we reach a sibling entry at the same indent
+      if (indent <= entryIndent && trimmed.startsWith('- ')) {
+        break;
+      }
+
+      // Detect the indent of top-level items (first `- ` under tutorials items)
+      if (topItemIndent === -1 && trimmed.startsWith('- ')) {
+        topItemIndent = indent;
+      }
+
+      // Top-level group - start a new category
+      if (indent === topItemIndent && trimmed.startsWith('- group:')) {
+        const title = trimmed.replace('- group:', '').trim();
+        const id = title.toLowerCase().replace(/\s+/g, '-');
+        currentCategory = { id, title };
+        categories.push(currentCategory);
+        continue;
+      }
+
+      // Top-level page (no group, e.g. public-servers.md) - reset current category
+      if (indent === topItemIndent && trimmed.startsWith('- page:')) {
+        currentCategory = null;
+        continue;
+      }
+
+      // Nested page under a group - assign to current category
+      if (currentCategory) {
+        const pageMatch = trimmed.match(/^- page:\s+(docs\/tutorials\/\S+\.md)/);
+        if (pageMatch) {
+          pageCategory.set(pageMatch[1], currentCategory.id);
+        }
+      }
     }
+  } catch (err) {
+    console.log('[tutorial-metadata] Warning: Could not read sidebars.yaml:', String(err));
   }
-  return translations;
-}
 
-/**
- * Write plugin data to a JSON file for the tutorials landing tag's renderForLlms,
- * which runs at build time without access to shared data. Skips the write when
- * nothing changed so the dev server's file watcher is not retriggered.
- * @param {string} filePath
- * @param {unknown} data
- */
-async function writeSnapshot(filePath, data) {
-  const next = JSON.stringify(data, null, 2) + '\n';
-  const current = await readFile(filePath, 'utf8').catch(() => null);
-  if (current !== next) {
-    await writeFile(filePath, next, 'utf8');
-  }
+  return { pageCategory, categories };
 }
