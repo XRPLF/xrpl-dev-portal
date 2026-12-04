@@ -128,7 +128,7 @@ Use these methods to retrieve vault information.
 
 The following methods are deprecated and either have been removed, or may be removed without further notice:
 
-* **`owner_info`** - Use [`account_objects`](account-methods/account_objects.md) instead.
+* **`owner_info`** - Only admin connections can use this method; all other clients should use [`account_objects`](account-methods/account_objects.md) instead. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}Updated in: xrpld 3.5.0{% /badge %}
 * **[`tx_history`](transaction-methods/tx_history.md)** - Use either the [account_tx method][], or the [ledger method][] with the `transactions` field set to `true`.
 
 {% raw-partial file="/docs/_snippets/common-links.md" /%}

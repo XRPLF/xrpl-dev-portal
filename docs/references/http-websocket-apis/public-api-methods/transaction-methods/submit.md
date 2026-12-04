@@ -81,7 +81,7 @@ The request includes the following parameters:
 | `Field`        | Type    | Description                                       |
 |:---------------|:--------|:--------------------------------------------------|
 | `tx_json`      | Object  | [Transaction definition](../../../protocol/transactions/index.md) in JSON format, optionally omitting any auto-fillable fields. |
-| `signature_target` | String | _(Optional)_ Specifies where in the transaction metadata the signature information should be stored. Valid values are `CounterpartySignature` and `SponsorSignature`; any other value returns an `invalidParams` error. |
+| `signature_target` | String | _(Optional)_ Specifies which object in the transaction should store the signature information. Valid values are `CounterpartySignature` and `SponsorSignature`; any other value returns an `invalidParams` error. The server checks the specified object, not the top level of `tx_json`, for an existing signature. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}Updated in: xrpld 3.5.0{% /badge %} |
 | `secret`       | String  | _(Optional)_ Secret key of the account supplying the transaction, used to sign it. Do not send your secret to untrusted servers or through unsecured network connections. Cannot be used with `key_type`, `seed`, `seed_hex`, or `passphrase`. |
 | `seed`         | String  | _(Optional)_ Secret key of the account supplying the transaction, used to sign it. Must be in the XRP Ledger's [base58][] format. If provided, you must also specify the `key_type`. Cannot be used with `secret`, `seed_hex`, or `passphrase`. |
 | `seed_hex`     | String  | _(Optional)_ Secret key of the account supplying the transaction, used to sign it. Must be in hexadecimal format. If provided, you must also specify the `key_type`. Cannot be used with `secret`, `seed`, or `passphrase`. |
@@ -322,6 +322,7 @@ The response follows the [standard format][], with a successful result containin
 ## Possible Errors
 
 * Any of the [universal error types][].
+* `alreadyMultisig` - The `tx_json` already has a `Signers` array, so the server can't add a single signature. (Sign-and-Submit mode only)
 * `amendmentBlocked` - The transaction cannot be submitted to the network because the `xrpld` server is [amendment blocked](../../../../concepts/networks-and-servers/amendments.md#amendment-blocked-servers).
 * `highFee` - The `fee_mult_max` parameter was specified, but the server's current fee multiplier exceeds the specified one. (Sign-and-Submit mode only)
 * `internalJson` - An internal error occurred when serializing the transaction to JSON. This could be caused by many aspects of the transaction, including a bad signature or some fields being malformed.
