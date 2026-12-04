@@ -327,9 +327,11 @@ xrpld json ledger_entry '{ "bridge_account": "rf7zCh1aPD2DpeJVo6keG5Cf1TVyAKMFpR
 
 Retrieve a [Check entry][], which is a potential payment that can be cashed by its recipient.
 
-| Field   | Type   | Required? | Description                                               |
-|:--------|:-------|:----------|:----------------------------------------------------------|
-| `check` | String | Yes       | The [ledger entry ID][] of a [Check entry][] to retrieve. |
+| Field           | Type                 | Required? | Description |
+|:----------------|:---------------------|:----------|:------------|
+| `check`         | Object or String     | Yes       | The [Check entry][] to retrieve. If a string, must be the [ledger entry ID][] of the Check, as hexadecimal. If an object, requires `account` and `seq` sub-fields. {% badge href="https://github.com/XRPLF/rippled/releases/tag/3.5.0" %}Updated in: xrpld 3.5.0{% /badge %} |
+| `check.account` | String - [Address][] | Yes       | The account that created the Check (the sender). |
+| `check.seq`     | Unsigned Integer     | Yes       | The [Sequence Number][] of the transaction that created the Check. |
 
 {% tabs %}
 
@@ -1069,9 +1071,11 @@ xrpld json ledger_entry '{ "nft_page": "255DD86DDF59D778081A06D02701E9B2C9F4F01D
 
 Retrieve an [NFTokenOffer entry][], which represents an offer to buy, sell, or transfer an [NFT][].
 
-| Field       | Type   | Required? | Description |
-|:------------|:-------|:----------|:------------|
-| `nft_offer` | String | Yes       | The [ledger entry ID][] of an NFT offer to retrieve. |
+| Field             | Type                 | Required? | Description |
+|:------------------|:---------------------|:----------|:------------|
+| `nft_offer`       | Object or String     | Yes       | The NFT offer to retrieve. If a string, must be the [ledger entry ID][] of the NFTokenOffer, as hexadecimal. If an object, requires `owner` and `seq` sub-fields. {% badge href="https://github.com/XRPLF/rippled/releases/tag/3.5.0" %}Updated in: xrpld 3.5.0{% /badge %} |
+| `nft_offer.owner` | String - [Address][] | Yes       | The account that created the NFT offer. |
+| `nft_offer.seq`   | Unsigned Integer     | Yes       | The [Sequence Number][] of the transaction that created the NFT offer. |
 
 {% tabs %}
 
@@ -1226,9 +1230,12 @@ xrpld json ledger_entry '{ "oracle": { "account": "rNZ9m6AP9K7z3EVg6GhPMx36V4QmZ
 
 Retrieve a [PayChannel entry](../../../protocol/ledger-data/ledger-entry-types/paychannel.md), which holds XRP for asynchronous payments.
 
-| Field             | Type   | Required? | Description                                     |
-|:------------------|:-------|:----------|:------------------------------------------------|
-| `payment_channel` | String | Yes       | The [ledger entry ID][] of the `PayChannel` to retrieve. |
+| Field                         | Type                 | Required? | Description |
+|:------------------------------|:---------------------|:----------|:------------|
+| `payment_channel`             | Object or String     | Yes       | The `PayChannel` to retrieve. If a string, must be the [ledger entry ID][] of the `PayChannel`, as hexadecimal. If an object, requires `account`, `destination`, and `seq` sub-fields. {% badge href="https://github.com/XRPLF/rippled/releases/tag/3.5.0" %}Updated in: xrpld 3.5.0{% /badge %} |
+| `payment_channel.account`     | String - [Address][] | Yes       | The source account that created the payment channel. |
+| `payment_channel.destination` | String - [Address][] | Yes       | The destination account of the payment channel. |
+| `payment_channel.seq`         | Unsigned Integer     | Yes       | The [Sequence Number][] of the transaction that created the payment channel. |
 
 {% tabs %}
 
@@ -1384,9 +1391,10 @@ xrpld json ledger_entry '{ "ripple_state": { "accounts": ["rf1BiGeXwwQoi8Z2ueFYT
 
 Retrieve a [SignerList entry][], which contains a list of accounts that, as a group, are authorized to sign a transaction in place of an individual account by multi-signing.
 
-| Field         | Type   | Required? | Description |
-|:--------------|:-------|:----------|:------------|
-| `signer_list` | String | Yes       | The [ledger entry ID][] of the `SignerList`. |
+| Field                 | Type                 | Required? | Description |
+|:----------------------|:---------------------|:----------|:------------|
+| `signer_list`         | Object or String     | Yes       | The `SignerList` to retrieve. If a string, must be the [ledger entry ID][] of the `SignerList`, as hexadecimal. If an object, requires the `account` sub-field. {% badge href="https://github.com/XRPLF/rippled/releases/tag/3.5.0" %}Updated in: xrpld 3.5.0{% /badge %} |
+| `signer_list.account` | String - [Address][] | Yes       | The account that owns the `SignerList`. |
 
 {% tabs %}
 
@@ -1851,7 +1859,7 @@ An example of a successful response:
 * `malformedAddress` - The request improperly specified an [Address][] field.
 * `malformedCurrency` - The request improperly specified a [Currency Code][] field.
 * `malformedDocumentID` - The request improperly specified the `oracle.oracle_document_id` sub-field.
-* `malformedOwner` - The request improperly specified the `escrow.owner` sub-field.
+* `malformedOwner` - The request improperly specified an `owner` sub-field, such as `escrow.owner` or `nft_offer.owner`.
 * `malformedRequest` - The request provided an invalid combination of fields, or provided the wrong type for one or more fields.
 * `unexpectedLedgerType` - The request specified a query parameter, but provided a [ledger entry ID][] that doesn't match the expected ledger entry type.
 * `unknownOption` [API v1][] - The fields provided in the request did not match any of the expected request formats.
