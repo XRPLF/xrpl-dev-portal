@@ -968,12 +968,18 @@ This amendment is a collection of fixes for transaction signing, payments, Autom
 
 - Rejects known-invalid Ed25519 public key encodings in transaction signing keys, the `MessageKey` of `AccountSet`, the public key of `PaymentChannelCreate` and `PaymentChannelClaim`, and the public key of XChain attestation transactions. Invalid signing keys fail with `temBAD_SIGNATURE`; the other fields fail with `temMALFORMED`.
 - Rejects a multi-signed `SponsorSignature`, `CounterpartySignature`, or `BatchSigner` that has a present but empty `SigningPubKey` with `temBAD_SIGNATURE`.
+- Changes `PaymentChannelClaim` to reject a transaction that has a `PublicKey` but no `Signature` with `temMALFORMED`.
 - Changes `Payment` to reject non-canonical path elements with `temBAD_PATH`.
 - Changes an all-or-nothing `Batch` to be rejected in the open ledger if an inner transaction uses a `Sequence` or `Ticket` that is already consumed. Without this amendment, the batch pays its outer fee and then always fails.
 - Detects int64 overflow in XRP and MPT amounts, clamps invalid XRP amounts in order book quality calculations, and uses exact integer arithmetic for MPT costs in `Payment`, so a payment never charges more than `SendMax`.
 - Requires an account to be authorized for both assets in an AMM pool before it can spend LPTokens in `AMMBid` or acquire LPTokens with `OfferCreate`. When crossing offers, removes any LPToken offer whose owner is no longer authorized for the pool's assets.
 - Changes `AMMBid` to fail if the price or the burned amount rounds to zero LPTokens. Without this amendment, the bidder gets the auction slot for free.
+- Changes `AMMBid` to fail with `tecAMM_FAILED` if burning LPTokens would leave the AMM's LPToken balance below `sqrt(asset1 * asset2) / 10,000`.
 - Fixes a passive `OfferCreate` admitting every offer when the taker's price is not representable.
+- Keeps a funded offer in the order book when a payment strand marked it for removal only because an earlier pass of the same payment used up its owner's funds.
+- Ranks payment strands again when an unusable offer at the top of a book skewed the earlier ranking, so a multi-path payment fills strands in ranking order.
+- Leaves a payment strand out of the ranking when its top offer's quality overflows once the transfer fee is applied. Without this amendment, the transaction fails with `tecINTERNAL`.
+- Fails a payment strand cleanly when IOU step amounts overflow as they are summed.
 - Changes `EscrowFinish` to reject malformed conditions and fulfillments during preflight.
 - Charges the asset's transfer fee when `VaultWithdraw` sends assets to a different account than the one withdrawing, as long as neither is the issuer. Without this amendment, vault withdrawals never pay the transfer fee.
 - Makes `VaultClawback` reject a holder that doesn't exist before charging the transaction fee.
