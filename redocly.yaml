@@ -332,3 +332,25 @@ footer:
         - page: community/report-a-scam.md
           label: Report a Scam
           labelTranslationKey: footer.community.report-a-scam
+
+# Osano blocks the local runtime on localhost (issue #4102). Override only
+# development; hosted previews and production retain the script list above.
+env:
+  development:
+    analytics:
+      gtm:
+        trackingId: GTM-KCQZ3L8
+        includeInDevelopment: false
+    scripts:
+      head:
+        - src: ./static/js/theme-switch.js
+        - src: ./static/js/xrpl-2.11.0.min.js
+          defer: true
+        - src: ./static/vendor/jquery-3.7.1.min.js
+          defer: true
+        - src: ./static/vendor/bootstrap.min.js
+          defer: true
+        - src: ./static/js/osano.js
+          type: text/javascript
+        - src: ./static/js/code-walkthrough-align.js
+          defer: true
