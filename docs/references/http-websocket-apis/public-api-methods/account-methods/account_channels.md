@@ -185,7 +185,7 @@ Each Channel Object has the following fields:
 ## Possible Errors
 
 * Any of the [universal error types][].
-* `invalidParams` - One or more fields are specified incorrectly, or one or more required fields are missing.
+* `invalidParams` - One or more fields are specified incorrectly, or one or more required fields are missing. This includes a `marker` that isn't valid or whose entry has been deleted from the ledger.
 * `actNotFound` - The address specified in the `account` field of the request does not correspond to an account in the ledger.
 * `lgrNotFound` - The ledger specified by the `ledger_hash` or `ledger_index` does not exist, or it does exist but the server does not have it.
 
