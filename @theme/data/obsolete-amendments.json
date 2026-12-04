@@ -1,5 +1,17 @@
 [
     {
+        "id": "2BF037D90E1B676B17592A8AF55E88DB465398B4B597AE46EECEE1399AB05699",
+        "name": "fixXChainRewardRounding",
+        "rippled_version": "2.2.0",
+        "status": "To Be Removed"
+    },
+    {
+        "id": "C98D98EE9616ACD36E81FDEB8D41D349BF5F1B41DD64A0ABC1FE9AA5EA267E9C",
+        "name": "XChainBridge",
+        "rippled_version": "2.0.0",
+        "status": "To Be Removed"
+    },
+    {
         "id": "36799EA497B1369B170805C078AEFE6188345F9B3E324C21E9CA3FF574E3C3D6",
         "name": "fixNFTokenNegOffer",
         "rippled_version": "1.9.2",
