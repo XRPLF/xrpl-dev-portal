@@ -35,8 +35,8 @@ On supported platforms, see the [instructions on installing or updating `xrpld`]
 
 | Package | SHA-256 |
 |:--------|:--------|
-| [RPM for Red Hat / CentOS (x86-64)](https://packages.xrplf.org/repository/rpm-stable/x86_64/xrpld-3.5.0-1.el9.x86_64.rpm) | `TODO: add after the final build` |
-| [DEB for Ubuntu / Debian (x86-64)](https://packages.xrplf.org/repository/deb-stable/pool/x/xrpld/xrpld_3.5.0-1_amd64.deb) | `TODO: add after the final build` |
+| [RPM for Red Hat / CentOS (x86-64)](https://packages.xrplf.org/repository/rpm-stable/x86_64/xrpld-3.5.0-1.el9.x86_64.rpm) | `bb7f327aaf528ba97aab9e2517028aa8863823cdaab624095c438f8856ed0d3f` |
+| [DEB for Ubuntu / Debian (x86-64)](https://packages.xrplf.org/repository/deb-stable/pool/x/xrpld/xrpld_3.5.0-1_amd64.deb) | `4b0b5a2782f1edb254cc46b889a26d629d619283b9a7aa8787d8266515e3cb2c` |
 
 For other platforms, please [build from source](https://github.com/XRPLF/rippled/blob/3.5.0/BUILD.md). Check out the `3.5.0` tag. As of this release, the build takes its version from the tag.
 
