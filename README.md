@@ -24,6 +24,13 @@ To build the site locally:
 
         npm start
 
+Local development omits Google Tag Manager and the Osano cookie-consent loader.
+Osano can block first-party scripts on `localhost`, leaving menus and code tabs
+unresponsive. Hosted preview and production environments retain their analytics
+and consent configuration. Use the normal development environment when testing
+locally; overriding `REDOCLY_ENV` to `preview` or `production` also restores their
+script configuration.
+
 For more details, see the [contribution guidelines (EN)](CONTRIBUTING.md) ([日本語](@l10n/ja/CONTRIBUTING.md)) and the [contributor Code of Conduct (EN)](CODE-OF-CONDUCT.md) ([日本語](@l10n/ja/CODE-OF-CONDUCT.md)).
 
 
