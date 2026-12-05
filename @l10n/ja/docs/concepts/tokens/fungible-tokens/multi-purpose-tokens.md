@@ -5,7 +5,6 @@ labels:
   - トークン
   - MPT
   - Multi-Purpose Token
-status: not_enabled
 ---
 # Multi-Purpose Token (MPT)
 
