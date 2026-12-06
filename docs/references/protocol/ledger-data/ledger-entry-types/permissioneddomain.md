@@ -74,7 +74,7 @@ A {% code-page-name /%} entry is a deletion blocker, meaning an account cannot b
 
 The ID of a {% code-page-name /%} entry is the [SHA-512Half][] of the following values, concatenated in order:
 
-1. The {% code-page-name /%} space key (`0x0082`).
+1. The {% code-page-name /%} space key (`0x006D`).
 0. The AccountID of the {% code-page-name /%}'s owner.
 0. The Sequence number of the transaction that created the {% code-page-name /%}.
 

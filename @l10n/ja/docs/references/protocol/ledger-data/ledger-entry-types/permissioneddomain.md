@@ -95,7 +95,7 @@ _([PermissionedDomains amendment][]が必要です {% not-enabled /%})_
 
 {% code-page-name /%}エントリのIDは、次の値を順番に連結した[SHA-512Half][]です。
 
-1. {% code-page-name /%}の名前空間キー(`0x0082`)
+1. {% code-page-name /%}の名前空間キー(`0x006D`)
 2. 所有者のアカウントID
 3. 作成した{% code-page-name /%}トランザクションのシーケンス番号
 
