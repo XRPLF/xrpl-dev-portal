@@ -36,6 +36,7 @@ If you don't [run your own `xrpld` server](../infrastructure/installation/index.
 | Ripple[¹][]   | Devnet      | `https://s.devnet.rippletest.net:51234/` | `wss://s.devnet.rippletest.net:51233/` | Devnet public server |
 | Ripple[¹][]   | Devnet (Clio)  | `https://clio.devnet.rippletest.net:51234/`	| `wss://clio.devnet.rippletest.net:51233/` | Devnet public server with Clio |
 | Honeycluster  | Devnet      | `https://devnet.honeycluster.io/` | `wss://devnet.honeycluster.io/` | Devnet public server |
+| XRP Ledger Foundation | Alphanet | `https://alphanet.rpc.xrplf.org/` | `wss://alphanet.ws.xrplf.org/` | Preview of XRP Ledger features in development, with CORS support. Can be reset at any time. |
 | XRPL Labs     | Xahau Testnet | `https://xahau-test.net/` | `wss://xahau-test.net/` | [Hooks-enabled](https://hooks.xrpl.org/) Xahau Testnet |
 
 
