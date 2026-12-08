@@ -8,7 +8,7 @@ requiredAmendment: Escrow
 txIcon: cancel
 ---
 # EscrowCancel
-{% source-link path="src/libxrpl/tx/transactors/escrow/Escrow.cpp" /%}
+{% source-link path="src/libxrpl/tx/transactors/escrow/EscrowCancel.cpp" /%}
 
 Escrowに留保されているXRPを送金元に返金します。
 

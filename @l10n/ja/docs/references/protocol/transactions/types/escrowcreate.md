@@ -8,7 +8,7 @@ requiredAmendment: Escrow
 txIcon: create
 ---
 # EscrowCreate
-{% source-link path="src/libxrpl/tx/transactors/escrow/Escrow.cpp" /%}
+{% source-link path="src/libxrpl/tx/transactors/escrow/EscrowCreate.cpp" /%}
 
 Escrowプロセスが終了または取り消されるまでXRPを隔離します。
 

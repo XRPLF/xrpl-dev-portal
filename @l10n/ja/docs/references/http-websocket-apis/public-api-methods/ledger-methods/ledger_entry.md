@@ -8,7 +8,7 @@ label:
   - データ保持
 ---
 # ledger_entry
-[[ソース]](https://github.com/xrplf/rippled/blob/master/src/ripple/rpc/handlers/LedgerEntry.cpp "Source")
+{% source-link path="src/xrpld/rpc/handlers/ledger/LedgerEntry.cpp" /%}
 
 `ledger_entry`メソッドは、XRP Ledgerの1つのレジャーエントリを生フォーマットで返します。取得可能な各種エントリについては、[レジャーフォーマット][]をご覧ください。
 
