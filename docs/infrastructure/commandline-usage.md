@@ -31,7 +31,7 @@ These options apply to most modes:
 
 | Option          | Description                                                |
 |:----------------|:-----------------------------------------------------------|
-| `--conf {FILE}` | Use `{FILE}` as the config file instead of looking for config files in the default locations. If not specified, `xrpld` first checks the local working directory for an `xrpld.cfg` file. On Linux, if that file is not found, `xrpld` next checks for `$XDG_CONFIG_HOME/xrpld/xrpld.cfg`. (Typically, `$XDG_CONFIG_HOME` maps to `$HOME/.config`.) |
+| `--conf {FILE}` | Use `{FILE}` as the config file instead of looking for config files in the default locations. If not specified, `xrpld` looks for `xrpld.cfg` in the current working directory, then in `$XDG_CONFIG_HOME/xrpld/` (default `$HOME/.config/xrpld/`), and then in `/etc/xrpld/`. If a directory has no `xrpld.cfg`, `xrpld` also tries `rippled.cfg` there. |
 
 ### Verbosity Options
 
