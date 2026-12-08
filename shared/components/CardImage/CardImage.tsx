@@ -1,5 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import clsx from 'clsx';
+import { Link as RouterLink } from '@redocly/theme/components/Link/Link';
 import { Button } from '../Button';
 import { XrplArrowInternalLinkIcon } from '../Icons';
 
@@ -191,15 +192,15 @@ export const CardImage: React.FC<CardImageProps> = ({
 
   if (href && !disabled) {
     return (
-      <a
-        href={href}
+      <RouterLink
+        to={href}
         className={classNames}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         onClick={onClick ? () => onClick() : undefined}
       >
         {content}
-      </a>
+      </RouterLink>
     );
   }
 

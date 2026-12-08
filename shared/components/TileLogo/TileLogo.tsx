@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import clsx from 'clsx';
+import { Link as RouterLink } from '@redocly/theme/components/Link/Link';
 
 /** True when the logo URL is an SVG (file path or data URL) — used for dark neutral monochrome treatment. */
 function isSvgLogoSource(src: string): boolean {
@@ -130,15 +131,15 @@ export const TileLogo: React.FC<TileLogoProps> = ({
   // Render as anchor tag when href is provided
   if (href && !disabled) {
     return (
-      <a
-        href={href}
+      <RouterLink
+        to={href}
         className={classNames}
         aria-label={alt}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
         {content}
-      </a>
+      </RouterLink>
     );
   }
 

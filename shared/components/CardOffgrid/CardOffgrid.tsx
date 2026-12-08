@@ -1,5 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import clsx from 'clsx';
+import { Link as RouterLink } from '@redocly/theme/components/Link/Link';
 
 export interface CardOffgridProps {
   /** Color variant of the card */
@@ -152,14 +153,14 @@ export const CardOffgrid: React.FC<CardOffgridProps> = ({
   // Render as anchor if href is provided
   if (href && !disabled) {
     return (
-      <a
-        href={href}
+      <RouterLink
+        to={href}
         className={classNames}
         aria-disabled={disabled}
         {...hoverHandlers}
       >
         {content}
-      </a>
+      </RouterLink>
     );
   }
 
