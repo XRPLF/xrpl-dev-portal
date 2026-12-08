@@ -7,7 +7,7 @@ labels:
   - 非代替性トークン, NFT
 ---
 # account_nfts
-[[ソース]](https://github.com/xrplf/rippled/blob/master/src/ripple/rpc/handlers/AccountObjects.cpp "ソース")
+{% source-link path="src/xrpld/rpc/handlers/account/AccountObjects.cpp" /%}
 
 `account_nfts`メソッドは、指定したアカウントの`NFToken`オブジェクトの一覧を返します。
 

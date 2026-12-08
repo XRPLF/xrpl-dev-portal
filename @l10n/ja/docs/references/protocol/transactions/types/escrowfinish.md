@@ -8,7 +8,7 @@ requiredAmendment: Escrow
 txIcon: finish
 ---
 # EscrowFinish
-{% source-link path="src/libxrpl/tx/transactors/escrow/Escrow.cpp" /%}
+{% source-link path="src/libxrpl/tx/transactors/escrow/EscrowFinish.cpp" /%}
 
 エスクロー(保留中の支払い)から受取人へXRPを送金します。
 
