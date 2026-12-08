@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import clsx from 'clsx';
+import { Link as RouterLink } from '@redocly/theme/components/Link/Link';
 import { LinkArrow } from '../../components/Link/legacy/LinkArrow';
 
 export interface TileLinkProps {
@@ -106,15 +107,15 @@ export const TileLink: React.FC<TileLinkProps> = ({
   // Render as anchor tag when href is provided
   if (href && !disabled) {
     return (
-      <a
-        href={href}
+      <RouterLink
+        to={href}
         className={classNames}
         aria-label={label}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
         {content}
-      </a>
+      </RouterLink>
     );
   }
 
