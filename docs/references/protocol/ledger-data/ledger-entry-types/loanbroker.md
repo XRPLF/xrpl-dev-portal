@@ -14,7 +14,7 @@ A `LoanBroker` ledger entry defines the configuration and state of a lending pro
 The `LoanBroker` entry is tracked in an [Owner Directory](./directorynode.md) owned by the account that submitted the `LoanBrokerSet` transaction. To facilitate lookup, it is also tracked in the `OwnerDirectory` of the associated vault's _pseudo-account_.
 
 {% admonition type="info" name="Note" %}
-The lending protocol uses the pseudo-account of the associated `Vault` entry to hold the first-loss capital.
+Each `LoanBroker` entry has its own pseudo-account, identified by the `Account` field. The lending protocol uses this pseudo-account to hold the first-loss capital. It's separate from the pseudo-account of the associated `Vault` entry, which holds the assets that the vault lends out.
 {% /admonition %}
 
 {% amendment-disclaimer name="LendingProtocol" /%}
