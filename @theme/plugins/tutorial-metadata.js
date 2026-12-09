@@ -5,7 +5,8 @@
 // The same data is written to @theme/data/tutorials-metadata.json for the landing
 // tag's renderForLlms, which runs at build time without access to shared data.
 
-import { createEntityLoader } from '@redocly/framework/plugin';
+import { readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 
 import { attachTo } from './blog-posts.js';
 
@@ -43,87 +44,90 @@ const SNAPSHOT_PATH = '@theme/data/tutorials-metadata.json';
  * @property {string} description
  */
 
-export const tutorialMetadataLoader = createEntityLoader('xrpl:tutorial-metadata', async (ctx) => {
-  const { tutorials: files, categories, locales, translated } = ctx.args;
-  /** @type {Tutorial[]} */
-  const tutorials = [];
+/** @param {import('@redocly/framework/plugin').ContentPluginBuilder} plugin */
+export function createTutorialMetadata(plugin) {
+  const tutorialMetadataLoader = plugin.createLoader('tutorial-metadata', async (ctx) => {
+    const { tutorials: files, categories, locales, translated } = ctx.args;
+    /** @type {Tutorial[]} */
+    const tutorials = [];
 
-  for (const { slug, key, category, description, labels } of files) {
-    const { title, languages, lastModified } = await ctx.entities.load(key);
-    if (!lastModified || !title) continue;
-    tutorials.push({
-      path: toUrlPath(slug),
-      title,
-      description,
-      lastModified,
-      category,
-      labels,
-      languages,
-    });
-  }
+    for (const { slug, key, category, description, labels } of files) {
+      const { title, languages, lastModified } = await ctx.entities.load(key);
+      if (!lastModified || !title) continue;
+      tutorials.push({
+        path: toUrlPath(slug),
+        title,
+        description,
+        lastModified,
+        category,
+        labels,
+        languages,
+      });
+    }
 
-  // Newest first, for the landing page's What's New row
-  tutorials.sort((a, b) => new Date(b.lastModified).getTime() - new Date(a.lastModified).getTime());
+    // Newest first, for the landing page's What's New row
+    tutorials.sort((a, b) => new Date(b.lastModified).getTime() - new Date(a.lastModified).getTime());
 
-  // Translated title and description per locale, keyed by the English URL path
-  /** @type {Record<string, Record<string, {title: string, description: string}>>} */
-  const translations = Object.fromEntries(locales.map((locale) => [locale, {}]));
-  for (const { locale, slug, key, description } of translated) {
-    const { title } = await ctx.entities.load(key);
-    if (!title) continue;
-    translations[locale][toUrlPath(slug)] = { title, description };
-  }
+    // Translated title and description per locale, keyed by the English URL path
+    /** @type {Record<string, Record<string, {title: string, description: string}>>} */
+    const translations = Object.fromEntries(locales.map((locale) => [locale, {}]));
+    for (const { locale, slug, key, description } of translated) {
+      const { title } = await ctx.entities.load(key);
+      if (!title) continue;
+      translations[locale][toUrlPath(slug)] = { title, description };
+    }
 
-  const value = { tutorials, categories, translations };
-  await writeSnapshot(ctx, SNAPSHOT_PATH, value);
-  return { value };
-});
+    const value = { tutorials, categories, translations };
+    await writeSnapshot(ctx, SNAPSHOT_PATH, value);
+    return { value };
+  });
 
-/**
- * `tutorials`: every tutorial file, translations included, with the key of its
- * per-file entity. Only files listed in the sidebar become tutorials; a locale's
- * file for one of them becomes a translation.
- */
-export async function tutorialMetadata(ctx, tutorials) {
-  const { pageCategory, categories } = extractSidebarData(await ctx.io.readFile('sidebars.yaml'));
-  const { localeContext } = ctx;
+  /**
+   * `tutorials`: every tutorial file, translations included, with the key of its
+   * per-file entity. Only files listed in the sidebar become tutorials; a locale's
+   * file for one of them becomes a translation.
+   */
+  return async function tutorialMetadata(ctx, tutorials) {
+    const { pageCategory, categories } = extractSidebarData(await ctx.io.readFile('sidebars.yaml'));
+    const { localeContext } = ctx;
 
-  /** @type {TutorialFile[]} */
-  const listed = [];
-  /** @type {Map<string, TutorialFile>} */
-  const byPath = new Map();
-  for (const { path, key, frontmatter } of tutorials) {
-    if (localeContext.isL10nPath(path) || !pageCategory.has(path)) continue;
-    const slug = ctx.routes.byFilePath(path)?.slug ?? defaultSlug(path);
-    const tutorial = {
-      path,
-      slug,
-      key,
-      category: pageCategory.get(path),
-      description: frontmatter?.seo?.description || '',
-      labels: Array.isArray(frontmatter?.labels) ? frontmatter.labels.map(String) : [],
-    };
-    listed.push(tutorial);
-    byPath.set(path, tutorial);
-  }
+    /** @type {TutorialFile[]} */
+    const listed = [];
+    /** @type {Map<string, TutorialFile>} */
+    const byPath = new Map();
+    for (const { path, key, frontmatter } of tutorials) {
+      if (localeContext.isL10nPath(path) || !pageCategory.has(path)) continue;
+      const slug = ctx.routes.byFilePath(path)?.slug ?? defaultSlug(path);
+      const tutorial = {
+        path,
+        slug,
+        key,
+        category: pageCategory.get(path),
+        description: frontmatter?.seo?.description || '',
+        labels: Array.isArray(frontmatter?.labels) ? frontmatter.labels.map(String) : [],
+      };
+      listed.push(tutorial);
+      byPath.set(path, tutorial);
+    }
 
-  // A locale with no file of its own serves the English page at its own URL,
-  // so only a file under @l10n counts as a translation.
-  /** @type {TranslatedFile[]} */
-  const translated = [];
-  for (const { path, key, frontmatter } of tutorials) {
-    if (!localeContext.isL10nPath(path)) continue;
-    const { locale, canonicalPath } = localeContext.splitLocaleFromPath(path);
-    const tutorial = byPath.get(canonicalPath);
-    if (!tutorial) continue;
-    translated.push({ locale, slug: tutorial.slug, key, description: frontmatter?.seo?.description || '' });
-  }
+    // A locale with no file of its own serves the English page at its own URL,
+    // so only a file under @l10n counts as a translation.
+    /** @type {TranslatedFile[]} */
+    const translated = [];
+    for (const { path, key, frontmatter } of tutorials) {
+      if (!localeContext.isL10nPath(path)) continue;
+      const { locale, canonicalPath } = localeContext.splitLocaleFromPath(path);
+      const tutorial = byPath.get(canonicalPath);
+      if (!tutorial) continue;
+      translated.push({ locale, slug: tutorial.slug, key, description: frontmatter?.seo?.description || '' });
+    }
 
-  const ref = tutorialMetadataLoader.withArgs(
-    { tutorials: listed, categories, locales: localeContext.locales, translated },
-    { stableKey: 'xrpl:tutorial-metadata' },
-  );
-  return { entities: [ref], attach: attachTo(ctx, ROUTES, SHARED_DATA_KEY, ref) };
+    const ref = tutorialMetadataLoader.withArgs(
+      { tutorials: listed, categories, locales: localeContext.locales, translated },
+      { key: 'xrpl:tutorial-metadata' },
+    );
+    return { entities: [ref], attach: attachTo(ctx, ROUTES, SHARED_DATA_KEY, ref) };
+  };
 }
 
 /** Route slug to the URL path used in links and sections.config.ts: always with a trailing slash */
@@ -146,9 +150,11 @@ function defaultSlug(path) {
  */
 async function writeSnapshot(ctx, filePath, data) {
   const next = JSON.stringify(data, null, 2) + '\n';
-  const current = (await ctx.io.exists(filePath)) ? await ctx.io.readFile(filePath) : null;
+  // The plugin file API is read-only, so the snapshot is written with node:fs.
+  const absolutePath = join(ctx.contentDir, filePath);
+  const current = await readFile(absolutePath, 'utf8').catch(() => null);
   if (current !== next) {
-    await ctx.io.writeFile(filePath, next);
+    await writeFile(absolutePath, next);
   }
 }
 
