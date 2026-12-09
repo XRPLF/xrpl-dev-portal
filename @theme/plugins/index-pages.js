@@ -5,62 +5,64 @@
 
 import { dirname, posix } from 'node:path';
 import yaml from 'js-yaml';
-import { createEntityLoader } from '@redocly/framework/plugin';
 
 import { extractFirstHeading, parseContentFile } from './markdoc-text.js';
 
 const SHARED_DATA_KEY = 'index-page-items';
 const L10N_PATH_RE = /^@l10n\/([^/]+)\/(.*)$/;
 
-export const indexPageItemsLoader = createEntityLoader('xrpl:index-page-items', async (ctx) => {
-  const items = [];
-  for (const { slug, path, frontmatter, label } of ctx.args.children) {
-    let title = frontmatter.seo?.title;
-    if (!title && path.endsWith('.md')) {
-      title = extractFirstHeading(await parseContentFile(ctx, path));
+/** @param {import('@redocly/framework/plugin').ContentPluginBuilder} plugin */
+export function createIndexPages(plugin) {
+  const indexPageItemsLoader = plugin.createLoader('index-page-items', async (ctx) => {
+    const items = [];
+    for (const { slug, path, frontmatter, label } of ctx.args.children) {
+      let title = frontmatter.seo?.title;
+      if (!title && path.endsWith('.md')) {
+        title = extractFirstHeading(await parseContentFile(ctx, path));
+      }
+      items.push({ ...frontmatter, slug, title: String(title || label || '') });
     }
-    items.push({ ...frontmatter, slug, title: String(title || label || '') });
-  }
-  return { value: items };
-});
+    return { value: items };
+  });
 
-export async function indexPages(ctx) {
-  const childrenByPage = await readSidebarChildren(ctx);
-  const manifests = new Map(ctx.files.map((file) => [file.path, file.manifest]));
-  const entities = [];
-  const attach = [];
+  return async function indexPages(ctx) {
+    const childrenByPage = await readSidebarChildren(ctx);
+    const manifests = new Map(ctx.files.map((file) => [file.path, file.manifest]));
+    const entities = [];
+    const attach = [];
 
-  for (const file of ctx.files) {
-    if (file.manifest.metadata?.indexPage !== true) continue;
-    const route = ctx.routes.byFilePath(file.path);
-    if (!route) continue;
+    for (const file of ctx.files) {
+      if (file.manifest.metadata?.indexPage !== true) continue;
+      const route = ctx.routes.byFilePath(file.path);
+      if (!route) continue;
 
-    const [, locale, defaultPath] = L10N_PATH_RE.exec(file.path) ?? [null, null, file.path];
-    const children = childrenByPage.get(defaultPath);
-    if (!children) {
-      ctx.logger.warn(`Index page is not in a sidebar: ${file.path}`);
-      continue;
+      const [, locale, defaultPath] = L10N_PATH_RE.exec(file.path) ?? [null, null, file.path];
+      const children = childrenByPage.get(defaultPath);
+      if (!children) {
+        ctx.logger.warn(`Index page is not in a sidebar: ${file.path}`);
+        continue;
+      }
+
+      const add = (slug, locale) => {
+        const ref = indexPageItemsLoader.withArgs(
+          { children: localizedChildren(ctx, manifests, children, locale) },
+          { key: `xrpl:index-page-items:${slug}` },
+        );
+        entities.push(ref);
+        attach.push({ slug, deps: { [SHARED_DATA_KEY]: ref } });
+      };
+
+      add(route.slug, locale);
+      if (locale) continue;
+      // A locale serves an untranslated index page at its own URL; it lists that locale's children.
+      for (const other of ctx.localeContext.locales) {
+        if (ctx.routes.byFilePath(`@l10n/${other}/${file.path}`)) continue;
+        add(ctx.localeContext.toL10nSlug(route.slug, other), other);
+      }
     }
 
-    const add = (slug, locale) => {
-      const ref = indexPageItemsLoader.withArgs(
-        { children: localizedChildren(ctx, manifests, children, locale) },
-        { stableKey: `xrpl:index-page-items:${slug}` },
-      );
-      entities.push(ref);
-      attach.push({ slug, deps: { [SHARED_DATA_KEY]: ref } });
-    };
-
-    add(route.slug, locale);
-    if (locale) continue;
-    // A locale serves an untranslated index page at its own URL; it lists that locale's children.
-    for (const other of ctx.localeContext.locales) {
-      if (ctx.routes.byFilePath(`@l10n/${other}/${file.path}`)) continue;
-      add(ctx.localeContext.toL10nSlug(route.slug, other), other);
-    }
-  }
-
-  return { entities, attach };
+    return { entities, attach };
+  };
 }
 
 /** Each child's translation in `locale`, else the default page at its URL in that locale. */
