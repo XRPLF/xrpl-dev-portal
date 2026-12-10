@@ -18,7 +18,7 @@ A pseudo-account is a special type of account that holds assets on behalf of an 
 
 - **Single Asset Vaults**: A single asset vault pseudo-account is used to store deposited funds and issue MPT shares. A new `VaultID` field is introduced in the `AccountRoot` ledger entry, which links the pseudo-account with the vault.
 
-- **Lending Protocol**: Each `LoanBroker` has its own pseudo-account, which holds the first-loss capital that protects vault depositors from loan defaults. The `LoanBrokerID` field of the `AccountRoot` ledger entry links the pseudo-account with the loan broker. The loan funds themselves stay in the single asset vault's pseudo-account, and each `LoanBroker` is also tracked in that pseudo-account's owner directory.
+- **Lending Protocol**: Each `LoanBroker` has its own pseudo-account, which holds the first-loss capital that protects vault depositors from loan defaults. The `LoanBrokerID` field of the `AccountRoot` ledger entry links the pseudo-account with the loan broker. The assets that fund loans are held in the single asset vault's pseudo-account, and each `LoanBroker` is tracked in that pseudo-account's owner directory.
 
 A pseudo-account has strict limitations. It cannot receive payments from other accounts, cannot send transactions since it has no signing authority, and exists solely to store or issue assets.
 
