@@ -226,22 +226,6 @@ export const FUNDING_ORGANIZATIONS: readonly FundingOrganization[] = [
           },
         ],
       },
-      {
-        // Partner-run accelerators, listed here only rather than as program
-        // cards. Tenity publishes one SFIIP page per cohort year; update it.
-        heading: "Accelerator Program Partners",
-        links: [
-          {
-            name: "Hong Kong Financial Innovation Program (HFIP)",
-            url: "https://brinc.io/xrpl-program",
-          },
-          {
-            name: "Singapore Financial Infrastructure Innovation Program (SFIIP)",
-            url: "https://www.tenity.com/program/sfiip-2026/",
-          },
-          { name: "FENASBAC Next", url: "https://next.fenasbac.io/" },
-        ],
-      },
     ],
   },
   {
@@ -306,7 +290,7 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
     personas: ["developer", "student", "founder"],
     stage: "build",
     location: "In person",
-    url: "https://www.xrpl-commons.org/events",
+    url: "https://hackathons.xrpl-commons.org/",
   },
   {
     id: "glow",
@@ -368,7 +352,7 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
     type: "Accelerator",
     summary:
       "A cohort accelerator from UBRI and partner universities, including UC Berkeley, FGV, and Oxford, open to founders building on XRPL.",
-    personas: ["founder", "student"],
+    personas: ["founder"],
     stage: "launch",
     url: "https://ripple.com/insights/ripple-and-uc-berkeley-launch-the-university-digital-asset-xcelerator-udax-to-supercharge-the-xrp-ecosystem/",
   },
@@ -396,8 +380,8 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
     type: "Incentives and support",
     summary:
       "Accelerators, integration support, and milestone-based incentive funding for FinTech start-ups building on the XRPL. Currently available by invitation only.",
-    personas: ["founder", "business", "developer"],
+    personas: ["founder", "business"],
     stage: "launch",
-    url: "https://xrplgrants.org/",
+    url: "https://submit.xrplgrants.org/submit",
   },
 ];
