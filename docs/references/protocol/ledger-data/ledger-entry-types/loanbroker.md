@@ -80,7 +80,7 @@ There are no flags defined for {% code-page-name /%} ledger entries.
 
 ## {% $frontmatter.seo.title %} Reserve
 
-`Loan` entries incur one owner reserve from the account that creates it.
+A {% code-page-name /%} entry counts as two items towards the [owner reserve](../../../../concepts/accounts/reserves.md#base-reserve-and-owner-reserve) of the account that created it: one for the {% code-page-name /%} entry itself and one for its associated pseudo-account. Deleting the {% code-page-name /%} entry using a [LoanBrokerDelete transaction][] frees up the reserve for both items.
 
 
 ## {% $frontmatter.seo.title %} ID Format
