@@ -221,8 +221,8 @@ export const FUNDING_ORGANIZATIONS: readonly FundingOrganization[] = [
       {
         heading: "RippleX Ecosystem Growth Programs",
         links: [
-          { programId: "xrpl-grants",
-            label: "XRPL Grants",
+          { programId: "ripplex-ecosystem-programs",
+            label: "RippleX Ecosystem Programs",
           },
         ],
       },
@@ -282,7 +282,7 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
     personas: ["developer", "student"],
     stage: "learn",
     location: "Online and in person",
-    url: "https://www.xrpl-commons.org/build/training",
+    url: "https://www.xrpl-commons.org/build",
   },
   {
     id: "core-dev-online-bootcamp",
@@ -294,7 +294,7 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
     personas: ["developer"],
     stage: "learn",
     location: "Online, self-paced",
-    url: "https://www.xrpl-commons.org/build/core-dev-online-bootcamp",
+    url: "https://www.xrpl-commons.org/build",
   },
   {
     id: "commons-hackathons",
@@ -306,7 +306,7 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
     personas: ["developer", "student", "founder"],
     stage: "build",
     location: "In person",
-    url: "https://www.xrpl-commons.org/build/hackathons",
+    url: "https://www.xrpl-commons.org/events",
   },
   {
     id: "glow",
@@ -330,7 +330,7 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
     personas: ["founder"],
     stage: "launch",
     location: "Online",
-    url: "https://www.xrpl-commons.org/the-aquarium",
+    url: "https://www.xrpl-commons.org/accelerate/aquarium-incubator",
   },
   {
     // No dedicated grants page yet; the announcement describes the tracks.
@@ -339,7 +339,7 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
     organizationId: "xrpl-commons",
     type: "Grants",
     summary:
-      "Funding across three tracks: Early stage direct grants, Glow, Make Waves (Buildathon)",
+      "Funding across three tracks: Early stage direct grants, Glow, and Make Waves, a Buildathon.",
     personas: ["founder", "developer"],
     stage: "launch",
     url: "https://www.xrpl-commons.org/newsroom/introducing-the-xrpl-commons-grants-program",
@@ -390,8 +390,8 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
   },
   {
     // XRPL Grants intake for ecosystem programs.
-    id: "xrpl-grants",
-    name: "XRPL Grants",
+    id: "ripplex-ecosystem-programs",
+    name: "RippleX Ecosystem Programs",
     organizationId: "ripplex",
     type: "Incentives and support",
     summary:
