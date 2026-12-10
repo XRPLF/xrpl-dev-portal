@@ -34,7 +34,7 @@ For instruction on updating rippled on supported platforms, please see [Updating
 The md5sum for the rpm is: **1b37fd80fd869e42a715f17a9e30c81a**.
 The md5sum for the source rpm is: **d43f4d371416b213d6197fb1c630cf44**.
 
-For other platforms, please [compile version 0.32.0 from source](https://github.com/XRPLF/rippled/tree/0.32.0/Builds).
+For other platforms, please [compile version 0.32.0 from source](https://github.com/XRPLF/xrpld/tree/0.32.0/Builds).
 
 The first log entry should be the change setting the version:
 

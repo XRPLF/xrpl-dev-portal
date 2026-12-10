@@ -42,7 +42,7 @@ Every 256th ledger is called a **flag** ledger. The flag ledger doesn't have spe
 
 Each version of `xrpld` is compiled with a list of [known amendments](/resources/known-amendments.md) and the code to implement those amendments. Operators of `xrpld` validators configure their servers to vote on each amendment and can change it at any time. If the operator doesn't choose a vote, the server uses a default vote defined by the source code.
 
-{% admonition type="info" name="Note" %}The default vote can change between software releases. {% badge href="https://github.com/XRPLF/rippled/releases/tag/1.8.1" %}Updated in: rippled 1.8.1{% /badge %}{% /admonition %}
+{% admonition type="info" name="Note" %}The default vote can change between software releases. {% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.8.1" %}Updated in: rippled 1.8.1{% /badge %}{% /admonition %}
 
 Only validators vote on amendments, and only votes from trusted validators count. Individual servers can't enable or disable amendments on the network. If your server only submits transactions or serves API requests, you don't need to configure amendment voting. In particular, you don't need the `[amendments]` or `[features]` stanzas to use Mainnet.
 

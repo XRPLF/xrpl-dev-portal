@@ -39,7 +39,7 @@ Strive to have your validator embody the following properties. Being a good vali
 
 - **In agreement**
 
-    A good validator's votes match the outcome of the consensus process as often as possible. To do otherwise could indicate that your validator's software is outdated, buggy, or intentionally biased. Always run the latest stable release without modifications. [Watch `rippled` releases](https://github.com/XRPLF/rippled/releases) and subscribe to the [Google Group](https://groups.google.com/g/ripple-server) to be notified of new releases.
+    A good validator's votes match the outcome of the consensus process as often as possible. To do otherwise could indicate that your validator's software is outdated, buggy, or intentionally biased. Always run the latest stable release without modifications. [Watch `rippled` releases](https://github.com/XRPLF/xrpld/releases) and subscribe to the [Google Group](https://groups.google.com/g/ripple-server) to be notified of new releases.
 
 - **Issuing prompt votes**
 
@@ -63,7 +63,7 @@ For more information, see [Install `xrpld`](../../installation/index.md).
 
 ## 3. Enable validation on your `xrpld` server
 
-Enabling validation on your `xrpld` server means providing a validator token in your server's `xrpld.cfg` file. You can use the `validator-keys` tool (included in `xrpld` Linux packages) to securely generate and manage your validator keys and tokens. {% badge href="https://github.com/XRPLF/rippled/releases/tag/3.3.0" %}Updated in: xrpld 3.3.0{% /badge %}
+Enabling validation on your `xrpld` server means providing a validator token in your server's `xrpld.cfg` file. You can use the `validator-keys` tool (included in `xrpld` Linux packages) to securely generate and manage your validator keys and tokens. {% badge href="https://github.com/XRPLF/xrpld/releases/tag/3.3.0" %}Updated in: xrpld 3.3.0{% /badge %}
 
 {% admonition type="info" name="Note" %}
 `xrpld` 3.2.0 packages do not include the `validator-keys` tool; if you run 3.2.0, build it from source from the [validator-keys-tool repository](https://github.com/ripple/validator-keys-tool). Earlier `rippled` packages installed the tool at `/opt/ripple/bin/validator-keys`. Starting with `xrpld` 3.3.0, packages install it at `/usr/bin/validator-keys`, which is on the `PATH`.

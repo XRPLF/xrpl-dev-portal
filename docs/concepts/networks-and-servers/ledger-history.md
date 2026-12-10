@@ -36,7 +36,7 @@ The XRP Ledger identifies data (on several different levels) by a unique hash of
 
 <a id="with-advisory-deletion"></a><!-- old anchor to this area -->
 ### Backfilling
-{% badge href="https://github.com/XRPLF/rippled/releases/tag/1.6.0" %}Updated in: rippled 1.6.0{% /badge %}
+{% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.6.0" %}Updated in: rippled 1.6.0{% /badge %}
 
 The amount of history a server attempts to download depends on its configuration. The server automatically tries to fill gaps by downloading history up to **the oldest ledger it already has available**. You can use the `[ledger_history]` setting to make the server backfill history beyond that point. However, the server never downloads ledgers that would be scheduled for [deletion](../../infrastructure/configuration/data-retention/online-deletion.md).
 

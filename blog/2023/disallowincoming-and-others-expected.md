@@ -63,13 +63,13 @@ Without this amendment, any account can create these entries with any destinatio
 
 This amendment is a combination of bug fixes to NFT functionality:
 
-- Fix an issue where NFTs could not be burned if there were over 500 offers to buy/sell that NFT. Change NFTokenBurn transactions to remove 500 offers if there are too many, so you can try again and eventually successfully burn the NFT. ([PR 4346](https://github.com/XRPLF/rippled/pull/4346))
-- Fix issues around accepting NFT trade offers. ([PR 4380](https://github.com/XRPLF/rippled/pull/4380)) These include:
+- Fix an issue where NFTs could not be burned if there were over 500 offers to buy/sell that NFT. Change NFTokenBurn transactions to remove 500 offers if there are too many, so you can try again and eventually successfully burn the NFT. ([PR 4346](https://github.com/XRPLF/xrpld/pull/4346))
+- Fix issues around accepting NFT trade offers. ([PR 4380](https://github.com/XRPLF/xrpld/pull/4380)) These include:
     - Fix a bug where brokering a trade could incorrectly result in an insufficient funds error.
     - Fix a bug that could debit the buyer for more than their (fungible token) balance when they have exactly enough to pay the buy price but not the transfer fee.
     - Fix a bug that prevented fungible token issuers from buying NFTs using their own tokens. Allow issuers to pay for an NFT by issuing new fungible tokens.
-- Fix an issue where, in certain circumstances, brokers could sell an NFT to an account that already owns it. ([Issue 4374](https://github.com/XRPLF/rippled/issues/4374))
-- Fix a bug that allowed anyone to broker an NFT offer with a fixed destination, instead of only the specified destination. ([Issue 4373](https://github.com/XRPLF/rippled/issues/4373))
+- Fix an issue where, in certain circumstances, brokers could sell an NFT to an account that already owns it. ([Issue 4374](https://github.com/XRPLF/xrpld/issues/4374))
+- Fix a bug that allowed anyone to broker an NFT offer with a fixed destination, instead of only the specified destination. ([Issue 4373](https://github.com/XRPLF/xrpld/issues/4373))
 
 
 ### fixTrustLinesToSelf

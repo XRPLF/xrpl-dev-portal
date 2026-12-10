@@ -33,7 +33,7 @@ If you are using `rippled` version 0.90.0, your server is not amendment blocked 
 
 For instructions on updating rippled on supported platforms, see [Updating rippled on supported platforms](/docs/infrastructure/installation/update-rippled-automatically-on-linux).
 
-For other platforms, please [compile version 0.90.1 from source](https://github.com/XRPLF/rippled/tree/0.90.1/Builds).
+For other platforms, please [compile version 0.90.1 from source](https://github.com/XRPLF/xrpld/tree/0.90.1/Builds).
 
 ## Upcoming Features
 

@@ -39,7 +39,7 @@ The md5sum for the rpm is: 5ad8fa43e9acf645a76d0a383eb5600a
 
 The md5sum for the source rpm is: 38fe8c022e2fe5086f71fb9623a18064
 
-For other platforms, please [compile version 0.33.0 from source](https://github.com/XRPLF/rippled/tree/0.33.0/Builds).
+For other platforms, please [compile version 0.33.0 from source](https://github.com/XRPLF/xrpld/tree/0.33.0/Builds).
 
 The first log entry should be the change setting the version:
 
@@ -74,7 +74,7 @@ The `rippled` 0.33.0 release includes:
 
 * Changes to the hash tree structure, which `rippled` uses hash trees to represent a ledger. Ripple expects these changes expect to be available via Amendment on a future date (TBA) with the name [SHAMapV2](/resources/known-amendments.md#shamapv2).
 
-You can [update to the new version](/docs/infrastructure/installation/update-rippled-automatically-on-linux) on Red Hat Enterprise Linux 7 or CentOS 7 using yum. For other platforms, please [compile the new version from source](https://github.com/XRPLF/rippled/blob/master/BUILD.md).
+You can [update to the new version](/docs/infrastructure/installation/update-rippled-automatically-on-linux) on Red Hat Enterprise Linux 7 or CentOS 7 using yum. For other platforms, please [compile the new version from source](https://github.com/XRPLF/xrpld/blob/master/BUILD.md).
 
 **New and Updated Features**
 

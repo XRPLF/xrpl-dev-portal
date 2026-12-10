@@ -32,7 +32,7 @@ On supported platforms, see the [instructions on installing or updating `rippled
 | [DEB for Ubuntu / Debian (x86-64)](https://repos.ripple.com/repos/rippled-deb/pool/stable/rippled_2.0.1-1_amd64.deb) | `55b2e15776d57f8eb405d73fa796fbb5e94b0d4ef350dece4baa675a1fb73cd6` |
 | [Portable Builds (Linux x86-64)](https://github.com/XRPLF/rippled-portable-builds) | (Use signature verification) |
 
-For other platforms, please [build from source](https://github.com/XRPLF/rippled/blob/master/BUILD.md). The most recent commit in the git log should be the change setting the version:
+For other platforms, please [build from source](https://github.com/XRPLF/xrpld/blob/master/BUILD.md). The most recent commit in the git log should be the change setting the version:
 
 ```text
 commit 22cdb5728b7eb563f6798dbd1f15c88fa1894e7c
@@ -49,41 +49,41 @@ Date:   Mon Jan 29 08:36:10 2024 -0800
 ### Changes
 (These are changes which may impact or be useful to end users. For example, you may be able to update your code/workflow to take advantage of these changes.)
 
-- Updated the `send_queue_limit` to 500 in the default `rippled` config to handle increased transaction loads. [#4867](https://github.com/XRPLF/rippled/pull/4867)
+- Updated the `send_queue_limit` to 500 in the default `rippled` config to handle increased transaction loads. [#4867](https://github.com/XRPLF/xrpld/pull/4867)
 
 
 ### Bug Fixes and Performance Improvements
 (These are behind-the-scenes improvements, such as internal changes to the code, which are not expected to impact end users.)
 
-- Fixed an assertion that occurred when `rippled` was under heavy websocket client load. [#4848](https://github.com/XRPLF/rippled/pull/4848)
+- Fixed an assertion that occurred when `rippled` was under heavy websocket client load. [#4848](https://github.com/XRPLF/xrpld/pull/4848)
 
-- Improved lifetime management of serialized type ledger entries to improve memory usage. [#4822](https://github.com/XRPLF/rippled/pull/4822)
+- Improved lifetime management of serialized type ledger entries to improve memory usage. [#4822](https://github.com/XRPLF/xrpld/pull/4822)
 
-- Fixed a clang warning about deprecated sprintf usage. [#4747](https://github.com/XRPLF/rippled/pull/4747)
+- Fixed a clang warning about deprecated sprintf usage. [#4747](https://github.com/XRPLF/xrpld/pull/4747)
 
 
 ### Docs and Build System
 
-- Added `DeliverMax` to more JSONRPC tests. [#4826](https://github.com/XRPLF/rippled/pull/4826)
+- Added `DeliverMax` to more JSONRPC tests. [#4826](https://github.com/XRPLF/xrpld/pull/4826)
 
-- Updated the pull request template to include a `Type of Change` checkbox and additional contextual questions. [#4875](https://github.com/XRPLF/rippled/pull/4875)
+- Updated the pull request template to include a `Type of Change` checkbox and additional contextual questions. [#4875](https://github.com/XRPLF/xrpld/pull/4875)
 
-- Updated help messages for unit tests pattern matching. [#4846](https://github.com/XRPLF/rippled/pull/4846)
+- Updated help messages for unit tests pattern matching. [#4846](https://github.com/XRPLF/xrpld/pull/4846)
 
-- Improved the time it take to generate coverage reports. [#4849](https://github.com/XRPLF/rippled/pull/4849)
+- Improved the time it take to generate coverage reports. [#4849](https://github.com/XRPLF/xrpld/pull/4849)
 
-- Fixed broken links in the Conan build docs. [#4699](https://github.com/XRPLF/rippled/pull/4699)
+- Fixed broken links in the Conan build docs. [#4699](https://github.com/XRPLF/xrpld/pull/4699)
 
-- Spurious codecov uploads are now retried if there's an error uploading them the first time. [#4896](https://github.com/XRPLF/rippled/pull/4896)
+- Spurious codecov uploads are now retried if there's an error uploading them the first time. [#4896](https://github.com/XRPLF/xrpld/pull/4896)
 
 
 
-[Full Commit Log](https://github.com/XRPLF/rippled/compare/2.0.0...2.0.1)
+[Full Commit Log](https://github.com/XRPLF/xrpld/compare/2.0.0...2.0.1)
 
 
 ### GitHub
 
-The public source code repository for `rippled` is hosted on GitHub at <https://github.com/XRPLF/rippled>.
+The public source code repository for `rippled` is hosted on GitHub at <https://github.com/XRPLF/xrpld>.
 
 We welcome all contributions and invite everyone to join the community of XRP Ledger developers to help build the Internet of Value.
 

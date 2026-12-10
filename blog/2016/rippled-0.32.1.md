@@ -31,7 +31,7 @@ The md5sum for the rpm is: 5dcdcef01f3cfc452b0b503eaaeb07bb
 
 The md5sum for the source rpm is: 3180fca1e83001307346f85628823a9c
 
-For other platforms, please [compile version 0.32.1 from source](https://github.com/XRPLF/rippled/tree/0.32.1/Builds).
+For other platforms, please [compile version 0.32.1 from source](https://github.com/XRPLF/xrpld/tree/0.32.1/Builds).
 
 The first log entry should be the change setting the version:
 
@@ -60,7 +60,7 @@ Other resources:
 ## Full Release Notes
 The `rippled` 0.32.1 release includes an improved version of the payment code, which we expect to be available via Amendment on Wednesday, 2016-08-24 with the name FlowV2, and a completely new implementation of the WebSocket protocol for serving clients.
 
-You can [update to the new version](/docs/infrastructure/installation/update-rippled-automatically-on-linux) on Red Hat Enterprise Linux 7 or CentOS 7 using yum. For other platforms, please [compile the new version from source](https://github.com/XRPLF/rippled/tree/0.32.1/Builds).
+You can [update to the new version](/docs/infrastructure/installation/update-rippled-automatically-on-linux) on Red Hat Enterprise Linux 7 or CentOS 7 using yum. For other platforms, please [compile the new version from source](https://github.com/XRPLF/xrpld/tree/0.32.1/Builds).
 
 **New and Updated Features**
 

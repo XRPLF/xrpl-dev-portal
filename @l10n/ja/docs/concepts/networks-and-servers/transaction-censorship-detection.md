@@ -8,7 +8,7 @@ labels:
 ---
 # 取引検閲の検知
 
-{% badge href="https://github.com/XRPLF/rippled/releases/tag/1.2.0" %}新規: rippled 1.2.0{% /badge %}
+{% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.2.0" %}新規: rippled 1.2.0{% /badge %}
 
 XRP Ledgerは、高い検閲耐性を実現できるように設計されています。この設計をサポートするために、XRP Ledgerでは、取引検閲の自動検知機能がすべての`xrpld`サーバで有効になっており、検閲によるネットワークへの影響の有無を、すべての参加者が確認できます。
 

@@ -30,7 +30,7 @@ On supported platforms, see the [instructions on installing or updating `rippled
 | [RPM for Red Hat / CentOS (x86-64)](https://repos.ripple.com/repos/rippled-rpm/stable/rippled-2.5.1-1.el7.x86_64.rpm) | `f16da245b417d616033e8fac8190425f1f8778f61c62fd23986e2e496c4fabf4` |
 | [DEB for Ubuntu / Debian (x86-64)](https://repos.ripple.com/repos/rippled-deb/pool/stable/rippled_2.5.1-1_amd64.deb) | `1d3cd06fc08911c5efd1b9a6b1b7d06f42e806e0628df9f0552c9e71daee0af6` |
 
-For other platforms, please [build from source](https://github.com/XRPLF/rippled/blob/master/BUILD.md). The most recent commit in the git log should be the change setting the version:
+For other platforms, please [build from source](https://github.com/XRPLF/xrpld/blob/master/BUILD.md). The most recent commit in the git log should be the change setting the version:
 
 ```text
 commit 16c2ff97ccc5e78fe450bd92c431322de75aa94e
@@ -45,7 +45,7 @@ Date:   Wed Sep 3 10:19:38 2025 -0400
 
 ### Bug Fixes
 
-- Fixed stalled consensus detection to prevent false positives in situations where there were no disputed transactions. ([#5658](https://github.com/XRPLF/rippled/pull/5658))
+- Fixed stalled consensus detection to prevent false positives in situations where there were no disputed transactions. ([#5658](https://github.com/XRPLF/xrpld/pull/5658))
 
 
 ## Credits

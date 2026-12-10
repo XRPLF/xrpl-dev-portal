@@ -37,7 +37,7 @@ XRP Ledgerは、コンテンツの一意のハッシュを使用して（さま�
 
 <a id="with-advisory-deletion"></a>
 ### 履歴の埋め戻し
-{% badge href="https://github.com/XRPLF/rippled/releases/tag/1.6.0" %}新規: rippled 1.6.0{% /badge %}
+{% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.6.0" %}新規: rippled 1.6.0{% /badge %}
 
 サーバがダウンロードしようとする履歴の量は、その設定に依存します。サーバは自動的に、**最も古い台帳までの履歴**をダウンロードしてギャップを埋めようとします。`[ledger_history]`設定を使用すると、サーバがそれ以降の履歴を埋め戻すようにすることができます。ただし、[削除](../../infrastructure/configuration/data-retention/online-deletion.md)が予定されている台帳は、サーバがダウンロードすることはありません。
 

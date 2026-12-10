@@ -8,7 +8,7 @@ labels:
 status: not_enabled
 ---
 # Sponsorship
-[[Source]](https://github.com/XRPLF/rippled/blob/release/3.3.x/include/xrpl/protocol/detail/ledger_entries.macro#L627-L637 "Source")
+[[Source]](https://github.com/XRPLF/xrpld/blob/release/3.3.x/include/xrpl/protocol/detail/ledger_entries.macro#L627-L637 "Source")
 
 A {% code-page-name /%} ledger entry represents a sponsoring relationship between a sponsor and a sponsee. This allows sponsors to _pre-fund_ sponsees, if they so desire.
 

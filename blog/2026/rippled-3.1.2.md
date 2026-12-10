@@ -31,7 +31,7 @@ On supported platforms, see the [instructions on installing or updating `rippled
 | [RPM for Red Hat / CentOS (x86-64)](https://repos.ripple.com/repos/rippled-rpm/stable/rippled-3.1.2-1.el9.x86_64.rpm) | `a51905bbffe97e714d0c66566e705704dea2783913a54c0fd62253f422d94713` |
 | [DEB for Ubuntu / Debian (x86-64)](https://repos.ripple.com/repos/rippled-deb/pool/stable/rippled_3.1.2-1_amd64.deb) | `0d162a2778f7e1bcd8611bbfd23b9cb6d466a7dd752494a6640a909145446494` |
 
-For other platforms, please [build from source](https://github.com/XRPLF/rippled/blob/release-3.1/BUILD.md). The most recent commit in the git log should be the change setting the version:
+For other platforms, please [build from source](https://github.com/XRPLF/xrpld/blob/release-3.1/BUILD.md). The most recent commit in the git log should be the change setting the version:
 
 ```text
 commit 3ba3fcff4c4898a96a57838bb7c67a44a3d2ec5c
@@ -43,7 +43,7 @@ Date:   Thu Mar 12 15:01:01 2026 -0400
 
 ## Full Changelog
 
-- refactor: Improve exception handling ([#6540](https://github.com/XRPLF/rippled/pull/6540))
+- refactor: Improve exception handling ([#6540](https://github.com/XRPLF/xrpld/pull/6540))
 
 ## Credits
 
@@ -58,4 +58,4 @@ We welcome reviews of the `rippled` code and urge researchers to responsibly dis
 For more information, see:
 
 - [Ripple's Bug Bounty Program](https://ripple.com/legal/bug-bounty/)
-- [`rippled` Security Policy](https://github.com/XRPLF/rippled/blob/develop/SECURITY.md)
+- [`rippled` Security Policy](https://github.com/XRPLF/xrpld/blob/develop/SECURITY.md)

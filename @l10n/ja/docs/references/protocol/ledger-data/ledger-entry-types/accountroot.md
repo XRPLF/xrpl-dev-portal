@@ -6,7 +6,7 @@ labels:
   - XRP
 ---
 # AccountRoot
-[[ソース]](https://github.com/XRPLF/rippled/blob/a5d238e7d4fa6ef2b539b759d58744d0a1c33c0c/include/xrpl/protocol/detail/ledger_entries.macro#L129-L153 "Source")
+[[ソース]](https://github.com/XRPLF/xrpld/blob/a5d238e7d4fa6ef2b539b759d58744d0a1c33c0c/include/xrpl/protocol/detail/ledger_entries.macro#L129-L153 "Source")
 
 `AccountRoot`レジャーエントリタイプは、1つの[アカウント](../../../../concepts/accounts/index.md)と、その設定およびXRP残高を表します。十分な額のXRPを含む[Paymentトランザクション][]を数学的に有効なアドレスに送信すると、新しいアカウントを作成できます。
 
@@ -42,7 +42,7 @@ labels:
 | `AMMID`                       | 文字列    | UInt256           | いいえ | このフィールドがある場合、このAccountRootがAMMの特別な[疑似アカウント](../../../../concepts/accounts/pseudo-accounts.md)であることを示します。AMM以外のアカウントでは常に省略されます。対応するAMMレジャーエントリのレジャーエントリIDが入ります。アカウントの作成時に設定され、変更できません。{% amendment-disclaimer name="AMM" /%} |
 | `Balance`                     | 文字列    | Amount            | いいえ | アカウントの現在の[XRP残高（drop単位）][XRPのdrop数]を文字列で表したもの。 |
 | `BurnedNFTokens`              | 数値      | UInt32            | いいえ | このアカウントが発行した[非代替性トークン](../../../../concepts/tokens/nfts/index.md)のうち、バーンされたトークンの総数。この数値は常に`MintedNFTokens`以下です。 |
-| `Domain`                      | 文字列    | Blob              | いいえ | このアカウントに関連付けられたドメイン。JSONでは、ドメインのASCII表現を16進数で表します。[長さは256バイト以下にする必要があります。](https://github.com/XRPLF/rippled/blob/5b6e8b6f93b19c1e3f6a3467a25639031d9d9a53/include/xrpl/protocol/Protocol.h#L215) |
+| `Domain`                      | 文字列    | Blob              | いいえ | このアカウントに関連付けられたドメイン。JSONでは、ドメインのASCII表現を16進数で表します。[長さは256バイト以下にする必要があります。](https://github.com/XRPLF/xrpld/blob/5b6e8b6f93b19c1e3f6a3467a25639031d9d9a53/include/xrpl/protocol/Protocol.h#L215) |
 | `EmailHash`                   | 文字列    | UInt128           | いいえ | メールアドレスのmd5ハッシュ。クライアントはこれを使って、[Gravatar](https://ja.gravatar.com/)などのサービスでアバターを検索できます。 |
 | `FirstNFTokenSequence`        | 数値      | UInt32            | いいえ | このアカウントが最初の[非代替性トークン](../../../../concepts/tokens/nfts/index.md)をミントした時点の、アカウントの[シーケンス番号][]。{% amendment-disclaimer name="fixNFTokenRemint" /%} |
 | `MessageKey`                  | 文字列    | Blob              | いいえ | このアカウントに暗号化されたメッセージを送信するために使用できる公開鍵。JSONでは16進数を使用します。長さはちょうど33バイトで、最初の1バイトは鍵の種類を示します。secp256k1鍵の場合は`0x02`または`0x03`、Ed25519鍵の場合は`0xED`です。 |

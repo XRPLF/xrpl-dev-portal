@@ -119,7 +119,7 @@ The response follows the [standard format][], with a successful result containin
 
 The `ledger.accountState` field (omitted unless requested with `"full": true` or `"accounts": true`) is deprecated.
 
-The following deprecated fields have been removed: `accepted`, `hash` (use `ledger_hash` instead), `seqNum` (use `ledger_index` instead), `totalCoins` (use `total_coins` instead). {% badge href="https://github.com/XRPLF/rippled/releases/tag/1.12.0" %}Updated in: rippled 1.12.0{% /badge %}
+The following deprecated fields have been removed: `accepted`, `hash` (use `ledger_hash` instead), `seqNum` (use `ledger_index` instead), `totalCoins` (use `total_coins` instead). {% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.12.0" %}Updated in: rippled 1.12.0{% /badge %}
 
 Each member of the `queue_data` array represents one transaction in the queue. Some fields of this object may be omitted because they have not yet been calculated. The fields of this object are as follows:
 

@@ -16,7 +16,7 @@ The software that powers the XRP Ledger is open-source, so anyone can download, 
 
 | XRP Ledger Source Code |                                                     |
 |:-----------------------|:----------------------------------------------------|
-| Repository             | <https://github.com/XRPLF/rippled>                |
+| Repository             | <https://github.com/XRPLF/xrpld>                |
 | License                | {% source-link name="Multiple; ISC (permissive)" path="LICENSE.md" /%} |
 | Programming Language   | C++                                                 |
 
@@ -78,7 +78,7 @@ Implementing code as an amendment requires you to add the amendment to these fil
 
 The general development path breaks down as follows:
 
-1. Create a fork or branch in the [`rippled` repository](https://github.com/XRPLF/rippled) to develop your code.
+1. Create a fork or branch in the [`rippled` repository](https://github.com/XRPLF/xrpld) to develop your code.
 
     {% admonition type="success" name="Tip" %}If you're not sure where to start, _Dev Null Productions_ provides a detailed and thorough [`rippled` Source Code Guide](https://xrpintel.com/source).{% /admonition %}
 

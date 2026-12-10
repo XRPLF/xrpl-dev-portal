@@ -22,7 +22,7 @@ label:
 
 | フィールド                | 型                     | 説明                   |
 |:------------------------|:-----------------------|:----------------------|
-| `binary`                | ブール値                 | _（省略可）_ `true`の場合、リクエストしたレジャーエントリの内容がXRP Ledgerの[バイナリ形式](../../../protocol/binary-format.md)の16進数の文字列として返されます。それ以外の場合はデータがJSONフォーマットで返されます。デフォルトは`false`です。{% badge href="https://github.com/XRPLF/rippled/releases/tag/1.2.0" %}更新: rippled 1.2.0{% /badge %} |
+| `binary`                | ブール値                 | _（省略可）_ `true`の場合、リクエストしたレジャーエントリの内容がXRP Ledgerの[バイナリ形式](../../../protocol/binary-format.md)の16進数の文字列として返されます。それ以外の場合はデータがJSONフォーマットで返されます。デフォルトは`false`です。{% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.2.0" %}更新: rippled 1.2.0{% /badge %} |
 | `ledger_hash`           | 文字列                  | _（省略可）_ 使用するレジャーバージョンの20バイトの16進数の文字列。（[レジャーの指定][]をご覧ください。 |
 | `ledger_index`          | 文字列 または 符号なし整数 | _（省略可）_ 使用するレジャーの[レジャーインデックス][]、またはレジャーを自動的に選択するためのショートカット文字列("validated"や"closed"、"current"など)。（[レジャーの指定][]をご覧ください。 |
 | `include_deleted`       | 真偽値                  | _(省略可, Clioサーバのみ)_ クエリされたオブジェクトが削除されている場合、その完全なデータを削除前の状態で返します。`false`または提供されていない場合、クエリされたオブジェクトが削除されている場合は`objectNotFound`を返します。 |
@@ -582,7 +582,7 @@ xrpld json ledger_entry '{ "ripple_state": { "accounts": ["rf1BiGeXwwQoi8Z2ueFYT
 ### Checkエントリを取得する
 <a id="checkオブジェクトを取得する"></a><!-- legacy ID -->
 
-[Checkエントリ](../../../protocol/ledger-data/ledger-entry-types/check.md)を取得します。{% badge href="https://github.com/XRPLF/rippled/releases/tag/1.0.0" %}新規: rippled 1.0.0{% /badge %}.
+[Checkエントリ](../../../protocol/ledger-data/ledger-entry-types/check.md)を取得します。{% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.0.0" %}新規: rippled 1.0.0{% /badge %}.
 
 | フィールド | 型    | 説明                   |
 |:---------|:------|:----------------------|
@@ -628,7 +628,7 @@ xrpld json ledger_entry '{ "check": "C4A46CCD8F096E994C4B0DEAB6CE98E722FC17D7944
 ### Escrowエントリを取得する
 <a id="escrowオブジェクトを取得する"></a><!-- legacy ID -->
 
-[Escrowエントリ](../../../protocol/ledger-data/ledger-entry-types/escrow.md)を取得します。文字列(エスクローのエントリID)またはオブジェクトとして指定します。{% badge href="https://github.com/XRPLF/rippled/releases/tag/1.0.0" %}新規: rippled 1.0.0{% /badge %}
+[Escrowエントリ](../../../protocol/ledger-data/ledger-entry-types/escrow.md)を取得します。文字列(エスクローのエントリID)またはオブジェクトとして指定します。{% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.0.0" %}新規: rippled 1.0.0{% /badge %}
 
 | フィールド                | 型                         | 説明                   |
 |:------------------------|:---------------------------|:----------------------|
@@ -681,7 +681,7 @@ xrpld json ledger_entry '{ "escrow": { "owner": "rL4fPHi2FWGwRGRQSH7gBcxkuo2b9NT
 
 ### PayChannelエントリを取得する
 <a id="paychannelオブジェクトを取得する"></a><!-- legacy ID -->
-非同期決済用のXRPを保持する[PayChannelエントリ](../../../protocol/ledger-data/ledger-entry-types/paychannel.md)を取得します。{% badge href="https://github.com/XRPLF/rippled/releases/tag/1.0.0" %}新規: rippled 1.0.0{% /badge %}.
+非同期決済用のXRPを保持する[PayChannelエントリ](../../../protocol/ledger-data/ledger-entry-types/paychannel.md)を取得します。{% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.0.0" %}新規: rippled 1.0.0{% /badge %}.
 
 | フィールド          | 型     | 説明                                             |
 |:------------------|:-------|:------------------------------------------------|
