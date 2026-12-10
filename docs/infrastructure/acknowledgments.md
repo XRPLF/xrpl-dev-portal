@@ -35,7 +35,7 @@ The people and organizations below contributed survey answers, interviews, quest
 
 ## Reviewers
 
-The full section was reviewed page by page, against `xrpld` (formerly `rippled`) 3.4.1 and the Clio 2.8.0 sources, by grape, XRPKuwait, Honeycluster, OnLedger, and FOMO.
+The full section was reviewed page by page, against `xrpld` 3.4.1 and the Clio 2.8.0 sources, by grape, XRPKuwait, Honeycluster, OnLedger, and FOMO.
 
 ## Technical review
 

@@ -6,7 +6,7 @@ labels:
 ---
 # Full History Security
 
-A full history `xrpld` (formerly `rippled`) server concentrates enormous replacement cost in one place, but very little of it is secret. The security posture follows from that split: the data is rebuildable (slowly, from siblings), the keys and identity aren't, and the server itself should be nearly invisible to the public internet.
+A full history `xrpld` server concentrates enormous replacement cost in one place, but very little of it is secret. The security posture follows from that split: the data is rebuildable (slowly, from siblings), the keys and identity aren't, and the server itself should be nearly invisible to the public internet.
 
 ## Exposure model
 

@@ -6,8 +6,8 @@ metadata:
 ---
 # Prerequisites
 
-Before installing anything, three decisions shape everything after: which [role](node-types.md) the server plays, what [hardware and hosting](system-requirements/index.md) that role needs, and how much [history](capacity-planning.md) it keeps. Get those right and the rest of these docs are a sequence; get them wrong and you rebuild later. If you only want to try the XRP Ledger or run a test server, start with [Development and Testing](system-requirements/development-and-testing.md) instead.
+Decide what kind of server you need and what it takes to run it, before you install anything. The server's [role](node-types.md), the [hardware and hosting](system-requirements/index.md) that role needs, and how much [ledger history](capacity-planning.md) it keeps shape every step that follows. If you only want to try the XRP Ledger or run a test server, see [Development and Testing](system-requirements/development-and-testing.md).
 
-Read in this order: [How the Network Fits Together](how-the-network-fits-together.md) if the roles are new to you, then [Node Types](node-types.md) to choose the role, the role's [System Requirements](system-requirements/index.md) page, [Capacity Planning](capacity-planning.md) for `node_size` and performance tuning, then [Monitoring](monitoring.md) and [Backup and Recovery](backup-and-recovery.md) - both are cheaper to set up before the server matters than after.
+If the server roles are new to you, start with [How the Network Fits Together](how-the-network-fits-together.md). Then read [Node Types](node-types.md) to choose the role, the [System Requirements](system-requirements/index.md) page for that role, and [Capacity Planning](capacity-planning.md) for `node_size` and performance tuning. Set up [Monitoring](monitoring.md) and [Backup and Recovery](backup-and-recovery.md) before the server is in production, because both are easier to add then.
 
 {% child-pages /%}

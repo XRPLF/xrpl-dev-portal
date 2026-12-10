@@ -1,17 +1,13 @@
 ---
-html: validator.html
-parent: server-modes.html
 seo:
     description: Have your server vote on the consensus ledger.
 labels:
   - Core Server
   - Blockchain
-top_nav_grouping: Popular Pages
-top_nav_name: Join UNL
 ---
 # Validator
 
-An `xrpld` (formerly `rippled`) server running in [validator mode](../../../concepts/networks-and-servers/xrpld-server-modes.md) does everything a stock server does:
+An `xrpld` server running in [validator mode](../../../concepts/networks-and-servers/xrpld-server-modes.md) does everything a stock server does:
 
 - Connects to a [network of peers](../../../concepts/networks-and-servers/peer-protocol.md)
 
@@ -19,7 +15,7 @@ An `xrpld` (formerly `rippled`) server running in [validator mode](../../../conc
 
 - Maintains a local copy of the current state of the shared global [ledger](../../../concepts/ledgers/index.md), plus as much recent history as it is configured to keep
 
-What makes a validator _different_ is that it also takes part in the [consensus process](../../../concepts/consensus-protocol/consensus-principles-and-rules.md#how-consensus-works): it issues proposals (candidate transaction sets) and validations (signed votes for the resulting ledger).
+What makes a validator _different_ is that it also takes part in the [consensus process](../../../concepts/consensus-protocol/consensus-principles-and-rules.md#how-consensus-works). It issues proposals, which are candidate transaction sets, and validations, which are signed votes for the resulting ledger.
 
 Issuing validations doesn't automatically give your validator a say in the consensus process, so the system isn't vulnerable to a [Sybil attack](https://en.wikipedia.org/wiki/Sybil_attack). Other servers ignore your validations unless they add your validator to their Unique Node List (UNL). If your validator is included in a UNL, it is a _trusted_ validator and its proposals are considered in the consensus process by the servers that trust it.
 
@@ -34,11 +30,11 @@ Even if your validator isn't a _trusted_ validator, it still plays an important 
 
 A validator isn't the right first server. If you want to submit transactions or query the ledger, run a [stock server](stock-node.md). Validating adds nothing to that.
 
-Operators who run validators well describe the same sequence:
+Experienced validator operators follow the same sequence:
 
 1. **Run a stock server first** for a few weeks. Learn what the configuration does, what a healthy server looks like, and how to update and restart it.
 2. **Run a validator that isn't on any UNL** for months. This is the only safe place to rehearse restarts, upgrades, configuration mistakes, rebuild drills, and monitoring. Its votes count for nothing, so mistakes cost nothing. Hold it to the same standard as a trusted validator anyway.
-3. **Seek UNL inclusion** only after a long record of clean operation. The XRP Ledger Foundation's list is applied for by pull request to the [XRPLF/unl](https://github.com/XRPLF/unl) repository; read its [application guide](https://github.com/XRPLF/unl/blob/main/docs/UNL-application-guide.md) first, because it states the requirements. Ripple's list has no public application process. Once you are on a UNL, your uptime is a public number and every restart has a cost.
+3. **Seek UNL inclusion** only after a long record of clean operation. The XRP Ledger Foundation's list is applied for by pull request to the [XRPLF/unl](https://github.com/XRPLF/unl) repository. Read its [application guide](https://github.com/XRPLF/unl/blob/main/docs/UNL-application-guide.md) first, because it states the requirements. Ripple's list has no public application process. Once you are on a UNL, your uptime is a public number and every restart has a cost.
 
 Before you start, have the following:
 
@@ -80,7 +76,7 @@ It is strongly recommended that operators use the list providers that are presen
 
 For more information, see [Install `xrpld`](../../installation/index.md).
 
-After installation, before enabling validation, confirm the server syncs and reaches the `full` state as a stock server. Expect about 5 to 20 minutes on first start, depending on hardware. If it doesn't sync, fix that first; see [Server Doesn't Sync](../../troubleshooting/server-doesnt-sync.md).
+After installation, before enabling validation, confirm the server syncs and reaches the `full` state as a stock server. Expect about 5 to 20 minutes on first start, depending on hardware. If it doesn't sync, fix that first. See [Server Doesn't Sync](../../troubleshooting/server-doesnt-sync.md).
 
 
 
@@ -89,7 +85,7 @@ After installation, before enabling validation, confirm the server syncs and rea
 Enabling validation on your `xrpld` server means providing a validator token in your server's `xrpld.cfg` file. You can use the `validator-keys` tool (included in `xrpld` Linux packages) to securely generate and manage your validator keys and tokens. {% badge href="https://github.com/XRPLF/rippled/releases/tag/3.3.0" %}Updated in: xrpld 3.3.0{% /badge %}
 
 {% admonition type="info" name="Note" %}
-`xrpld` 3.2.0 packages don't include the `validator-keys` tool; if you run 3.2.0, build it from source from the [validator-keys-tool repository](https://github.com/ripple/validator-keys-tool). Earlier `rippled` packages installed the tool at `/opt/ripple/bin/validator-keys`. Starting with `xrpld` 3.3.0, packages install it at `/usr/bin/validator-keys`, which is on the `PATH`.
+`xrpld` 3.2.0 packages don't include the `validator-keys` tool. If you run 3.2.0, build it from source from the [validator-keys-tool repository](https://github.com/ripple/validator-keys-tool). Earlier `rippled` packages installed the tool at `/opt/ripple/bin/validator-keys`. Starting with `xrpld` 3.3.0, packages install it at `/usr/bin/validator-keys`, which is on the `PATH`.
 {% /admonition %}
 
 In a secure location **not** on your validator:
@@ -144,7 +140,7 @@ In a secure location **not** on your validator:
     VUSmEydzBpMjFlcTNNWXl3TFZKWm5GT3I3QzBrdzJBaVR6U0NqSXpkaXRROD0ifQ==
     ```
 
-    The tool's output still says `rippled.cfg`; the file is `xrpld.cfg` on current installs. The tool increments `token_sequence` in `validator-keys.json` every time you create a token. Update your offline backup of the file now, before you forget. A token generated from a stale copy of the file carries a sequence number the network has already seen, and the network ignores it.
+    The tool's output still says `rippled.cfg`, but the file is `xrpld.cfg` on current installs. The tool increments `token_sequence` in `validator-keys.json` every time you create a token. Update your offline backup of the file now. A token generated from a stale copy of the file carries a sequence number the network has already seen, and the network ignores it.
 
 On your validator:
 
@@ -153,7 +149,7 @@ On your validator:
     If you previously configured your validator without the `validator-keys` tool, delete `[validation_seed]` and its value from your `xrpld.cfg` file. The server refuses to start with both present. This changes your validator public key.
 
     {% admonition type="warning" name="Caution" %}
-    The server rejects some invalid values at startup, but it doesn't warn about stanzas or keys it doesn't recognize, and if a `key = value` line appears twice in a stanza the last one wins, while a single-value stanza (such as `[node_size]` or `[path_search_max]`) that appears twice is ignored, and nothing is logged. If you didn't write the file by hand, review every stanza before you use it. See [Keep the configuration honest](../best-practices/validator.md#keep-the-configuration-honest).
+    The server rejects some invalid values at startup, but it doesn't warn about stanzas or keys it doesn't recognize. If a `key = value` line appears twice in a stanza, the last one wins. A single-value stanza, such as `[node_size]` or `[path_search_max]`, that appears twice is ignored, and nothing is logged. If you didn't write the file by hand, review every stanza before you use it. See [Keep the configuration honest](../best-practices/validator.md#keep-the-configuration-honest).
     {% /admonition %}
 
 2. Restart `xrpld`.
@@ -162,7 +158,7 @@ On your validator:
     sudo systemctl restart xrpld.service
     ```
 
-    Expect about 3 minutes before the server reaches `proposing` on a dedicated host with local NVMe, and 5 to 25 minutes on smaller or shared hosts. Several minutes in the `connected` state with an empty `complete_ledgers` range is normal even when the ledger store is intact; it isn't corruption, so don't delete the store. See [Restart with care](../best-practices/validator.md#restart-with-care). Watch `server_state` rather than a clock.
+    Expect about 3 minutes before the server reaches `proposing` on a dedicated host with local NVMe, and 5 to 25 minutes on smaller or shared hosts. Several minutes in the `connected` state with an empty `complete_ledgers` range is normal even when the ledger store is intact. It isn't corruption, so don't delete the store. See [Restart with care](../best-practices/validator.md#restart-with-care). Watch `server_state` rather than a clock.
 
     {% admonition type="danger" name="One token, one server" %}
     Never run two servers with the same validator token, even briefly during a migration or a restore. Two servers signing with one key send conflicting validations under one identity. See [No High Availability](../security/validator.md#no-high-availability) for how to move a validator safely.
@@ -178,11 +174,11 @@ On your validator:
 
       - The `server_state` value should be _**proposing**_.
 
-      - Run this over an admin connection (the command-line client uses one). `proposing` and `validating` are reported only to admin connections; a non-admin connection sees `full` even while the validator is proposing. Admin responses also include the `node_size` in effect, which is useful for confirming the server sized itself as you intended.
+      - Run this over an admin connection. The command-line client uses one. `proposing` and `validating` are reported only to admin connections, and a non-admin connection sees `full` even while the validator is proposing. Admin responses also include the `node_size` in effect, which is useful for confirming the server sized itself as you intended.
 
-Adding a validator token changes one default: pathfinding is switched off automatically when `[validator_token]` or `[validation_seed]` is present. You don't need to disable it yourself.
+Adding a validator token changes one default. Pathfinding is switched off automatically when `[validator_token]` or `[validation_seed]` is present, so you don't need to disable it yourself.
 
-**Security Tip:** Restrict who can read `xrpld.cfg`, which now contains your validator token. The packaged service runs as the `xrpld` user while the file is installed owned by root, so don't make it `0600`: the service could no longer read it and would fail to start. Use:
+**Security Tip:** Restrict who can read `xrpld.cfg`, which now contains your validator token. The packaged service runs as the `xrpld` user while the file is installed owned by root, so don't make it `0600`, because the service could no longer read it and would fail to start. Use:
 
 ```sh
 sudo chown root:xrpld /etc/xrpld/xrpld.cfg
@@ -227,9 +223,9 @@ _**To connect your validator to the XRP Ledger network using proxies:**_
 
 3. Bring the proxies up first and confirm from **outside** your network that their peer ports are reachable and that they are synced. A private validator connects only to the servers in its `[ips_fixed]` stanza. If none of them are reachable, it sits at zero peers and can't validate.
 
-    Proxies don't need to be near the validator. One operator runs proxies in two regions, about 13 ms and about 270 ms from the validator over private peering, with full agreement; spreading them means one regional outage doesn't isolate the validator.
+    Proxies don't need to be near the validator. Proxies in two regions, about 13 ms and about 270 ms from the validator over private peering, have run with full agreement, and spreading them means one regional outage doesn't isolate the validator.
 
-4. In your validator's `xrpld.cfg` file, set `[peer_private]` to `1`. This stops your validator advertising its IP address in peer gossip. (Any server with a validator key already asks its peers to keep its address out of crawl results, with or without this setting.) For more information, see [Private Peers](../../../concepts/networks-and-servers/peer-protocol.md#private-peers). It also prevents your validator from connecting to servers other than those defined in the `[ips_fixed]` stanza you defined to run your validator in a cluster.
+4. In your validator's `xrpld.cfg` file, set `[peer_private]` to `1`. This stops your validator advertising its IP address in peer gossip. Any server with a validator key already asks its peers to keep its address out of crawl results, with or without this setting. For more information, see [Private Peers](../../../concepts/networks-and-servers/peer-protocol.md#private-peers). It also prevents your validator from connecting to servers other than those defined in the `[ips_fixed]` stanza you defined to run your validator in a cluster.
 
     {% admonition type="danger" name="Warning" %}Be sure that you don't publish your validator's IP address in other ways.{% /admonition %}
 
@@ -237,9 +233,9 @@ _**To connect your validator to the XRP Ledger network using proxies:**_
 
     - Inbound traffic: Only from IP addresses of the stock `xrpld` servers in the cluster you configured.
 
-    - Outbound traffic: Only to the IP addresses of the stock `xrpld` servers in the cluster you configured, to your UNL list providers through port 443, and to what the host itself needs: DNS, NTP, and your package repository. Without those the validator can't resolve its peers or list publishers, keeps inaccurate time, and can't be updated.
+    - Outbound traffic: Only to the IP addresses of the stock `xrpld` servers in the cluster you configured, to your UNL list providers through port 443, and to what the host itself needs, meaning DNS, NTP, and your package repository. Without those the validator can't resolve its peers or list publishers, keeps inaccurate time, and can't be updated.
 
-    On a cloud provider, go one step further: give the validator no public address at all. Put it in a private subnet with outbound-only NAT and let the proxies reach it over the private network. See [Topology and exposure](../security/validator.md#topology-and-exposure).
+    On a cloud provider, go one step further and give the validator no public address at all. Put it in a private subnet with outbound-only NAT and let the proxies reach it over the private network. See [Topology and exposure](../security/validator.md#topology-and-exposure).
 
 6. Restart `xrpld`.
 
@@ -249,13 +245,13 @@ _**To connect your validator to the XRP Ledger network using proxies:**_
 
 7. On the validator, confirm with the [peers method][] that it is connected to exactly the servers in `[ips_fixed]` and nothing else. This is the real test of `[peer_private]`.
 
-8. Optionally, query the [Peer Crawler](../../../references/http-websocket-apis/peer-port-methods/peer-crawler.md) endpoint on one of your stock servers, using that server's peer port (2459 in the current example configuration; 51235 on many older installs):
+8. Optionally, query the [Peer Crawler](../../../references/http-websocket-apis/peer-port-methods/peer-crawler.md) endpoint on one of your stock servers, using that server's peer port, which is 2459 in the current example configuration and 51235 on many older installs:
 
     ```sh
     curl --insecure https://STOCK_SERVER_IP_ADDRESS_HERE:2459/crawl | python3 -m json.tool
     ```
 
-    Your validator still appears in the list, by node public key, but with no `ip` or `port` fields. Any server that holds a validator key hides its address from the crawl automatically, so this check doesn't prove `[peer_private]` is set; step 7 does.
+    Your validator still appears in the list, by node public key, but with no `ip` or `port` fields. Any server that holds a validator key hides its address from the crawl automatically, so this check doesn't prove `[peer_private]` is set. Step 7 does.
 
 <!-- { TODO: Future: add a recommended network architecture diagram to represent the proxy, clustering, and firewall setup: https://ripplelabs.atlassian.net/browse/DOC-2046 }-->
 
@@ -290,7 +286,7 @@ _**To connect your validator to the network using public hubs:**_
       - Not try to crash your server.
       - Not publish your IP address to strangers.
 
-2. Also in your validator's `xrpld.cfg` file, include the following `[peer_private]` stanza and set it to `1`. This stops your validator advertising its IP address in peer gossip. (Any server with a validator key already asks its peers not to broadcast its address in crawl results.) This setting also instructs your validator to connect to only the peers configured in your `[ips_fixed]` stanza. This ensures that your validator connects to and shares its IP with only peer `xrpld` servers you know and trust.
+2. Also in your validator's `xrpld.cfg` file, include the following `[peer_private]` stanza and set it to `1`. This stops your validator advertising its IP address in peer gossip. Any server with a validator key already asks its peers not to broadcast its address in crawl results. This setting also instructs your validator to connect to only the peers configured in your `[ips_fixed]` stanza. This ensures that your validator connects to and shares its IP with only peer `xrpld` servers you know and trust.
 
     ```
     [peer_private]
@@ -310,15 +306,15 @@ _**To connect your validator to the network using public hubs:**_
 
 ### Connect outbound only
 
-A validator doesn't need to accept inbound peer connections. If you remove the peer port from the `[server]` stanza (and its `[port_peer]` stanza), the server opens no listener at all and still connects outward to the servers in `[ips_fixed]` and, if `[peer_private]` is `0`, to discovered peers. The server never requires a peer listener; a validator has run this way on a published UNL for years.
+A validator doesn't need to accept inbound peer connections. If you remove the peer port from the `[server]` stanza, and its `[port_peer]` stanza with it, the server opens no listener at all and still connects outward to the servers in `[ips_fixed]` and, if `[peer_private]` is `0`, to discovered peers. The server never requires a peer listener. A validator has run this way on a published UNL for years.
 
-What you give up is peer capacity: an outbound-only server contributes nothing to other servers' connectivity. That is acceptable for a validator. What you gain is no inbound attack surface on the peer port and the lowest bandwidth of any configuration.
+What you give up is peer capacity, because an outbound-only server contributes nothing to other servers' connectivity. That is acceptable for a validator. What you gain is no inbound attack surface on the peer port and the lowest bandwidth of any configuration.
 
 _**To connect outbound only:**_
 
 1. In `xrpld.cfg`, remove `port_peer` from the `[server]` stanza and remove or comment out the `[port_peer]` stanza.
 2. List trusted hubs or your own proxies in `[ips_fixed]` and set `[peer_private]` to `1`, as in [Connect using public hubs](#connect-using-public-hubs).
-3. Restart `xrpld` and confirm with the [peers method][] that every connection is outbound. (`[peers_max]` does nothing in this configuration: with `[peer_private]` set there are no discovered peers to cap, and fixed peers don't count toward it.)
+3. Restart `xrpld` and confirm with the [peers method][] that every connection is outbound. `[peers_max]` does nothing in this configuration, because with `[peer_private]` set there are no discovered peers to cap, and fixed peers don't count toward it.
 
 
 
@@ -326,7 +322,7 @@ _**To connect outbound only:**_
 
 Here are some methods you can use to verify that your validator has a healthy connection to the XRP Ledger network:
 
-- Use the [`peers`](../../../references/http-websocket-apis/admin-api-methods/peer-management-methods/peers.md) command to return a list of all `xrpld` servers currently connected to your validator. If the `peers` array is `null`, you don’t have a healthy connection to the network. If you've set up your validator using the instructions in this document, the `peers` array should hold close to the number of peers defined in your `[ips_fixed]` stanza. Brief dips are normal; a sustained shortfall isn't.
+- Use the [`peers`](../../../references/http-websocket-apis/admin-api-methods/peer-management-methods/peers.md) command to return a list of all `xrpld` servers currently connected to your validator. If the `peers` array is `null`, you don’t have a healthy connection to the network. If you've set up your validator using the instructions in this document, the `peers` array should hold close to the number of peers defined in your `[ips_fixed]` stanza. Brief dips are normal. A sustained shortfall isn't.
 
     If you listed a public hub in your `[ips_fixed]` stanza and it is busy, it may reject your validator's connection. In this case, you may end up with fewer connections than configured in your `[ips_fixed]` stanza. Your validator retries the connection if it's initially rejected.
 
@@ -339,7 +335,7 @@ Here are some methods you can use to verify that your validator has a healthy co
 - Use the [`validators`](../../../references/http-websocket-apis/admin-api-methods/status-and-debugging-methods/validators.md) command to return the current list of published and trusted validators used by the validator. Ensure that `validator_list.expiration` is `never` or a date that isn't near. Each entry in `publisher_lists` should show `available` as `true` and an `expiration` in the future.
 
 {% admonition type="info" name="The health check and private validators" %}
-The [Health Check](../../../references/http-websocket-apis/peer-port-methods/health-check.md) endpoint on the peer port returns HTTP 503 (warning) whenever the server has one to seven peers, and 500 (critical) at none. A validator connected only to a few fixed peers can never report healthy, however well it is running. Base automated checks on `server_state` from the `server_info` method instead, and see [Health Check Interventions](../../troubleshooting/health-check-interventions.md).
+The [Health Check](../../../references/http-websocket-apis/peer-port-methods/health-check.md) endpoint on the peer port returns HTTP 503 whenever the server has one to seven peers, and HTTP 500 at none. A validator connected only to a few fixed peers can never report healthy, however well it is running. Base automated checks on `server_state` from the `server_info` method instead, and see [Health Check Interventions](../../troubleshooting/health-check-interventions.md).
 {% /admonition %}
 
 
@@ -354,7 +350,7 @@ To help validation list publishers and other participants in the XRP Ledger netw
 
 Creating this link establishes strong evidence that you own both the validator key and the domain. Providing this evidence is one aspect of [being a good validator](#1-understand-the-traits-of-a-good-validator).
 
-Operators consistently name this step as the hardest part of setting up a validator, and most failures come from one of the mistakes listed below. Work through the steps in order.
+This step is the hardest part of setting up a validator, and most failures come from one of the mistakes listed below. Work through the steps in order.
 
 To provide domain verification:
 
@@ -362,18 +358,18 @@ To provide domain verification:
 
 2. Serve an [`xrp-ledger.toml`](../../../references/xrp-ledger-toml.md) file at your domain, and complete the [domain verification](../../../references/xrp-ledger-toml.md#domain-verification) steps.
 
-    Host the file on static hosting (for example a GitHub Pages or Cloudflare Pages site) rather than on the validator. Running a web server on the validator has exposed validators' IP addresses and, in more than one case, their operators' home addresses.
+    Host the file on static hosting, such as a GitHub Pages or Cloudflare Pages site, rather than on the validator. Running a web server on the validator has exposed validators' IP addresses and, in more than one case, their operators' home addresses.
 
     Check the following, which account for most failed verifications:
 
     - The file is served over HTTPS with a certificate from a recognized authority, at the exact path `/.well-known/xrp-ledger.toml`.
-    - The domain in the file, the domain you attest with `set_domain` (next step), and the domain serving the file match exactly.
-    - The `[[VALIDATORS]]` table uses double square brackets, its `public_key` is the master key (the `nH...` value from `validator-keys.json`, not the ephemeral key), and its `attestation` is the exact string that `set_domain` printed. If you lost that output, `validator-keys attest_domain` prints it again.
+    - The domain in the file, the domain you attest with `set_domain` in the next step, and the domain serving the file match exactly.
+    - The `[[VALIDATORS]]` table uses double square brackets, its `public_key` is the master key, which is the `nH...` value from `validator-keys.json` rather than the ephemeral key, and its `attestation` is the exact string that `set_domain` printed. If you lost that output, `validator-keys attest_domain` prints it again.
     - The response carries the `Access-Control-Allow-Origin: *` header. See [CORS Setup](../../../references/xrp-ledger-toml.md#cors-setup).
 
     The [xrp-ledger.toml Checker](/resources/dev-tools/xrp-ledger-toml-checker) and the [Domain Verifier](/resources/dev-tools/domain-verifier) on this site run these checks for you.
 
-3. Attest the domain from the key side. The `validator-keys set_domain` command signs the domain claim and **outputs a new validator token**. You must copy that new `[validator_token]` into `xrpld.cfg` and restart the server. If you skip this, the TOML side verifies fine but the validator's manifest never carries the domain, and the verification fails with no error anywhere. This is the single most common cause of a validator that "just won't verify".
+3. Attest the domain from the key side. The `validator-keys set_domain` command signs the domain claim and **outputs a new validator token**. You must copy that new `[validator_token]` into `xrpld.cfg` and restart the server. If you skip this, the TOML side verifies fine but the validator's manifest never carries the domain, and the verification fails with no error anywhere. This is the single most common cause of a validator that fails to verify.
 
     Update your offline backup of `validator-keys.json` after running `set_domain`, as with any new token.
 

@@ -6,7 +6,7 @@ labels:
 ---
 # Minimal Configurations
 
-The example configuration file that ships with `xrpld` (formerly `rippled`) is about 1,700 lines, of which a typical server sets fewer than 60. Operators consistently report that finding those lines is the hardest part of starting out. This page is the other way around: the smallest working configuration per role, every line present for a reason, with the full annotated file left as reference material.
+The example configuration file that ships with `xrpld` is about 1,700 lines, of which a typical server sets fewer than 60. Operators consistently report that finding those lines is the hardest part of starting out. This page is the other way around: the smallest working configuration per role, every line present for a reason, with the full annotated file left as reference material.
 
 Each configuration below is a complete starting point once `validators.txt` sits next to `xrpld.cfg`. The per-role pages explain the choices and how to grow from here.
 

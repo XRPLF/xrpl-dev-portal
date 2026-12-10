@@ -8,11 +8,11 @@ labels:
 
 Choose this setup when clients depend on the API staying usable through a host failure or planned maintenance, with a defined limit on how stale its data may become. Typical operators are application teams whose customers depend on the API, infrastructure providers serving several clients, and anyone who can't take the whole service offline to update a server.
 
-Don't choose it to learn [Clio](clio.md). It needs database expertise, several hosts, monitoring, and a tested recovery procedure. Start with the [simple setup](clio-simple-setup.md) if downtime is acceptable. The sizing behind every component is on [Clio System Requirements](../../prerequisites/system-requirements/clio.md).
+Don't choose it to learn [Clio](index.md). It needs database expertise, several hosts, monitoring, and a tested recovery procedure. Start with the [simple setup](simple-setup.md) if downtime is acceptable. The sizing behind every component is on [Clio System Requirements](../../prerequisites/system-requirements/clio.md).
 
 ## Components and what each one covers
 
-Writers ingest validated ledgers from `xrpld` (formerly `rippled`) into ScyllaDB; readers serve API requests from that data. Both run the same Clio software, and one process can do both jobs. This deployment separates the responsibilities: `read_only` controls whether a process may ingest, and client routing keeps traffic away from the writers. It isn't an API authorization mechanism.
+Writers ingest validated ledgers from `xrpld` into ScyllaDB; readers serve API requests from that data. Both run the same Clio software, and one process can do both jobs. This deployment separates the responsibilities: `read_only` controls whether a process may ingest, and client routing keeps traffic away from the writers. It isn't an API authorization mechanism.
 
 The components, the topology to start with, and the failure each one covers:
 
@@ -88,8 +88,8 @@ Upgrade readers one at a time: drain, upgrade, wait for `cache.is_full` and fres
 
 ## See also
 
-- [Clio](clio.md)
-- [Clio Simple Setup](clio-simple-setup.md)
+- [Clio](index.md)
+- [Clio Simple Setup](simple-setup.md)
 - [Clio System Requirements](../../prerequisites/system-requirements/clio.md)
 - [Clio Best Practices](../best-practices/clio.md)
 - [Clio Security](../security/clio.md)

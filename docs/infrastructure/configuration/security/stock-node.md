@@ -6,7 +6,7 @@ labels:
 ---
 # Stock Node Security
 
-A stock `xrpld` (formerly `rippled`) server's security posture depends entirely on who can reach its ports. A submission server for your own applications on a private network has almost no exposed surface; a public API backend has the largest surface of any role except a hub. This page works from the exposed case backward - remove what doesn't apply.
+A stock `xrpld` server's security posture depends entirely on who can reach its ports. A submission server for your own applications on a private network has almost no exposed surface; a public API backend has the largest surface of any role except a hub. This page works from the exposed case backward - remove what doesn't apply.
 
 ## The API surface
 

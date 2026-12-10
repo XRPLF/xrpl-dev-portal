@@ -6,7 +6,7 @@ labels:
 ---
 # Pathfinding
 
-Pathfinding is the `xrpld` (formerly `rippled`) server's search for ways to deliver one currency as another across trust lines, order books, and AMM pools; see [Paths](../../../concepts/tokens/fungible-tokens/paths.md). Clients ask for it with the [path_find method][] (a subscription that keeps updating as ledgers close) and the [ripple_path_find method][] (one answer). Every ordinary server answers these requests by default. This page is about what that costs, who should carry it, and how to configure the role either way.
+Pathfinding is the `xrpld` server's search for ways to deliver one currency as another across trust lines, order books, and AMM pools; see [Paths](../../../concepts/tokens/fungible-tokens/paths.md). Clients ask for it with the [path_find method][] (a subscription that keeps updating as ledgers close) and the [ripple_path_find method][] (one answer). Every ordinary server answers these requests by default. This page is about what that costs, who should carry it, and how to configure the role either way.
 
 Read [Pathfinding System Requirements](../../prerequisites/system-requirements/pathing.md) alongside this page; they are short because the honest answer about pathfinding in 2026 is short.
 

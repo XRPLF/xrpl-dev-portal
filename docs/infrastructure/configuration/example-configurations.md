@@ -11,7 +11,7 @@ These are configuration files from servers that run in production today, contrib
 Read these for the reasoning, not to copy them. Several settings are specific to the host or the fleet they came from, and each one says so. Where an operator's file carried a line that the current server no longer reads, it is noted rather than silently kept.
 
 {% admonition type="info" name="Which version" %}
-Settings and defaults were checked against `xrpld` (formerly `rippled`) 3.4.1. The packaged example configuration is the reference for anything not covered here.
+Settings and defaults were checked against `xrpld` 3.4.1. The packaged example configuration is the reference for anything not covered here.
 {% /admonition %}
 
 ## Stock server behind an application
@@ -477,7 +477,7 @@ What to notice:
 
 ## Clio writer and its feeding server
 
-The ingestion side of a Clio deployment: a writer-capable Clio process and the `xrpld` server that feeds it. The Clio fragment is the writer's; a reader uses the same database and source list with `"read_only": true`. See [Robust Clio setup](server-modes/clio-robust-setup.md) for the whole deployment.
+The ingestion side of a Clio deployment: a writer-capable Clio process and the `xrpld` server that feeds it. The Clio fragment is the writer's; a reader uses the same database and source list with `"read_only": true`. See [Robust Clio setup](clio/robust-setup.md) for the whole deployment.
 
 Clio, the writer (fragment, not a complete file):
 

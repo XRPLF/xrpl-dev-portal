@@ -6,7 +6,7 @@ labels:
 ---
 # Clio Best Practices
 
-This page covers operating Clio after it is running: what healthy looks like, what to alert on, what failure looks like before it happens, and the decisions that are cheap before the database is full and expensive after. The feeding servers are ordinary `xrpld` (formerly `rippled`) stock nodes; their own operation is covered on the [stock node pages](stock-node.md). For the architecture and the start-ledger decision, see [Clio](../server-modes/clio.md). The practices here come from one production deployment serving public endpoints and from the Clio project's documentation.
+This page covers operating Clio after it is running: what healthy looks like, what to alert on, what failure looks like before it happens, and the decisions that are cheap before the database is full and expensive after. The feeding servers are ordinary `xrpld` stock nodes; their own operation is covered on the [stock node pages](stock-node.md). For the architecture and the start-ledger decision, see [Clio](../clio/index.md). The practices here come from one production deployment serving public endpoints and from the Clio project's documentation.
 
 ## Know what healthy looks like
 
@@ -87,7 +87,7 @@ Replication is availability, not backup. A replication factor of 3 keeps the ser
 
 ## See also
 
-- [Clio](../server-modes/clio.md)
+- [Clio](../clio/index.md)
 - [Clio System Requirements](../../prerequisites/system-requirements/clio.md)
 - [Clio Security](../security/clio.md)
 - [Monitoring](../../prerequisites/monitoring.md)

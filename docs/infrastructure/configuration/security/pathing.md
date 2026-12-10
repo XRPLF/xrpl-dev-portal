@@ -7,7 +7,7 @@ labels:
 ---
 # Pathfinding Security
 
-A pathfinding server is a stock `xrpld` (formerly `rippled`) server, so everything on [Stock Node Security](stock-node.md) applies: admin ports on loopback, peer port rules, host hardening. Pathfinding adds one threat of its own, and it is cheap to exploit.
+A pathfinding server is a stock `xrpld` server, so everything on [Stock Node Security](stock-node.md) applies: admin ports on loopback, peer port rules, host hardening. Pathfinding adds one threat of its own, and it is cheap to exploit.
 
 ## A service-degradation vector
 

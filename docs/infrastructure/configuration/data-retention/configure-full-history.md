@@ -9,7 +9,7 @@ labels:
 ---
 # Configure Full History
 
-In its default configuration, the `xrpld` (formerly `rippled`) server deletes outdated ledger history as new ledger versions become available. That is correct for almost every server. A small number of servers instead retain **full history** - every ledger version back to index 32570 - so that the network's past remains publicly answerable.
+In its default configuration, the `xrpld` server deletes outdated ledger history as new ledger versions become available. That is correct for almost every server. A small number of servers instead retain **full history** - every ledger version back to index 32570 - so that the network's past remains publicly answerable.
 
 This page is the configuration procedure. Read [Full History System Requirements](../../prerequisites/system-requirements/full-history.md) first for the scale (about 44 TB in 2026, growing 400 to 500 GB per month) and the economics, and [Full History Best Practices](../best-practices/full-history.md) for why one server isn't enough.
 

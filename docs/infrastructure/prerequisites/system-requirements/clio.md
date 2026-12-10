@@ -1,12 +1,12 @@
 ---
 seo:
-    description: What a Clio deployment actually costs - the database cluster is the machine, locality is a requirement, and the dataset is about half the size of full history.
+    description: Hardware, storage, and cost guidance for running Clio with its own database cluster.
 labels:
   - Core Server
 ---
 # Clio System Requirements
 
-[Clio](../../../concepts/networks-and-servers/the-clio-server.md) is an API server that reads validated ledger data from one or more `xrpld` (formerly `rippled`) servers, stores it in a Cassandra or ScyllaDB cluster, and answers API queries from that store. Clio itself is a light process. The database cluster behind it is the deployment, and it is sized and operated like one.
+[Clio](../../../concepts/networks-and-servers/the-clio-server.md) is an API server that reads validated ledger data from one or more `xrpld` servers, stores it in a Cassandra or ScyllaDB cluster, and answers API queries from that store. Clio itself is a light process. The database cluster behind it is the deployment, and it is sized and operated like one.
 
 {% admonition type="info" name="Dated figures" %}
 Measurements on this page come from one production Clio deployment serving public endpoints in 2026 (one writer, five readers, a six-host ScyllaDB cluster holding full history) and from the Clio project's own documentation. Treat them as a shape to plan from, not a specification.
@@ -16,24 +16,24 @@ Measurements on this page come from one production Clio deployment serving publi
 
 | Tier | What it is | Hardware shape |
 |:-----|:-----------|:---------------|
-| Development | One Clio process and one database node, often Cassandra or Scylla in a container, fed by one `xrpld` with a short start ledger | A workstation or one modest server. Not for anything public. |
+| Development | One Clio process and one database node, often Cassandra or ScyllaDB in a container, fed by one `xrpld` with a short start ledger | A workstation or one modest server. Not for anything public. |
 | Production, recent history | One writer, one or more read-only Clio readers, a replicated database cluster, two or more feeding `xrpld` servers | Three or more database hosts for replication factor 3, NVMe throughout, readers on the same network as the database |
 | Production, full history | As above, with the database holding every ledger since index 32570 | Tens of terabytes of replicated NVMe, a full history `xrpld` or a provider snapshot to fill from, and weeks to fill it |
 
-Almost everyone who thinks they need Clio needs the first tier for a while, and many then discover they don't need Clio at all. See [Clio](../../configuration/server-modes/clio.md#who-should-run-clio) before buying anything. The first tier is written up as the [Clio Simple Setup](../../configuration/server-modes/clio-simple-setup.md); the production tiers are the [Clio Robust Setup](../../configuration/server-modes/clio-robust-setup.md). The sizing guidance below supports both.
+Almost everyone who thinks they need Clio needs the first tier for a while, and many then discover they don't need Clio at all. See [Clio](../../configuration/clio/index.md#who-should-run-clio) before buying anything. The first tier is described in [Clio Simple Setup](../../configuration/clio/simple-setup.md). For the production tiers, see [Clio Robust Setup](../../configuration/clio/robust-setup.md).
 
 ## The database is the machine
 
-- **Storage.** NVMe only, local to the database hosts, on a filesystem the database documentation recommends (the production deployment runs XFS). Replication multiplies capacity: at replication factor 3, every byte is stored three times.
+- **Storage.** NVMe only, local to the database hosts, on a filesystem the database documentation recommends, such as XFS. Replication multiplies capacity. At replication factor 3, every byte is stored three times.
 - **Memory.** ScyllaDB claims all free memory on a host by default and must be told otherwise if anything else runs there. The production deployment budgets about 300 GB of process memory per database host; that is its configuration, not a minimum.
 - **Compute.** Clio readers tend to exhaust memory before CPU. Database hosts are bound by disk and by compaction and repair work, which must be budgeted alongside client reads.
 - **Headroom.** Size from representative historical queries and ingestion, not from request counts alone, and leave room for replication, compression, compaction, repair, and the rebuild of a lost host.
 
-## The dataset, measured
+## Dataset size
 
-A full history Clio store measured about 23.4 TiB (about 25.7 TB) in October 2026, growing about 0.2 TiB a month with on-chain activity. That is a little over half the roughly 44 TB an `xrpld` full history server used for the same ledgers in the same year (see [Full History System Requirements](full-history.md)); the "up to four times less" on [The Clio Server](../../../concepts/networks-and-servers/the-clio-server.md) is the top of the range, not what this deployment measured. The saving is still the main reason Clio exists for history serving. Replication factor 3 makes the raw requirement about three times the dataset.
+Plan for about 24 TiB of full history Clio data, growing about 0.2 TiB a month with on-chain activity. The measured store was 23.4 TiB, or about 25.7 TB, in October 2026, a little over half the roughly 44 TB an `xrpld` full history server used for the same ledgers. For more information, see [Full History System Requirements](full-history.md). Treat the "up to 4 times less space" on [The Clio Server](../../../concepts/networks-and-servers/the-clio-server.md) as the top of the range rather than a planning figure. The saving is still the main reason to run Clio for history serving. At replication factor 3, the raw requirement is about three times the dataset.
 
-Filling that store is a project of its own. The production deployment received a snapshot of a full history `xrpld` store (about 40 TB) that took about two weeks to transfer, then two to three weeks more to load into the database. Plan for weeks, not days, before a full history Clio answers its first deep query.
+Filling that store is a project of its own. Expect a snapshot of a full history `xrpld` store, about 40 TB, to take about two weeks to transfer and two to three weeks more to load into the database. Plan for weeks, not days, before a full history Clio answers its first deep query.
 
 ## Locality is a requirement, not a tuning
 
@@ -54,13 +54,13 @@ Readers serve clients, so bandwidth scales with your API traffic rather than wit
 
 ## Rough cost
 
-A production Clio deployment costs what its database cluster costs: several NVMe-heavy hosts, owned or rented, plus the feeding servers. The operator behind the figures above runs it alongside a full history `xrpld` and public endpoints without external funding, and describes snapshots and extra redundancy as the first things that budget pressure removes. Decide what recovery you can afford before you fill the cluster, because the decision is much harder afterwards.
+A production Clio deployment costs what its database cluster costs, meaning several NVMe-heavy hosts, owned or rented, plus the feeding servers. Snapshots and extra redundancy are the first things budget pressure removes, so decide what recovery you can afford before you fill the cluster. The decision is much harder afterwards.
 
-On hosting, the same deployment is the only evidence we have, and it points one way. The database cluster, the writer, and the full history feeder run on owned hardware in a colocation facility, after an early period on cloud credits that ended in bills the operator describes as extremely high. An attempt to place readers in a cloud region away from the database failed on latency (see above) and those readers were withdrawn. For this role, rented cloud capacity fits the development tier; a production cluster is owned NVMe hosts in one place, with the readers beside them.
+On hosting, the deployment measured on this page points one way. The database cluster, the writer, and the full history feeder run on owned hardware in a colocation facility, after an early period on cloud credits that ended in extremely high bills. An attempt to place readers in a cloud region away from the database failed on latency, and those readers were withdrawn. See [Locality is a requirement, not a tuning](#locality-is-a-requirement-not-a-tuning) on this page. For this role, rented cloud capacity fits the development tier. A production cluster is owned NVMe hosts in one place, with the readers beside them.
 
 ## See also
 
-- [Clio](../../configuration/server-modes/clio.md)
+- [Clio](../../configuration/clio/index.md)
 - [Clio Best Practices](../../configuration/best-practices/clio.md)
 - [Clio Security](../../configuration/security/clio.md)
 - [Install Clio on Ubuntu](../../installation/install-clio-on-ubuntu.md)

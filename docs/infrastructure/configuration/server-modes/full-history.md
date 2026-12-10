@@ -6,13 +6,13 @@ labels:
 ---
 # Full History
 
-A full history server is an `xrpld` (formerly `rippled`) server that retains every ledger version from index 32570 (the earliest retained Mainnet ledger) to the advancing tip. The network needs a small number of these so that any past transaction or ledger state remains publicly answerable; everything else can, and should, keep less.
+A full history server is an `xrpld` server that retains every ledger version from index 32570 (the earliest retained Mainnet ledger) to the advancing tip. The network needs a small number of these so that any past transaction or ledger state remains publicly answerable; everything else can, and should, keep less.
 
 Before building one, read [Full History System Requirements](../../prerequisites/system-requirements/full-history.md) - the scale and economics select who can realistically run this role.
 
 ## Who runs full history, and for whom
 
-Production full history servers exist to feed things: explorers, indexers (including [Clio](clio.md)-style databases built by walking history), analytics and research, and public data services. They aren't general-purpose public endpoints. In production they sit behind load balancers that route only the queries other servers can't answer - requests for history too old for the recent-history fleet - so the expensive servers do the work only they can do.
+Production full history servers exist to feed things: explorers, indexers (including [Clio](../clio/index.md)-style databases built by walking history), analytics and research, and public data services. They aren't general-purpose public endpoints. In production they sit behind load balancers that route only the queries other servers can't answer - requests for history too old for the recent-history fleet - so the expensive servers do the work only they can do.
 
 ## Configuration shape
 

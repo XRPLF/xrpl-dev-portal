@@ -6,7 +6,7 @@ labels:
 ---
 # Full History Best Practices
 
-Operating `xrpld` (formerly `rippled`) full history servers is dominated by one fact: at tens of terabytes, there is no practical backup system. Everything in this page follows from how production operators live with that.
+Operating `xrpld` full history servers is dominated by one fact: at tens of terabytes, there is no practical backup system. Everything in this page follows from how production operators live with that.
 
 ## Redundancy is the backup
 

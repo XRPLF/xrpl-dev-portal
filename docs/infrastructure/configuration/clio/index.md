@@ -6,7 +6,7 @@ labels:
 ---
 # Clio
 
-Clio is an XRP Ledger API server. It doesn't join the peer-to-peer network. It extracts validated ledger data from one or more `xrpld` (formerly `rippled`) servers over gRPC and WebSocket, writes that data to a Cassandra or ScyllaDB cluster in a compact form, and answers API requests from the cluster. For the concept, see [The Clio Server](../../../concepts/networks-and-servers/the-clio-server.md). For the installation steps, see [Install Clio on Ubuntu](../../installation/install-clio-on-ubuntu.md). This page is about whether to run it, which shape to run, and the decisions to make before the first ledger is stored.
+Clio is an XRP Ledger API server. It doesn't join the peer-to-peer network. It extracts validated ledger data from one or more `xrpld` servers over gRPC and WebSocket, writes that data to a Cassandra or ScyllaDB cluster in a compact form, and answers API requests from the cluster. For the concept, see [The Clio Server](../../../concepts/networks-and-servers/the-clio-server.md). For the installation steps, see [Install Clio on Ubuntu](../../installation/install-clio-on-ubuntu.md). This page is about whether to run it, which shape to run, and the decisions to make before the first ledger is stored.
 
 Read [Clio System Requirements](../../prerequisites/system-requirements/clio.md) first. The database cluster, not Clio, decides what this role costs.
 
@@ -15,7 +15,7 @@ Read [Clio System Requirements](../../prerequisites/system-requirements/clio.md)
 Run Clio when at least one of these is true:
 
 - **Historical queries dominate your traffic.** Account histories, old ledgers, NFT and token history. This is what Clio's store is built for, and what makes a plain `xrpld` slow or impossible past its retention window.
-- **You need more than days of history and can't afford a full history `xrpld`.** Clio stores the same ledgers in less space: the one measured production store is a little over half the size of an `xrpld` full history store for the same ledgers (see [Clio System Requirements](../../prerequisites/system-requirements/clio.md#the-dataset-measured)).
+- **You need more than days of history and can't afford a full history `xrpld`.** Clio stores the same ledgers in less space: the one measured production store is a little over half the size of an `xrpld` full history store for the same ledgers (see [Clio System Requirements](../../prerequisites/system-requirements/clio.md#dataset-size)).
 - **API load is hurting your `xrpld`.** Readers take the request volume; the feeding servers only have to stay synced.
 
 Don't run Clio when:
@@ -24,7 +24,7 @@ Don't run Clio when:
 - **One stock server already copes.** Two newcomers in the 2026 operator survey installed Clio because they assumed it was required, found it overtaxed their machine, and removed it. It isn't required for anything.
 - **You can't commit to operating a database cluster.** An operator running Clio behind public endpoints for years names the learning curve of running ScyllaDB as the real cost. Clio itself is the easy part.
 
-If the first list is empty and you only want faster API responses, start with a well-sized [stock node](stock-node.md) and revisit.
+If the first list is empty and you only want faster API responses, start with a well-sized [stock node](../server-modes/stock-node.md) and revisit.
 
 ## Two deployment shapes
 
@@ -32,8 +32,8 @@ Every Clio process can both ingest ledgers and answer queries; `read_only: true`
 
 | Guide | Who it is for | What it shows |
 |:------|:--------------|:--------------|
-| [Clio Simple Setup](clio-simple-setup.md) | Developers learning Clio, testing an integration, or running a private proof of concept where downtime is acceptable | The smallest deployment: one Clio process that writes and reads, one database node, one feeding `xrpld`. No reader pool, no redundancy. |
-| [Clio Robust Setup](clio-robust-setup.md) | Application teams, infrastructure providers, and operators whose clients depend on the API through failures and maintenance | Writers separated from a load-balanced pool of read-only readers, a replicated ScyllaDB cluster, redundant feeders, and writer takeover. A reference architecture for availability and capacity planning. |
+| [Clio Simple Setup](simple-setup.md) | Developers learning Clio, testing an integration, or running a private proof of concept where downtime is acceptable | The smallest deployment: one Clio process that writes and reads, one database node, one feeding `xrpld`. No reader pool, no redundancy. |
+| [Clio Robust Setup](robust-setup.md) | Application teams, infrastructure providers, and operators whose clients depend on the API through failures and maintenance | Writers separated from a load-balanced pool of read-only readers, a replicated ScyllaDB cluster, redundant feeders, and writer takeover. A reference architecture for availability and capacity planning. |
 
 The guides answer different operational needs; they aren't stages of one installation. How much history the store holds is a separate decision (below), not a third shape.
 
@@ -50,7 +50,7 @@ Clio writes forward from the first ledger it stores and never backwards. On an e
 So decide first what the deployment is for:
 
 - **Recent history only.** Set `start_sequence` to a ledger a comfortable margin before the earliest you need, make sure the feeding server actually holds it, and let Clio fill from there.
-- **Full history.** You need a source that holds every ledger from 32570: your own [full history server](full-history.md), or a snapshot from an operator who runs one. Expect the transfer and the fill to take weeks. The one production full history Clio in the 2026 survey took roughly two weeks to receive a 40 TB snapshot and two to three weeks more to load it.
+- **Full history.** You need a source that holds every ledger from 32570: your own [full history server](../server-modes/full-history.md), or a snapshot from an operator who runs one. Expect the transfer and the fill to take weeks. The one production full history Clio in the 2026 survey took roughly two weeks to receive a 40 TB snapshot and two to three weeks more to load it.
 
 `finish_sequence` exists for the opposite case, a store that stops just before a fixed ledger (the last ledger written is `finish_sequence` minus one), and is rarely what an operator wants.
 
@@ -66,12 +66,12 @@ Clio decodes ledger data itself, so it must understand every amendment that is l
 
 ## See also
 
-- [Clio Simple Setup](clio-simple-setup.md)
-- [Clio Robust Setup](clio-robust-setup.md)
+- [Clio Simple Setup](simple-setup.md)
+- [Clio Robust Setup](robust-setup.md)
 - [Clio System Requirements](../../prerequisites/system-requirements/clio.md)
 - [Clio Best Practices](../best-practices/clio.md)
 - [Clio Security](../security/clio.md)
 - [Install Clio on Ubuntu](../../installation/install-clio-on-ubuntu.md)
 - [Clio configuration reference](https://github.com/XRPLF/clio/blob/2.8.0/docs/config-description.md) and [How to run Clio](https://github.com/XRPLF/clio/blob/2.8.0/docs/run-clio.md) in the Clio repository (2.8.0)
-- [Full History](full-history.md)
+- [Full History](../server-modes/full-history.md)
 - [Clio methods](../../../references/http-websocket-apis/public-api-methods/clio-methods/index.md)

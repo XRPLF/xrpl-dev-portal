@@ -6,25 +6,27 @@ labels:
 ---
 # Validator System Requirements
 
-A validator is a small-history `xrpld` (formerly `rippled`) server whose only job is to keep up with consensus. Its hardware profile is different from a server that serves clients or history: it needs modest CPU and RAM, a small but high-endurance local NVMe drive, and consistent latency. Raw capacity matters much less than consistency.
+A validator is a small-history `xrpld` server whose only job is to keep up with consensus. Its hardware profile is different from a server that serves clients or history: it needs modest CPU and RAM, a small but high-endurance local NVMe drive, and consistent latency. Raw capacity matters much less than consistency.
 
 This page describes what a production Mainnet validator needs. For development or test use, see [Development and Testing](development-and-testing.md). For shared requirements such as system time, see [System Requirements](index.md).
 
 {% admonition type="info" name="About these figures" %}
-Figures on the validator pages come from a 2026 survey of 22 XRP Ledger node operators, including eight trusted validators, and from measurements they supplied. Treat them as operating estimates to plan around, not fixed requirements: consumption moves with network activity, busy days with many large ledgers raise traffic and disk writes, and per-ledger data volume roughly doubled between 2025 and 2026. Recheck storage and memory yearly.
+Figures on the validator pages come from a 2026 survey of 22 XRP Ledger node operators, including eight trusted validators, and from measurements they supplied. **Treat them as operating estimates to plan around, not fixed requirements.**
+
+Consumption moves with network activity, busy days with many large ledgers raise traffic and disk writes, and per-ledger data volume roughly doubled between 2025 and 2026. Recheck storage and memory yearly.
 {% /admonition %}
 
 ## Recommended specifications
 
 | Component | Recommendation | Why |
 |:----------|:---------------|:----|
-| CPU | four or more physical x86_64 cores with SMT (8 threads), dedicated (not shared vCPUs) | Consensus is latency-sensitive. More than about 8 cores brings no benefit. Fewer than 8 threads silently caps the auto-selected `node_size`; see [Node size](#node-size). |
-| RAM | 32 GB minimum; 64 GB gives headroom | The process itself uses 13 to 18 GB; the rest is page cache. See [Memory](#memory). |
+| CPU | 4 or more physical x86_64 cores with simultaneous multithreading (SMT), 8 threads, dedicated (not shared vCPUs) | Consensus is latency-sensitive. More than about 8 cores brings no benefit. Fewer than 8 threads silently caps the auto-selected `node_size`. See [Node size](#node-size). |
+| RAM | 32 GB minimum; 64 GB gives headroom | The process itself uses 13 to 18 GB, and the rest is page cache. See [Memory](#memory). |
 | Disk | Local NVMe, 500 GB to 1 TB, high endurance | Endurance and latency matter, not capacity. See [Disk](#disk). |
 | Network | 1 Gbit interface, unmetered or generously metered | Driven by peer count; several TB per month at about 20 peers. See [Network](#network). |
 | Operating system | Ubuntu LTS, Debian, or Red Hat Enterprise Linux | These receive packaged builds; operators also report the Red Hat packages running on Amazon Linux 2023. See [Install xrpld](../../installation/index.md). |
 
-Production validators in the survey ranged from 6 to 24 cores and 32 to 128 GB of RAM. Nearly all of them used between 13 and 20 GB of it. Buy for consistency, not for headroom you will never use.
+Production validators run on anything from 6 to 24 cores and 32 to 128 GB of RAM, and nearly all of them use between 13 and 20 GB. Buy for consistency, not for headroom you will never use.
 
 ## What your specification means for the network
 
@@ -43,7 +45,7 @@ The other side of the same point is that the network pays for every validator, t
 
 Consensus rewards consistent latency, not throughput. Practical guidance:
 
-- Four physical cores with SMT (8 hardware threads) is enough. Eight cores is comfortable. Beyond that, a validator has no use for the extra cores. Without SMT, four cores means four threads, and the server then caps its auto-selected `node_size` at `medium` however much RAM the host has; pin `node_size` if you run on few threads.
+- Four physical cores with SMT (eight hardware threads) is enough. Eight cores is comfortable. Beyond that, a validator has no use for the extra cores. Without SMT, four cores means four threads, and the server then caps its auto-selected `node_size` at `medium` however much RAM the host has; pin `node_size` if you run on few threads.
 - Prefer dedicated cores where you can. Avoid burstable (credit-based) instances: when the credits run out the CPU is throttled, and a throttled validator misses rounds. Reliable validators do run on good-quality shared vCPUs, but the shared-infrastructure failures operators reported came from resource contention they could neither see nor fix, so if you use shared infrastructure, measure it before trusting it.
 
 ## Memory
@@ -66,14 +68,23 @@ Swap: keep a small swap partition, ideally on a different physical device from t
 
 ### Size
 
-A validator needs only recent ledgers. Size the volume using this rule (September 2026 figures):
+A validator needs only recent ledgers, so the volume size follows the retention setting. Peak disk use is two generations of the NuDB ledger store, reached just before [online deletion](../../configuration/data-retention/online-deletion.md) rotates, plus the SQLite databases. Use these September 2026 figures:
 
-- NuDB ledger store: 0.65 to 1.3 MB per ledger, moving with network activity. Size with the highest figure, not the average.
-- SQLite databases (`transaction.db` and friends): about 0.3 to 0.4 MB per ledger of the range they hold, which reaches about two rotation intervals. The files **don't shrink** when rows are deleted; reclaiming the space requires a `VACUUM`.
-- Peak usage is **two generations of the NuDB store** (right before [online deletion](../../configuration/data-retention/online-deletion.md) rotates) **plus the SQLite files**.
-- One generation is the ledgers between rotations. That equals `online_delete` when `advisory_delete` is `0`. A scheduled `can_delete` can stretch it. A daily window that calls `can_delete now` and sets it back to `never` afterwards holds each rotation to the next window, so at 32,768 it rotates every 48 hours, about 44,300 ledgers. A daily `can_delete now` that stays armed lets each rotation run as soon as it is due.
+- **NuDB ledger store:** 0.65 to 1.3 MB per ledger, moving with network activity. Size with the highest figure, not the average.
+- **SQLite databases:** about 0.3 to 0.4 MB per ledger of the range they hold, which reaches about two rotation intervals. `transaction.db` and `ledger.db` don't shrink when rows are deleted; reclaiming the space requires a `VACUUM`.
 
-For example, at `online_delete` 32,768 (about a day and a half) with rotation running freely, NuDB peaks at about 1.3 MB x 32,768 x 2 = 85 GB, and the SQLite files add about 25 GB. One production validator at that setting measured NuDB peaks of 61 to 86 GB, and up to 99 GB once a daily `can_delete` held rotation to every 48 hours. A 500 GB drive is generous for any validator retention setting up to a few days. Keep at least 30% free at all times; the server stops cleanly when the SQLite volume has less than 512 MB free, and the packaged `systemd` unit (`Restart=on-failure`) doesn't restart a clean exit (a container restart policy of `always` or `unless-stopped` does restart it, straight back into the full disk). That check runs as part of the transaction-table sweep, so a server with `use_tx_tables=0` has no low-disk stop at all and needs its own disk alert. It looks only at the `[database_path]` volume, so if the ledger store has its own drive, as Layout below recommends, alert on that drive's free space yourself. A second check stops it the same way when `transaction.db` has less than 512 MB of page headroom left inside the database; that one is a page-size ceiling, not a disk-space problem, and is covered in [Fix SQLite Transaction Database Page Size Issue](../../troubleshooting/fix-sqlite-tx-db-page-size-issue.md).
+A generation is the number of ledgers between rotations:
+
+- With `advisory_delete` set to `0`, a generation equals `online_delete`.
+- With `advisory_delete` enabled, a generation can be longer, because rotation waits for a `can_delete` call. A daily job that calls `can_delete now` and then resets it to `never` holds each rotation until the next window, so an `online_delete` of 32,768 rotates every 48 hours, about 44,300 ledgers. A daily `can_delete now` that is left in place lets each rotation run as soon as it is due.
+
+For example, at `online_delete` 32,768 (about a day and a half) with rotation running freely, NuDB peaks at about 1.3 MB x 32,768 x 2 = 85 GB, and the SQLite files add about 25 GB. One production validator at that setting measured NuDB peaks of 61 to 86 GB, and up to 99 GB once a daily `can_delete` held rotation to every 48 hours. A 500 GB drive is generous for any validator retention setting up to a few days.
+
+Keep at least 30% free at all times. The server stops cleanly when the SQLite volume has less than 512 MB free, and the packaged `systemd` unit, which uses `Restart=on-failure`, doesn't restart a clean exit. A container restart policy of `always` or `unless-stopped` does restart it, straight back into the full disk.
+
+The free-space check has two limits. It runs as part of the transaction-table sweep, so a server with `use_tx_tables=0` has no low-disk stop at all and needs its own disk alert. It looks only at the `[database_path]` volume, so if the ledger store has its own drive, alert on that drive's free space yourself. See [Layout](#layout) to learn more about separating the ledger store.
+
+A second check stops the server the same way when `transaction.db` has less than 512 MB of page headroom left inside the database. That one is a page-size ceiling, not a disk-space problem, and is covered in [Fix SQLite Transaction Database Page Size Issue](../../troubleshooting/fix-sqlite-tx-db-page-size-issue.md).
 
 ### Endurance and latency
 
@@ -100,23 +111,27 @@ Mount the ledger-store volume with `noatime`. Use the `none` or `mq-deadline` I/
 Validator bandwidth is driven almost entirely by peering. Client traffic is negligible on a validator that serves none.
 
 - Plan roughly 4 to 7 GB per peer per day for a server with a small, fixed set of peers. One production validator with about 20 peers and link compression enabled counted about 113 GB a day (about 3.4 TB a month) in the server's own peer traffic counters, 61% inbound. To measure yours, read the `total` entry in the peer traffic list of the [print method][]; it counts compressed on-wire bytes from server start.
-- Inbound dominates on validators and other servers that keep few peers and don't relay for others. (Hubs, which do relay, see roughly balanced traffic in both directions.)
-- The levers are `peers_max` for a validator that uses discovered peers (the server keeps at least 10 outbound slots whatever `peers_max` says), the size of `[ips_fixed]` for a private one (fixed and cluster peers don't count toward `peers_max`, and a server with `[peer_private]` makes no automatic connections at all), [link compression](../../configuration/peering/enable-link-compression.md), and the [outbound-only topology](../../configuration/security/validator.md#topology-and-exposure).
+- Inbound dominates on validators and other servers that keep few peers and don't relay for others. Hubs, which do relay, see roughly balanced traffic in both directions.
+- Four levers reduce bandwidth:
+    - **`peers_max`**, for a validator that uses discovered peers. The server keeps at least 10 outbound slots whatever `peers_max` says.
+    - **The length of `[ips_fixed]`**, for a private validator. Fixed and cluster peers don't count toward `peers_max`, and a server with `[peer_private]` makes no automatic connections at all.
+    - **[Link compression](../../configuration/peering/enable-link-compression.md)**, which reduces the bytes per peer.
+    - **The [outbound-only topology](../../configuration/security/validator.md#topology-and-exposure)**, which limits inbound connections.
 - A 1 Gbit interface is plenty. 10 Gbit is unnecessary. A validator with a handful of fixed peers has run for years on a residential fiber line with about 25 Mbit upstream.
-- Location alone isn't disqualifying. Validators in regions far from most of the network's peers have held full agreement over long periods, though one operator reports that distance from the network core costs performance. Geographic diversity of the validator set benefits the network as a whole.
+- Location alone isn't disqualifying. Validators in regions far from most of the network's peers have held full agreement over long periods, though distance from the network core can cost performance. Geographic diversity of the validator set benefits the network as a whole.
 
 ## Hosting
 
 Operators are genuinely split on where to run a validator, and both camps run reliable validators:
 
-- **Bare metal** (rented, or owned at home or in a rack) is the majority choice among the operators in the survey. The arguments are dedicated I/O and CPU, included traffic, and control over the failure domain.
+- **Bare metal** (rented, or owned at home or in a rack) is the majority choice among operators. The arguments are dedicated I/O and CPU, included traffic, and control over the failure domain.
 - **Cloud** validators, including dUNL validators, run without incident when they use instance-local NVMe, dedicated (not burstable) CPU, and a provider with DDoS mitigation. The arguments are provider-level high availability and no datacenter to run.
 
 The network-level argument is diversity. A validator set concentrated on a few providers shares failure domains. If you are choosing, consider which providers and regions are under-represented.
 
-Home hosting is a legitimate long-term option. Home validators in the survey have run for 2 to 7 years. What makes them work is engineering, not luck: fiber with sufficient upstream, layered firewalls, backup power, a static IP or a reliable lease, and network gear that doesn't update itself. See [Validator Best Practices](../../configuration/best-practices/validator.md#failures-outside-the-host).
+Home hosting is a legitimate long-term option. Home validators have run for two to seven years, and what they have in common is the infrastructure around the host: fiber with sufficient upstream, layered firewalls, backup power, a static IP or a reliable lease, and network gear that doesn't update itself. For more information about what fails outside the host, see [Validator Best Practices](../../configuration/best-practices/validator.md#failures-outside-the-host).
 
-Rough monthly cost per validator in 2026 (USD): under $10 marginal on existing home hardware, roughly $60 to $120 for rented bare metal, and about $200 to $400 for a cloud instance with local NVMe. Cloud bandwidth charges vary widely.
+The rough monthly cost per validator in 2026 is under $10 marginal on existing home hardware, roughly $60 to $120 for rented bare metal, and about $200 to $400 for a cloud instance with local NVMe. Cloud bandwidth charges vary widely.
 
 Avoid regardless of hosting model:
 

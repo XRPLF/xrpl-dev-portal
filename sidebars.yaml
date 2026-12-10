@@ -749,9 +749,11 @@
                 - page: docs/infrastructure/configuration/server-modes/full-history.md
                 - page: docs/infrastructure/configuration/server-modes/hub.md
                 - page: docs/infrastructure/configuration/server-modes/pathing.md
-                - page: docs/infrastructure/configuration/server-modes/clio.md
-                - page: docs/infrastructure/configuration/server-modes/clio-simple-setup.md
-                - page: docs/infrastructure/configuration/server-modes/clio-robust-setup.md
+            - page: docs/infrastructure/configuration/clio/index.md
+              expanded: false
+              items:
+                - page: docs/infrastructure/configuration/clio/simple-setup.md
+                - page: docs/infrastructure/configuration/clio/robust-setup.md
             - page: docs/infrastructure/configuration/data-retention/index.md
               expanded: false
               items:
