@@ -6,7 +6,7 @@ labels:
 ---
 # Clio Security
 
-A Clio deployment has three layers with three different exposure levels: Clio readers face clients, the feeding `xrpld` (formerly `rippled`) servers face only Clio, and the database faces only Clio and its own nodes. Most of Clio security is keeping those three layers from blurring into each other. Settings and defaults on this page are from Clio 2.8.0; check them against the release you run.
+A Clio deployment has three layers with three different exposure levels: Clio readers face clients, the feeding `xrpld` servers face only Clio, and the database faces only Clio and its own nodes. Most of Clio security is keeping those three layers from blurring into each other. Settings and defaults on this page are from Clio 2.8.0; check them against the release you run.
 
 ## Clio is the public face
 
@@ -16,7 +16,7 @@ Put a gateway in front of the readers and let it do the public-facing work: TLS 
 - **Request queue.** `server.max_queue_size` bounds queued requests (the default is 1000) and Clio rejects beyond it. Addresses in `dos_guard.whitelist` bypass the limit, another reason to keep that list short. Keep it bounded; an unbounded queue turns overload into memory exhaustion.
 - **Admin access.** Clio treats requests whose client address is exactly `127.0.0.1` as administrative by default (IPv6 loopback `::1` doesn't count). A local proxy makes public traffic appear local, so on any Clio that a proxy reaches, set `server.admin_password` and `server.local_admin: false` together: Clio refuses to start with `local_admin` set to false and no password, and refuses a password together with `local_admin` set to true. Keep the password out of version control, and put the Prometheus metrics endpoint (which uses the same admin authorization) behind your monitoring network only.
 
-Readers are the only Clio processes clients should ever reach. The writer can answer API requests, but it serves no clients and sits on no public route: keep it behind the firewall and out of every client-facing load balancer; see [Isolate the writer](../best-practices/clio.md#isolate-the-writer). In the [simple setup](../server-modes/clio-simple-setup.md), where one process does both jobs, bind its API to localhost or a private address and let only your own application reach it.
+Readers are the only Clio processes clients should ever reach. The writer can answer API requests, but it serves no clients and sits on no public route: keep it behind the firewall and out of every client-facing load balancer; see [Isolate the writer](../best-practices/clio.md#isolate-the-writer). In the [simple setup](../clio/simple-setup.md), where one process does both jobs, bind its API to localhost or a private address and let only your own application reach it.
 
 ### Configure the DoS guard
 
@@ -92,8 +92,8 @@ The table is the argument for two feeders, a writer nobody can reach, and a data
 
 ## See also
 
-- [Clio](../server-modes/clio.md)
-- [Clio Simple Setup](../server-modes/clio-simple-setup.md) and [Clio Robust Setup](../server-modes/clio-robust-setup.md)
+- [Clio](../clio/index.md)
+- [Clio Simple Setup](../clio/simple-setup.md) and [Clio Robust Setup](../clio/robust-setup.md)
 - [Clio Best Practices](../best-practices/clio.md)
 - [Clio System Requirements](../../prerequisites/system-requirements/clio.md)
 - [Stock Node Security](stock-node.md)

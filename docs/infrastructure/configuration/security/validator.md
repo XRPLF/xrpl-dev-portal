@@ -7,7 +7,7 @@ labels:
 ---
 # Validator Security
 
-A validator has two assets: its master key and its uptime. The `xrpld` (formerly `rippled`) daemon itself isn't reachable by the public on a correctly configured validator, so the real attack surface is the operating system, SSH, whatever else runs on the host, and the operator. This page covers what to protect and how.
+A validator has two assets: its master key and its uptime. The `xrpld` daemon itself isn't reachable by the public on a correctly configured validator, so the real attack surface is the operating system, SSH, whatever else runs on the host, and the operator. This page covers what to protect and how.
 
 For the setup steps, see [Validator](../server-modes/validator.md). For day-to-day operation, see [Validator Best Practices](../best-practices/validator.md).
 

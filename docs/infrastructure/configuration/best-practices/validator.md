@@ -9,7 +9,7 @@ labels:
 
 A well-run validator is boring. Operators of trusted validators report years without a serious incident on near-default configuration. What separates them from the validators that drop off UNLs isn't tuning. It is knowing what healthy looks like, being told promptly when it stops, and treating every restart and upgrade as an event with a cost.
 
-This page covers operating an `xrpld` (formerly `rippled`) validator after it is set up. For setup, see [Validator](../server-modes/validator.md). For keys, exposure, and host hardening, see [Validator Security](../security/validator.md).
+This page covers operating an `xrpld` validator after it is set up. For setup, see [Validator](../server-modes/validator.md). For keys, exposure, and host hardening, see [Validator Security](../security/validator.md).
 
 ## Know what healthy looks like
 

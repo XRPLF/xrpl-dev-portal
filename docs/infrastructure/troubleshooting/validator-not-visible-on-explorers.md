@@ -7,7 +7,7 @@ labels:
 ---
 # Validator Not Visible on Explorers
 
-Your `xrpld` (formerly `rippled`) validator reports `proposing` with full agreement, but an explorer or validator registry shows it as unknown, returns a 404 for its key, marks it unverified, or shows an old domain or version. This page separates the cases, because they have different causes and only some of them are yours to fix.
+Your `xrpld` validator reports `proposing` with full agreement, but an explorer or validator registry shows it as unknown, returns a 404 for its key, marks it unverified, or shows an old domain or version. This page separates the cases, because they have different causes and only some of them are yours to fix.
 
 ## Visibility is not participation
 

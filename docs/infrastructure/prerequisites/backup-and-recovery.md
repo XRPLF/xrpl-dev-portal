@@ -1,22 +1,23 @@
 ---
 seo:
-    description: What to back up on an xrpld server, what never to back up, and how operators who have actually restored do it.
+    description: Back up an xrpld server and recover it from a tested restore.
 labels:
   - Core Server
 ---
 # Backup and Recovery
 
-Backing up an `xrpld` (formerly `rippled`) server is unusual: almost everything on it is deliberately disposable, and the few things that aren't are tiny. Most operators get this backwards - imaging whole drives while the one irreplaceable file sits in a single copy on the server itself.
+Backing up an `xrpld` server is unusual. Almost everything on it is deliberately disposable, and the few things that aren't are tiny. Most operators get this backwards, imaging whole drives while the one irreplaceable file sits in a single copy on the server itself.
 
 ## What to back up
 
 | Asset | Size | Why |
 |:------|:-----|:----|
-| **Validator master key** (`validator-keys.json`) | bytes | The only thing on a validator that can't be regenerated: your network identity, UNL standing, and domain verification bind to it. Keep it **off the server**, offline, with a tested second copy, and refresh both copies after every `create_token` or `set_domain`, because the file holds the current `token_sequence`. The token in the config is derived from it and reissuable. |
-| Configuration (`xrpld.cfg`, `validators.txt`) | KB | Reconstructible by hand, but slowly; version-control or copy before every change. On a validator `xrpld.cfg` holds `[validator_token]` (and `[node_seed]` if you set one), so keep those lines out of the repository and treat every copy of the file as a copy of the secret; see [If you suspect exposure](../configuration/security/validator.md#if-you-suspect-exposure) |
-| `wallet.db` | KB-MB | Carries the node identity, peer reservations, amendment votes, and the validator and publisher manifests the server trusts; a restored copy keeps all of them. Without it the server mints a new node identity (unless `[node_seed]` pins one), peer reservations and cluster trust must be redone, and amendment votes revert to defaults. Back it up together with `xrpld.cfg`: at startup the server keeps whichever manifest has the higher sequence, so a current `wallet.db` with an older `xrpld.cfg` makes it treat the configured token as stale while still signing with that token's key, and the two disagree. Copy the file from a stopped server, or use SQLite's online backup (`sqlite3 wallet.db ".backup wallet-backup.db"`); a plain copy taken while the server is writing can be inconsistent |
-| Anything of your own (scripts, monitoring, units, drop-ins) | small | Version control; infrastructure-as-code shops reconstruct entire hosts from it |
+| **Validator master key**, `validator-keys.json` | Bytes | The only thing on a validator that can't be regenerated. Your network identity, UNL standing, and domain verification bind to it. Keep it **off the server**, offline, with a tested second copy, and refresh both copies after every `create_token` or `set_domain`, because the file holds the current `token_sequence`. The token in the config is derived from it and reissuable. |
+| Configuration, `xrpld.cfg` and `validators.txt` | KB | Reconstructible by hand, but slowly. Version-control or copy before every change. On a validator `xrpld.cfg` holds `[validator_token]`, and `[node_seed]` if you set one, so keep those lines out of the repository and treat every copy of the file as a copy of the secret. See [If you suspect exposure](../configuration/security/validator.md#if-you-suspect-exposure). |
+| `wallet.db` | KB to MB | Carries the node identity, peer reservations, amendment votes, and the manifests the server trusts. Without it the server mints a new node identity unless `[node_seed]` pins one. Reservations, cluster trust, and amendment votes must all be redone. Back it up together with `xrpld.cfg`, from a stopped server or with SQLite's online backup. |
+| Anything of your own, such as scripts, monitoring, units, and drop-ins | Small | Version control. Infrastructure-as-code shops reconstruct entire hosts from it. |
 
+Keep `wallet.db` and `xrpld.cfg` from the same point in time. At startup the server keeps whichever manifest has the higher sequence, so a current `wallet.db` with an older `xrpld.cfg` makes it treat the configured token as stale while still signing with that token's key, and the two disagree. To copy the file from a running server, use `sqlite3 wallet.db ".backup wallet-backup.db"`. A plain copy taken while the server is writing can be inconsistent.
 
 ## What not to back up
 
@@ -25,20 +26,20 @@ Backing up an `xrpld` (formerly `rippled`) server is unusual: almost everything 
 
 ## The custody spectrum
 
-Both ends run in production; pick by what you're protecting:
+Key custody ranges from a minimal practice that is enough for a home validator to the full discipline of a professional fleet. Both run in production, so choose the level that matches what you're protecting:
 
-- **Floor** (home validator): master key generated offline, stored off-box on two media, config copies before changes (kept as private as the token they contain). Ten minutes of work; one operator discovered mid-survey that his only master key copy lived on the validator itself - the realization is common, the fix is cheap.
-- **Ceiling** (professional fleet): keys generated on an isolated machine straight into offline cold storage; the active token in a secrets manager, fetched at runtime with audit logging; configs reconstructed from version-controlled infrastructure code; restore procedures rehearsed.
+- **Floor** (home validator): The master key is generated offline and stored away from the validator on two separate devices. The config is copied before every change, and the copies are protected as carefully as the validator token they contain. The most common gap at this level is a master key whose only copy is on the validator itself.
+- **Ceiling** (professional fleet): Keys are generated on an isolated machine straight into offline cold storage. The active token lives in a secrets manager and is fetched at runtime with audit logging. Configs are reconstructed from version-controlled infrastructure code, and restore procedures are rehearsed.
 
-## Recovery, from operators who have done it
+## Recovery
 
-The operators who have genuinely restored converge on the same lessons:
+The following recommendations come from operators who have rebuilt servers in production:
 
-1. **Exercise the restore once, for real.** Untested backups are hopes. The operators who trust their recovery are the ones who have rebuilt a server from keys + config + resync and timed it.
-2. **Decide the rebuild-vs-repair rule before the incident.** One fleet operator starts provisioning a replacement the moment a root cause isn't obvious, because a fresh server is ~30 minutes and diagnosis under pressure is open-ended - "a race which will happen first." Know your own rebuild time.
-3. **Don't delete in haste.** After a bad restart the server reports an empty ledger range until it syncs; a healthy store looks lost. One operator destroyed an intact store this way. Check file sizes, give it time, then decide. See [Understanding Log Messages](../troubleshooting/understanding-log-messages.md#need-consensus-ledger).
-4. **A restored validator must not overlap its predecessor.** Never run two servers with the same validator key, even briefly during recovery - see [No High Availability](../configuration/security/validator.md#no-high-availability). Recovery order: new host up and synced as a plain server first, identity moved last.
-5. **Check what a restored `wallet.db` carries.** On a hub, `peer_reservations_list` should show every reservation you expect; on a validator, the `feature` command should show your intended votes. Any amendment-voting commands under `[rpc_startup]` run at every start and override votes restored from the file, so keep them in step with your current choices.
+- **Test the restore once.** An untested backup is not a backup. Rebuild a server from keys, config, and a resync, and time it.
+- **Decide the rebuild-or-repair rule before the incident.** A fresh server takes about 30 minutes, while diagnosis under pressure is open-ended. One fleet operator starts provisioning a replacement the moment a root cause isn't obvious. Know your own rebuild time.
+- **Don't delete in haste.** After a bad restart the server reports an empty ledger range until it syncs, so a healthy store looks lost, and operators have destroyed intact stores this way. Check file sizes, give it time, then decide. See [Understanding Log Messages](../troubleshooting/understanding-log-messages.md#need-consensus-ledger).
+- **A restored validator must not overlap its predecessor.** Never run two servers with the same validator key, even briefly during recovery. See [No High Availability](../configuration/security/validator.md#no-high-availability). Bring the new host up and sync it as a plain server first, then move the identity last.
+- **Check what a restored `wallet.db` carries.** On a hub, `peer_reservations_list` should show every reservation you expect. On a validator, the `feature` command should show your intended votes. Any amendment-voting commands under `[rpc_startup]` run at every start and override votes restored from the file, so keep them in step with your current choices.
 
 
 ## See Also

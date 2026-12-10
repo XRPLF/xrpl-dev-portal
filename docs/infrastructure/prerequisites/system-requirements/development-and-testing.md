@@ -1,6 +1,8 @@
 ---
 seo:
     description: What a non-production XRP Ledger server needs for learning, tutorials, and test networks.
+labels:
+  - Core Server
 ---
 # Development and Testing
 
@@ -17,9 +19,7 @@ The rest of this page covers the second case.
 
 ## What's Enough for Learning
 
-The simplest setup is a [stock `xrpld` server](../../configuration/server-modes/stock-node.md) on a modest host. The minimum specifications below are typically enough; you don't need to meet the recommended (production) specifications documented on the per-type pages.
-
-Hosts that work well:
+The simplest setup is a [stock `xrpld` server](../../configuration/server-modes/stock-node.md) on a modest host, such as:
 
 - A cheap virtual private server (VPS) from a common cloud provider
 - A dedicated machine on your home network with reasonable specs
@@ -35,11 +35,11 @@ Point a learning server at the Testnet or Devnet, not Mainnet. Test networks are
 
 For testing purposes, you can run an XRP Ledger server on commodity hardware with the following minimum requirements:
 
-- Operating System: Linux. Ubuntu, Debian, and Red Hat have packages; other distributions may build but are untested. macOS 15 or later and 64-bit Windows work for development, built from source.
-- CPU: 64-bit x86_64, 4+ cores.
+- **Operating System**: Linux. Ubuntu, Debian, and Red Hat have packages; other distributions may build but are untested. macOS 15 or later and 64-bit Windows work for development, built from source.
+- **CPU**: 64-bit x86_64, 4+ cores.
   - For development purposes, it is also possible to compile `xrpld` for some Apple Silicon or ARM processors. See [Build xrpld on Linux, Mac, or Windows](../../installation/build-on-linux-mac-windows.md) for guidance. However, architectures other than x86_64 aren't officially supported and aren't recommended for production.
-- Disk: SSD / NVMe (10,000 IOPS sustained - not burst or peak - or better). Minimum 50 GB for the database partition. Don't use Amazon Elastic Block Store (AWS EBS) because its latency is too high to sync reliably.
-- RAM: 16 GB+.
+- **Disk**: SSD or NVMe with at least 10,000 sustained IOPS (not burst or peak). Minimum 50 GB for the database partition. Don't use Amazon Elastic Block Store (AWS EBS) because its latency is too high to sync reliably.
+- **RAM**: 16 GB+.
 
 <!-- SPELLING_IGNORE: iops, ntp, x86_64, ec2, nvme -->
 

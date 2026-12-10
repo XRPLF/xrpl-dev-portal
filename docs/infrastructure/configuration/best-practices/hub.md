@@ -6,7 +6,7 @@ labels:
 ---
 # Hub Best Practices
 
-This page covers operating an `xrpld` (formerly `rippled`) hub after it is set up: what healthy looks like, what fails first, and the operational habits of fleets that have run public hubs for years. For setup, see [Hub](../server-modes/hub.md).
+This page covers operating an `xrpld` hub after it is set up: what healthy looks like, what fails first, and the operational habits of fleets that have run public hubs for years. For setup, see [Hub](../server-modes/hub.md).
 
 ## What healthy looks like
 

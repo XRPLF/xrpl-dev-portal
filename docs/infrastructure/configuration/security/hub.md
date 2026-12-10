@@ -6,7 +6,7 @@ labels:
 ---
 # Hub Security
 
-A hub is the most internet-exposed role an `xrpld` (formerly `rippled`) server can have: its purpose is to accept connections from strangers. The security model is therefore about exposing exactly one thing well, and nothing else at all.
+A hub is the most internet-exposed role an `xrpld` server can have: its purpose is to accept connections from strangers. The security model is therefore about exposing exactly one thing well, and nothing else at all.
 
 ## Expose the peer port and nothing else
 

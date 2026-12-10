@@ -10,7 +10,7 @@ labels:
 
 This page describes the recommended instructions for installing the latest stable version of Clio on **Ubuntu Linux 22.04 or higher** using the [`apt`](https://ubuntu.com/server/docs) utility.
 
-Before you install, decide whether you need Clio at all and what it is for: see [Clio](../configuration/server-modes/clio.md) for who should run it, the writer and reader architecture, and the start-ledger decision that can't be undone later, and [Clio System Requirements](../prerequisites/system-requirements/clio.md) for what the database cluster behind it costs.
+Before you install, decide whether you need Clio at all and what it is for: see [Clio](../configuration/clio/index.md) for who should run it, the writer and reader architecture, and the start-ledger decision that can't be undone later, and [Clio System Requirements](../prerequisites/system-requirements/clio.md) for what the database cluster behind it costs.
 
 These instructions install an Ubuntu package that has been compiled and published by Ripple. You can also:
 
@@ -121,7 +121,7 @@ Before you install Clio, you must meet the following requirements.
 
 8. Modify your config files so that Clio can connect to your `xrpld` server(s).
 
-    1. Edit the Clio server's config file to modify the connection information for the `xrpld` server. The package installs this file at `/opt/clio/etc/config.json`. If you want history older than the current ledger, also add `start_sequence` at the top level of this file before the first start (see [Choose the start ledger before you fill anything](../configuration/server-modes/clio.md#choose-the-start-ledger-before-you-fill-anything) in Clio).
+    1. Edit the Clio server's config file to modify the connection information for the `xrpld` server. The package installs this file at `/opt/clio/etc/config.json`. If you want history older than the current ledger, also add `start_sequence` at the top level of this file before the first start (see [Choose the start ledger before you fill anything](../configuration/clio/index.md#choose-the-start-ledger-before-you-fill-anything) in Clio).
 
         ```
         "etl_sources":
@@ -189,7 +189,7 @@ Before you install Clio, you must meet the following requirements.
 - **Concepts:**
     - [The Clio Server](../../concepts/networks-and-servers/the-clio-server.md)
 - **Tutorials:**
-    - [Clio](../configuration/server-modes/clio.md)
+    - [Clio](../configuration/clio/index.md)
     - [Clio System Requirements](../prerequisites/system-requirements/clio.md)
     - [Clio Best Practices](../configuration/best-practices/clio.md)
     - [Clio Security](../configuration/security/clio.md)

@@ -6,7 +6,7 @@ labels:
 ---
 # Stock Node Best Practices
 
-This page covers operating an `xrpld` (formerly `rippled`) stock server day to day, with emphasis on the client-serving case - the place where most real-world operational pain in this role lives. For setup, see [Stock Node](../server-modes/stock-node.md).
+This page covers operating an `xrpld` stock server day to day, with emphasis on the client-serving case - the place where most real-world operational pain in this role lives. For setup, see [Stock Node](../server-modes/stock-node.md).
 
 ## Port limits that production front ends actually run
 

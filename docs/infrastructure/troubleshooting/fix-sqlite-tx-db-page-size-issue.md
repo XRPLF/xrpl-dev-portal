@@ -8,7 +8,7 @@ labels:
 ---
 # Fix SQLite Transaction Database Page Size
 
-An `xrpld` (formerly `rippled`) server's transaction database (`transaction.db`) has a hard maximum size, fixed by the SQLite **page size** chosen when the database file is first created. The server raises the page *count* limit automatically, but the page size itself can't change without rebuilding the database - so the ceiling is set on day one, and nothing reminds you of it until the server stops.
+An `xrpld` server's transaction database (`transaction.db`) has a hard maximum size, fixed by the SQLite **page size** chosen when the database file is first created. The server raises the page *count* limit automatically, but the page size itself can't change without rebuilding the database - so the ceiling is set on day one, and nothing reminds you of it until the server stops.
 
 - At the default page size (4096 bytes), the ceiling is about **17.6 TB**.
 - At the maximum page size (65536), the ceiling is about **281 TB**.

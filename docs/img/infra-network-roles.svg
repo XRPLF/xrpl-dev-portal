@@ -54,11 +54,11 @@
 <!-- validators -->
 <rect class="box proxy" x="608" y="95" width="90" height="36" rx="6"/><text class="lbl" x="653" y="117">Proxy</text>
 <rect class="box proxy" x="608" y="145" width="90" height="36" rx="6"/><text class="lbl" x="653" y="167">Proxy</text>
-<rect class="box val" x="738" y="112" width="104" height="52" rx="6"/><text class="lbl" x="790" y="134">Validator</text><text class="lbl sub" x="790" y="150">private, signs ledgers</text>
+<rect class="box val" x="724" y="112" width="132" height="52" rx="6"/><text class="lbl" x="790" y="134">Validator</text><text class="lbl sub" x="790" y="150">private, signs ledgers</text>
 
 <rect class="box proxy" x="608" y="235" width="90" height="36" rx="6"/><text class="lbl" x="653" y="257">Proxy</text>
 <rect class="box proxy" x="608" y="285" width="90" height="36" rx="6"/><text class="lbl" x="653" y="307">Proxy</text>
-<rect class="box val" x="738" y="252" width="104" height="52" rx="6"/><text class="lbl" x="790" y="274">Validator</text><text class="lbl sub" x="790" y="290">private, signs ledgers</text>
+<rect class="box val" x="724" y="252" width="132" height="52" rx="6"/><text class="lbl" x="790" y="274">Validator</text><text class="lbl sub" x="790" y="290">private, signs ledgers</text>
 
 <!-- client to serving (API) -->
 <path class="read" d="M133 130 L198 117" marker-end="url(#g)"/>
@@ -78,10 +78,10 @@
 <path class="peer" d="M538 150 L608 163" marker-start="url(#a)" marker-end="url(#a)"/>
 <path class="peer" d="M538 242 L608 253" marker-start="url(#a)" marker-end="url(#a)"/>
 <path class="peer" d="M538 250 L608 303" marker-start="url(#a)" marker-end="url(#a)"/>
-<path class="peer" d="M698 113 L738 132" marker-start="url(#a)" marker-end="url(#a)"/>
-<path class="peer" d="M698 163 L738 144" marker-start="url(#a)" marker-end="url(#a)"/>
-<path class="peer" d="M698 253 L738 272" marker-start="url(#a)" marker-end="url(#a)"/>
-<path class="peer" d="M698 303 L738 284" marker-start="url(#a)" marker-end="url(#a)"/>
+<path class="peer" d="M698 113 L724 132" marker-start="url(#a)" marker-end="url(#a)"/>
+<path class="peer" d="M698 163 L724 144" marker-start="url(#a)" marker-end="url(#a)"/>
+<path class="peer" d="M698 253 L724 272" marker-start="url(#a)" marker-end="url(#a)"/>
+<path class="peer" d="M698 303 L724 284" marker-start="url(#a)" marker-end="url(#a)"/>
 
 <!-- legend -->
 <path class="peer" d="M30 382 L70 382" marker-start="url(#a)" marker-end="url(#a)"/><text class="cap" x="78" y="386">peer connection (same software on both ends)</text>

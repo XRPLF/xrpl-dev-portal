@@ -6,7 +6,7 @@ labels:
 ---
 # Pathfinding Best Practices
 
-A pathfinding server is a stock `xrpld` (formerly `rippled`) server with one expensive job. Everything on [Stock Node Best Practices](stock-node.md) applies: restarts, updates, retention, logs. This page adds the handful of practices specific to serving path requests. For the role itself and the settings, see [Pathfinding](../server-modes/pathing.md).
+A pathfinding server is a stock `xrpld` server with one expensive job. Everything on [Stock Node Best Practices](stock-node.md) applies: restarts, updates, retention, logs. This page adds the handful of practices specific to serving path requests. For the role itself and the settings, see [Pathfinding](../server-modes/pathing.md).
 
 ## Watch the service, not the server
 

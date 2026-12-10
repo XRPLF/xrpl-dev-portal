@@ -6,7 +6,7 @@ labels:
 ---
 # Hub
 
-A hub is an `xrpld` (formerly `rippled`) server configured to accept many inbound peer connections and relay traffic between them. Hubs are how the peer-to-peer network stays connected: fresh installs find their first peers through hubs, servers behind restrictive networks reach the rest of the network through them, and validators use them as stable, known peering points.
+A hub is an `xrpld` server configured to accept many inbound peer connections and relay traffic between them. Hubs are how the peer-to-peer network stays connected: fresh installs find their first peers through hubs, servers behind restrictive networks reach the rest of the network through them, and validators use them as stable, known peering points.
 
 Running a hub is one of the most direct ways to contribute capacity to the XRP Ledger network. It is also a commitment: other people's servers come to depend on yours.
 

@@ -27,7 +27,7 @@ As a general rule, you should always use the largest node size your available RA
 
 #### Recommendation
 
-Each `[node_size]` has a comfortable host size. `huge` runs on 32 GB hosts in production; 64 GB is the comfortable build. The table is a guide to host sizing, not a list of hard requirements: the server auto-selects `huge` from 24 GB of RAM upward when it has 8 or more hardware threads.
+Each `[node_size]` has a comfortable host size. `huge` runs on 32 GB hosts in production, but 64 GB is the comfortable build. The table is a guide to host sizing, not a list of hard requirements: the server auto-selects `huge` from 24 GB of RAM upward when it has 8 or more hardware threads.
 
 To tune your server, it may be useful to start with `tiny` and increase the size to `small`, `medium`, and so on as you refine the requirements for your use case.
 

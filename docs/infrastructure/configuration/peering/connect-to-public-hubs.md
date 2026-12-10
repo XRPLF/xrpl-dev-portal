@@ -6,7 +6,7 @@ labels:
 ---
 # Connect to Public Hubs
 
-Public hubs are `xrpld` (formerly `rippled`) servers run by community operators specifically to provide peering capacity. Connecting to good hubs is the single most effective peering improvement a server operator can make: sync is faster and more reliable with a few well-run fixed peers than with discovery alone, and operators who struggled to hold sync consistently report that peering with established hubs resolved it.
+Public hubs are `xrpld` servers run by community operators specifically to provide peering capacity. Connecting to good hubs is the single most effective peering improvement a server operator can make: sync is faster and more reliable with a few well-run fixed peers than with discovery alone, and operators who struggled to hold sync consistently report that peering with established hubs resolved it.
 
 ## The built-in bootstrap hubs
 
