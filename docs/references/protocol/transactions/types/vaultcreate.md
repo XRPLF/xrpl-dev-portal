@@ -34,7 +34,7 @@ Currently, the account that creates the vault must also create other protocols t
   },
   "AssetsMaximum": "1000000",
   "Data": "5661756C74206D65746164617461",
-  "Fee": "5000000",
+  "Fee": "12",
   "Flags": 0,
   "MPTokenMetadata": "7B2274223A225473745368617265222C226E223A2254657374205661756C74205368617265222C2264223A22412074657374207661756C742073686172652E222C2269223A226578616D706C652E6F72672F73686172652D69636F6E2E706E67222C226163223A22727761222C226173223A22657175697479222C22696E223A224D53205465737420497373756572222C227573223A5B7B2275223A226578616D706C657969656C642E636F2F7473747368617265222C2263223A2277656273697465222C2274223A2250726F647563742050616765227D2C7B2275223A226578616D706C657969656C642E636F2F646F6373222C2263223A22646F6373222C2274223A225969656C6420546F6B656E20446F6373227D5D2C226169223A7B22766F6C6174696C697479223A226C6F77227D7D",
   "Scale": 6,
@@ -82,9 +82,15 @@ A `WithdrawalPolicy` defines the strategy for processing withdrawal requests fro
 | :--------------------------------- | :------- | -------------------------|
 | `vaultStrategyFirstComeFirstServe` | `0x0001` | Requests are processed on a first-come, first-served basis. With this strategy, a depositor can redeem any amount of assets, provided they hold a sufficient number of shares. |
 
-## Transaction Cost
+## Reserve Requirements
 
-Since the {% code-page-name /%} transaction creates a new `AccountRoot` object for a vault’s pseudo-account, it incurs a higher than usual [transaction cost](../../../../concepts/transactions/transaction-cost) to deter ledger spam. Instead of the standard minimum of 0.00001 XRP, {% code-page-name /%} must destroy an [incremental owner reserve](../../../../concepts/accounts/reserves#base-reserve-and-owner-reserve), currently 0.2 XRP.
+The {% code-page-name /%} transaction has the standard [transaction cost](../../../../concepts/transactions/transaction-cost). However, a successful transaction adds three items to the sender's [owner reserve](../../../../concepts/accounts/reserves#base-reserve-and-owner-reserve):
+
+- The `Vault` entry.
+- The vault's pseudo-account.
+- The `MPToken` entry that holds the sender's shares of the vault.
+
+If the sender doesn't have enough XRP to meet the increased reserve, the transaction fails with `tecINSUFFICIENT_RESERVE`.
 
 ## Error Cases
 
