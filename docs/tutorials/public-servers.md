@@ -25,6 +25,8 @@ If you don't [run your own `xrpld` server](../infrastructure/installation/index.
 | [Chainstack](https://chainstack.com/build-better-with-xrp-ledger/) | Testnet/Mainnet | N/A | Chainstack provides hosted XRPL Mainnet and Testnet nodes with JSON-RPC and WebSocket access under its free and paid plans. The nodes keep recent ledger history, not full history. |
 | [Tatum](https://tatum.io/chain/ripple) | **Mainnet** | `https://ripple-mainnet.gateway.tatum.io` | JSON-RPC over HTTPS only. 5 requests per minute without an API key, all free networks at [freerpc.com/ripple](https://freerpc.com/ripple). Paid plans raise the limit. |
 
+For developers evaluating additional XRPL infrastructure options, [Chain.Love](https://xrpl.chain.love/toolbox/apis) provides a network-specific directory for discovering and comparing API providers. Check each provider's documentation for current network support, protocol availability, ledger-history coverage, rate limits, and pricing before selecting a service.
+
 
 ## Test Networks
 
