@@ -7,7 +7,7 @@
     "limit": 200,
     "mpt_issuances": [
       {
-        "mpt_issuance_id": "6F490E070CD43B4FEF94E7334F35A8C263B08D87F4F8413D8E3EA509751DC1F5",
+        "mpt_issuance_id": "064178BEA40119AD76298FE42EF89C996A3B02696232C21D",
         "issuer": "rExB3uFDE92wKYP6vfjt31Lbi6tXpFobUT",
         "sequence": 104954046,
         "asset_scale": 6,
@@ -21,7 +21,7 @@
         "mpt_can_clawback": true
       },
       {
-        "mpt_issuance_id": "8F601A25D0DA4308FC69CB844B99B0F7B91EC2563FD00854B5E46C7CA70F5036",
+        "mpt_issuance_id": "064178D0A40119AD76298FE42EF89C996A3B02696232C21D",
         "issuer": "rExB3uFDE92wKYP6vfjt31Lbi6tXpFobUT",
         "sequence": 104954064,
         "asset_scale": 6,

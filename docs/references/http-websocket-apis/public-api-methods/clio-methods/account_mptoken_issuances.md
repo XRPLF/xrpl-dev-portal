@@ -87,7 +87,7 @@ Each MPT Issuance object has the following fields. Fields marked _(May be omitte
 
 | Field                | Type    | Description |
 |:---------------------|:--------|:------------|
-| `mpt_issuance_id`    | String  | The `MPTokenIssuanceID` of this issuance. |
+| `mpt_issuance_id`    | String  | The 192-bit `MPTokenIssuanceID` of this issuance. Before Clio 2.9.0, this field held the 256-bit ledger entry ID of the [MPTokenIssuance entry][] instead. |
 | `issuer`             | String  | The account that created this issuance. |
 | `sequence`           | Number  | The sequence number of the transaction that created this issuance. |
 | `transfer_fee`       | Number  | _(May be omitted)_ The fee charged, in units of 1/100,000, when tokens of this issuance are transferred between non-issuer accounts. Omitted if the issuance charges no transfer fee. |
