@@ -286,6 +286,7 @@
                 - page: docs/tutorials/tokens/fungible-tokens/enact-global-freeze.md
                 - page: docs/tutorials/tokens/fungible-tokens/freeze-a-trust-line.md
                 - page: docs/tutorials/tokens/fungible-tokens/enable-no-freeze.md
+                - page: docs/tutorials/tokens/fungible-tokens/delete-a-trust-line.md
             - group: NFTs
               groupTranslationKey: sidebar.docs.tutorials.tokens.nfts
               expanded: false
