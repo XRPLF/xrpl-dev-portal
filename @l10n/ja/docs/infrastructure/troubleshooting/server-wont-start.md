@@ -57,8 +57,10 @@ limit the number of simultaneous connections.
 
 ```text
 Loading: "/etc/xrpld/xrpld.cfg"
-Failed to open '"/etc/xrpld/xrpld.cfg"'.
-Terminating thread rippled: main: unhandled St13runtime_error 'Can not create "/var/opt/ripple"'
+Failed to read '"/etc/xrpld/xrpld.cfg"'.2: No such file or directory
+2026-Dec-11 21:24:49.310896112 UTC JobQueue:NFO Using 4  threads
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  Missing [node_db] entry in configuration file
 Aborted (core dumped)
 ```
 
@@ -78,7 +80,8 @@ Aborted (core dumped)
 
 ```text
 Loading: "/home/xrpld/.config/xrpld/xrpld.cfg"
-Terminating thread rippled: main: unhandled St13runtime_error 'The file specified in [validators_file] does not exist: /home/xrpld/.config/xrpld/validators.txt'
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  The file specified in [validators_file] does not exist: /home/xrpld/.config/xrpld/validators.txt
 Aborted (core dumped)
 ```
 
@@ -107,7 +110,8 @@ Aborted (core dumped)
 
 ```text
 Loading: "/home/xrpld/.config/xrpld/xrpld.cfg"
-Terminating thread rippled: main: unhandled St13runtime_error 'Can not create "/var/lib/xrpld/db"'
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  Can not create /var/lib/xrpld/db
 Aborted (core dumped)
 ```
 
@@ -127,13 +131,18 @@ Aborted (core dumped)
 `xrpld`サーバの状態データベースが破損している場合に、以下のエラーが発生する可能性があります。これは、予期しないシャットダウンが行われた場合、またはデータベースのタイプをRocksDBからNuDBに変更したが構成ファイルの`path`設定と`[database_path]`設定を変更しなかった場合に発生する可能性があります。
 
 ```text
-2018-Aug-21 23:06:38.675117810 SHAMapStore:ERR state db error:
+2026-Dec-11 21:23:25.864637182 UTC SHAMapStore:ERR state db error:
   writableDbExists false archiveDbExists false
-  writableDb '/var/lib/xrpld/db/rocksdb/rippledb.11a9' archiveDb '/var/lib/xrpld/db/rocksdb/rippledb.2d73'
+  writableDb '/var/lib/xrpld/db/nudb/rippledb.eeb1ccff9002cdc5' archiveDb '/var/lib/xrpld/db/nudb/rippledb.01ce8fa7635d9b0e
 
-To resume operation, make backups of and remove the files matching /var/lib/xrpld/db/state* and contents of the directory /var/lib/xrpld/db/rocksdb
-
-Terminating thread rippled: main: unhandled St13runtime_error 'state db error'
+The existing data is in a corrupted state.
+To resume operation, remove the files matching /var/lib/xrpld/db/state* and contents of the directory /var/lib/xrpld/db/nudb
+Optionally, you can move those files to another
+location if you wish to analyze or back up the data.
+However, there is no guarantee that the data in its
+existing form is usable.
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  state db error
 ```
 
 この問題を修正する最も簡単な方法は、データベース全体を削除することです。あるいは、データベースを任意の場所にバックアップすることもできます。例:
@@ -167,7 +176,8 @@ path=/var/lib/xrpld/custom_nudb_path
 以下のようなエラーメッセージが出力される場合、`xrpld.cfg`ファイルの`[ledger_history]`と`online_delete`に矛盾する値が指定されています。
 
 ```text
-Terminating thread rippled: main: unhandled St13runtime_error 'online_delete must not be less than ledger_history (currently 3000)
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  online_delete must not be less than ledger_history (currently 3000)
 ```
 
 `[ledger_history]`設定は、サーバが埋め戻す履歴のレジャー数を表します。`online_delete`フィールド（`[node_db]`スタンザ）は、古い履歴を削除するときに維持する履歴のレジャー数を示します。サーバがダウンロードしようとしている履歴レジャーを削除しないようにするため、`online_delete`の値は`[ledger_history]`以上でなければなりません。
@@ -180,7 +190,8 @@ Terminating thread rippled: main: unhandled St13runtime_error 'online_delete mus
 以下のようなエラーが出力される場合は、`xrpld.cfg`ファイルの`node_size`設定の値が誤っています。
 
 ```text
-Terminating thread rippled: main: unhandled N5beast14BadLexicalCastE 'std::bad_cast'
+terminate called after throwing an instance of 'beast::BadLexicalCast'
+  what():  std::bad_cast
 ```
 
 `node_size`フィールドの有効なパラメーターは`tiny`、`small`、`medium`、`large`、`huge`です。詳細は、[ノードサイズ](../installation/capacity-planning.md#ノードサイズ)をご覧ください。

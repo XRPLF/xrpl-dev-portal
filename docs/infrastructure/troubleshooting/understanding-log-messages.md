@@ -48,7 +48,7 @@ Throw<std::runtime_error>
 ```
 
 ```
-Terminating thread rippled: main: unhandled St13runtime_error
+terminate called after throwing an instance of 'std::runtime_error'
 ```
 
 If your server always crashes on startup, see [Server Won't Start](server-wont-start.md) for possible cases.
