@@ -9,7 +9,7 @@ labels:
 # server_info
 [[ソース]](https://github.com/XRPLF/clio/blob/master/src/rpc/handlers/ServerInfo.cpp "ソース")
 
-`server_info`コマンドは[Clioサーバ](../../../../concepts/networks-and-servers/the-clio-server.md)にクエリされるClioサーバに関する様々な情報を人間が読める形で問い合わせます。`rippled`サーバについては、代わりに[`server_info` (`rippled`)](../server-info-methods/server_info.md)をご覧ください。{% badge href="https://github.com/XRPLF/clio/releases/tag/1.0.0" %}新規: Clio v1.0.0{% /badge %}
+`server_info`コマンドは[Clioサーバ](../../../../concepts/networks-and-servers/the-clio-server.md)にクエリされるClioサーバに関する様々な情報を人間が読める形で問い合わせます。`xrpld`サーバについては、代わりに[`server_info` (`xrpld`)](../server-info-methods/server_info.md)をご覧ください。{% badge href="https://github.com/XRPLF/clio/releases/tag/1.0.0" %}新規: Clio v1.0.0{% /badge %}
 
 
 ## リクエストのフォーマット
@@ -591,8 +591,8 @@ labels:
 | `clio_version`                         | 文字列         | 実行中のClioサーバのバージョン番号。 |
 | `libxrpl_version`                      | 文字列         | このClioサーバがビルドされた`libxrpl`ライブラリのバージョン番号。{% badge href="https://github.com/XRPLF/clio/releases/tag/2.0.0" %}新規: Clio v2.0{% /badge %} |
 | `validation_quorum`                    | 数値           | _(省略される場合があります)_ レジャーバージョンを検証するために必要な、信頼できる検証の最小数。状況によっては、サーバがより多くの検証をリクエストすることもあります。この値は`xrpld`から取得します。何らかの理由でClioサーバが`xrpld`に接続できない場合、このフィールドはレスポンスから省略されることがあります。 |
-| `rippled_version`                      | 文字列         | _(省略される場合があります)_ Clioサーバが接続している`rippled`サーバのバージョン番号。何らかの理由でClioサーバが`rippled`に接続できない場合、このフィールドはレスポンスから省略されることがあります。 |
-| `network_id`                           | 文字列         | _(省略される場合があります)_ このClioサーバが接続している`rippled`が動作しているネットワークのネットワークID。何らかの理由でClioサーバが`rippled`に接続できない場合、このフィールドはレスポンスから省略されることがあります。{% badge href="https://github.com/XRPLF/clio/releases/tag/2.0.0" %}新規: Clio v2.0{% /badge %} |
+| `rippled_version`                      | 文字列         | _(省略される場合があります)_ Clioサーバが接続している`xrpld`サーバのバージョン番号。何らかの理由でClioサーバが`xrpld`に接続できない場合、このフィールドはレスポンスから省略されることがあります。 |
+| `network_id`                           | 文字列         | _(省略される場合があります)_ このClioサーバが接続している`xrpld`が動作しているネットワークのネットワークID。何らかの理由でClioサーバが`xrpld`に接続できない場合、このフィールドはレスポンスから省略されることがあります。{% badge href="https://github.com/XRPLF/clio/releases/tag/2.0.0" %}新規: Clio v2.0{% /badge %} |
 | `validated_ledger`                     | オブジェクト    | _(省略される場合があります)_ 完全に検証された最新のレジャーに関する情報。検証済みの最新のレジャーがない場合、レスポンスではこのフィールドは省略され、代わりに`closed_ledger`が含まれます。 |
 | `validated_ledger`                     | オブジェクト    | （省略される場合があります）完全に検証された最新のレジャーについての情報。最新の検証済みレジャーが使用できない場合、このフィールドはレスポンスにて省略され、代わりに`closed_ledger`が含まれます。 |
 | `validated_ledger.age`                 | 数値           | レジャーの閉鎖以降の秒数。 |

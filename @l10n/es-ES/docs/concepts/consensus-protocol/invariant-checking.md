@@ -38,39 +38,39 @@ Para incluir la transacción en el ledger con un código de clase `tec`, es nece
 
 El XRP Ledger comprueba todas las siguientes invariantes en cada transación:
 
-[[Fuente]](https://github.com/XRPLF/rippled/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L110 "Fuente")
+[[Fuente]](https://github.com/XRPLF/xrpld/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L110 "Fuente")
 
 - [Comprobación de coste de transacción](#comprobación-de-coste-de-transacción)
 
-[[Fuente]](https://github.com/XRPLF/rippled/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L128 "Fuente")
+[[Fuente]](https://github.com/XRPLF/xrpld/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L128 "Fuente")
 
 - [XRP no creado](#xrp-no-creado)
 
-[[Fuente]](https://github.com/XRPLF/rippled/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L148 "Fuente")
+[[Fuente]](https://github.com/XRPLF/xrpld/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L148 "Fuente")
 
 - [Account Roots no eliminadas](#account-roots-no-eliminadas)
 
-[[Fuente]](https://github.com/XRPLF/rippled/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L194 "Fuente")
+[[Fuente]](https://github.com/XRPLF/xrpld/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L194 "Fuente")
 
 - [Comprobaciones de balance XRP](#comprobaciones-de-balance-XRP)
 
-[[Fuente]](https://github.com/XRPLF/rippled/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L210 "Fuente")
+[[Fuente]](https://github.com/XRPLF/xrpld/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L210 "Fuente")
 
 - [Coincidencia de tipos de entradas ledger](#coincidencia-de-tipos-de-entradas-de-ledger)
 
-[[Fuente]](https://github.com/XRPLF/rippled/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L229 "Fuente")
+[[Fuente]](https://github.com/XRPLF/xrpld/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L229 "Fuente")
 
 - [No XRP Trust Lines](#no-xrp-trust-lines)
 
-[[Fuente]](https://github.com/XRPLF/rippled/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L267 "Fuente")
+[[Fuente]](https://github.com/XRPLF/xrpld/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L267 "Fuente")
 
 - [No malas ofertas](#no-malas-ofertas)
 
-[[Fuente]](https://github.com/XRPLF/rippled/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L283 "Fuente")
+[[Fuente]](https://github.com/XRPLF/xrpld/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L283 "Fuente")
 
 - [No escrow cero](#no-escrow-cero)
 
-[[Fuente]](https://github.com/XRPLF/rippled/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L300 "Fuente")
+[[Fuente]](https://github.com/XRPLF/xrpld/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L300 "Fuente")
 
 - [Nueva Account Root válida](#nueva-account-root-válida)
 

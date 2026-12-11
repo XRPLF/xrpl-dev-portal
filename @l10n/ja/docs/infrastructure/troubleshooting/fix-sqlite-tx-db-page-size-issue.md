@@ -23,19 +23,19 @@ SQLiteデータベースの容量は、データベースの _ページサイズ
 
 サーバがこの問題に対して脆弱である場合は、次の2種類の方法でこの問題を検出できます。
 
-- ご使用の`rippled`サーバが[バージョン1.1.0][新規: rippled 1.1.0]以降の場合、（問題が発生する前に）[事前に](#事前の検出)問題を検出できます。
+- ご使用の`xrpld`サーバが[バージョン1.1.0][新規: rippled 1.1.0]以降の場合、（問題が発生する前に）[事前に](#事前の検出)問題を検出できます。
 - （サーバがクラッシュした場合）どの`xrpld`バージョンでも、問題を[事後に](#事後の検出)特定できます。
 
 いずれの場合でも、問題を検出するには`xrpld`のサーバログへのアクセスが必要です。
 
-{% admonition type="success" name="ヒント" %}このデバッグログの位置は、`rippled`サーバの構成ファイルの設定に応じて異なる可能性があります。{% source-link name="デフォルトの構成" path="cfg/xrpld-example.cfg#L1139-L1142" /%}では、サーバのデバッグログは`/var/log/xrpld/debug.log`ファイルに書き込まれます。{% /admonition %}
+{% admonition type="success" name="ヒント" %}このデバッグログの位置は、`xrpld`サーバの構成ファイルの設定に応じて異なる可能性があります。{% source-link name="デフォルトの構成" path="cfg/xrpld-example.cfg#L1139-L1142" /%}では、サーバのデバッグログは`/var/log/xrpld/debug.log`ファイルに書き込まれます。{% /admonition %}
 
 ### 事前の検出
 
-SQLiteのページサイズの問題を事前に検出するには、 **[rippled 1.1.0][新規: rippled 1.1.0]以上**を実行している必要があります。`rippled`サーバは、以下のようなメッセージをデバッグログに定期的に（少なくとも2分間隔で）書き込みます。（ログエントリの正確な数値とトランザクションデータベースへのパスは、ご使用の環境に応じて異なります。）
+SQLiteのページサイズの問題を事前に検出するには、 **[rippled 1.1.0][新規: rippled 1.1.0]以上**を実行している必要があります。`xrpld`サーバは、以下のようなメッセージをデバッグログに定期的に（少なくとも2分間隔で）書き込みます。（ログエントリの正確な数値とトランザクションデータベースへのパスは、ご使用の環境に応じて異なります。）
 
 ```text
-Transaction DB pathname:/opt/rippled/transaction.db; SQLite page size:1024
+Transaction DB pathname:/opt/xrpld/transaction.db; SQLite page size:1024
  bytes; Free pages:247483646; Free space:253423253504 bytes; Note that this
  does not take into account available disk space.
 ```
@@ -75,7 +75,7 @@ Terminating thread doJob:AcquisitionDone: unhandled
 
 ### 前提条件
 
-- **[rippledバージョン1.1.0][新規: rippled 1.1.0]以上**を実行している必要があります。
+- **[xrpldバージョン1.1.0][新規: rippled 1.1.0]以上**を実行している必要があります。
 
     - このプロセスを開始する前に、安定した最新バージョンに[xrpldをアップグレード](../installation/index.md)します。
 
@@ -102,13 +102,13 @@ Terminating thread doJob:AcquisitionDone: unhandled
 2. 移行プロセスの実行中に一時ファイルを保管するフォルダーを作成します。
 
     ```
-    mkdir /tmp/rippled_txdb_migration
+    mkdir /tmp/xrpld_txdb_migration
     ```
 
 3. `xrpld`ユーザに、一時フォルダーの所有権を付与します。これにより、ユーザは一時フォルダー内のファイルに書き込みできるようになります。（`xrpld`ユーザがすでにアクセス権限を持つ場所に一時フォルダーがある場合は、この操作は不要です。）
 
     ```
-    chown rippled /tmp/rippled_txdb_migration
+    chown xrpld /tmp/xrpld_txdb_migration
     ```
 
 4. 一時フォルダーに、トランザクションデータベースのコピーを保管するのに十分な空き容量があることを確認します。
@@ -116,7 +116,7 @@ Terminating thread doJob:AcquisitionDone: unhandled
     たとえば、`df`コマンドの`Avail`出力と、[`transaction.db`ファイルのサイズ](#前提条件)を比較します。
 
     ```
-    df -h /tmp/rippled_txdb_migration
+    df -h /tmp/xrpld_txdb_migration
 
     Filesystem      Size  Used Avail Use% Mounted on
     /dev/sda2       5.4T  2.6T  2.6T  50% /tmp
@@ -143,7 +143,7 @@ Terminating thread doJob:AcquisitionDone: unhandled
 8. 一時ディレクトリへのパスを指定した`--vacuum`コマンドで、`xrpld`実行可能ファイルを直接実行できます。
 
     ```
-    /usr/bin/xrpld -q --vacuum /tmp/rippled_txdb_migration
+    /usr/bin/xrpld -q --vacuum /tmp/xrpld_txdb_migration
     ```
 
     `xrpld`実行可能ファイルにより次のメッセージが即時に表示されます。
@@ -201,7 +201,7 @@ Terminating thread doJob:AcquisitionDone: unhandled
 13. 必要に応じて、移行プロセスのために作成した一時フォルダーをこの時点で削除できます。
 
     ```
-    rm -r /tmp/rippled_txdb_migration
+    rm -r /tmp/xrpld_txdb_migration
     ```
 
     トランザクションデータベースの一時コピーを保持するために追加のストレージをマウントした場合は、この時点でそのストレージをアンマウントして取り外すことができます。

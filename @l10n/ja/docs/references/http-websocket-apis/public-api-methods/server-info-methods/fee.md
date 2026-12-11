@@ -9,7 +9,7 @@ labels:
 # fee
 {% source-link path="src/xrpld/rpc/handlers/server_info/Fee.cpp" /%}
 
-`fee`コマンドは、[トランザクションコスト](../../../../concepts/transactions/transaction-cost.md)に関するオープンレジャーの要件の現在の状態を報告します。このコマンドを使用するには、[FeeEscalation Amendment][]が有効になっている必要があります。{% badge href="https://github.com/XRPLF/rippled/releases/tag/0.31.0" %}新規: rippled 0.31.0{% /badge %}
+`fee`コマンドは、[トランザクションコスト](../../../../concepts/transactions/transaction-cost.md)に関するオープンレジャーの要件の現在の状態を報告します。このコマンドを使用するには、[FeeEscalation Amendment][]が有効になっている必要があります。{% badge href="https://github.com/XRPLF/xrpld/releases/tag/0.31.0" %}新規: rippled 0.31.0{% /badge %}
 
 これは権限のないユーザが使用できるパブリックコマンドです。[更新: rippled 0.32.0][新規: rippled 0.32.0]
 
@@ -155,7 +155,7 @@ Connecting to 127.0.0.1:5005
 | `drops.minimum_fee`        | 文字列（整数） | 後のレジャーのキューに[リファレンストランザクション](../../../../concepts/transactions/transaction-cost.md#referenceトランザクションコスト)を入れる際の最少トランザクションコスト（XRPのdrop数）。`base_fee`より大きい場合、トランザクションキューは一杯になっています。 |
 | `drops.open_ledger_fee`    | 文字列（整数） | 現在のオープンレジャーに[リファレンストランザクション](../../../../concepts/transactions/transaction-cost.md#referenceトランザクションコスト)を追加する際に支払う必要がある最少トランザクションコスト（XRPのdrop数）。 |
 | `expected_ledger_size`     | 文字列（整数） | 現行レジャーへ追加される見込みのトランザクションの概数。これは前のレジャーのトランザクション数に基づいています。 |
-| `ledger_current_index`     | 数値           | これらのステータスにより示される現行オープンレジャーの[レジャーインデックス][]。{% badge href="https://github.com/XRPLF/rippled/releases/tag/0.50.0" %}新規: rippled 0.50.0{% /badge %} |
+| `ledger_current_index`     | 数値           | これらのステータスにより示される現行オープンレジャーの[レジャーインデックス][]。{% badge href="https://github.com/XRPLF/xrpld/releases/tag/0.50.0" %}新規: rippled 0.50.0{% /badge %} |
 | `levels`                   | オブジェクト           | トランザクションコスト（[手数料レベル][]）に関するさまざまな情報。手数料レベルの比率は、その特定トランザクションの最少コストを基準にすべてのトランザクションに適用されます。 |
 | `levels.median_level`      | 文字列（整数） | 前の検証済みレジャーに含まれているトランザクションのトランザクションコストの中央値（[手数料レベル][]）。 |
 | `levels.minimum_level`     | 文字列（整数） | 今後のレジャーのキューに入れるのに必要となる最少トランザクションコスト（[手数料レベル][]）。 |
@@ -168,7 +168,7 @@ Connecting to 127.0.0.1:5005
 * [汎用エラータイプ][]のすべて。
 
 
-<!-- TODO: fee levels link to rippled-api-links.md - it is being used one off in a couple of files -->
+<!-- TODO: fee levels link to xrpld-api-links.md - it is being used one off in a couple of files -->
 [手数料レベル]: ../../../../concepts/transactions/transaction-cost.md#手数料レベル
 
 {% raw-partial file="/@l10n/ja/docs/_snippets/common-links.md" /%}

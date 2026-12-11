@@ -33,7 +33,7 @@ La única forma de confirmar una transacción inválida sería conseguir que el 
 
 Como con cualquier sistema de software, los bugs (o código intencionalmente malicioso) en la implementación del Protocolo de Consenso del XRP Ledger, los paquetes de software comúnmente implementados, o sus dependencias, son un problema que hay que tomarse seriamente. Incluso los bugs que causan que un servidor falle cuando ve valores de entrada cocinados pueden abusasrse para interrumpir el proceso de la red. Los desarrolladores del XRP Ledger toman precauciones para abordar esta amenaza en la referencia de implementaciones de software de XRP Ledger, incluyen:
 
-- Un [código fuente open-source](https://github.com/XRPLF/rippled/), por lo que cualquier miembro del público puede revisar, compilar, e independientemente probar el software relevante.
+- Un [código fuente open-source](https://github.com/XRPLF/xrpld/), por lo que cualquier miembro del público puede revisar, compilar, e independientemente probar el software relevante.
 - Un proceso de revisión de código exhaustivo y sólido para todos los cambios de los repositorios oficiales del XRP Ledger.
 - Las firmas digitales de desarrolladores muy conocidos en todas las publicaciones y paquetes de software.
 - Revisiones profesionales encargadas periodicamentes para detectar vulnerabilidades e inseguridades.

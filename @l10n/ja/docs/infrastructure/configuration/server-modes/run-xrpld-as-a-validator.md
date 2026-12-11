@@ -39,7 +39,7 @@ top_nav_name: UNLに参加しよう
 
 - **合意**
 
-    優れたバリデータの投票は、可能な限り高い頻度で、コンセンサスプロセスの結果と合致します。これに該当しない場合は、バリデータのソフトウェアが最新のものではないか、不具合があるか、意図的な偏りがあることを示唆している可能性があります。常に[最新の`rippled`リリース](https://github.com/XRPLF/rippled/tree/master)を、修正を加えることなく実行します。新規リリースについて知るために、[`rippled`のリリースを確認](https://github.com/XRPLF/rippled/releases)してください。
+    優れたバリデータの投票は、可能な限り高い頻度で、コンセンサスプロセスの結果と合致します。これに該当しない場合は、バリデータのソフトウェアが最新のものではないか、不具合があるか、意図的な偏りがあることを示唆している可能性があります。常に[最新の`xrpld`リリース](https://github.com/XRPLF/xrpld/tree/master)を、修正を加えることなく実行します。新規リリースについて知るために、[`xrpld`のリリースを確認](https://github.com/XRPLF/xrpld/releases)してください。
 
 - **適時の投票**
 
@@ -299,7 +299,7 @@ _**公開ハブを使用してバリデータをネットワークに接続す�
         返された値を、Googleフォームの**SSL Signature**フィールドに入力します。
         ```
 
-   3. [`validator-keys`ツール](https://github.com/ripple/validator-keys-tool/blob/master/doc/validator-keys-tool-guide.md)（`rippled`のRPMに収録）を使用して、ドメイン名に署名します。
+   3. [`validator-keys`ツール](https://github.com/ripple/validator-keys-tool/blob/master/doc/validator-keys-tool-guide.md)（`xrpld`のRPMに収録）を使用して、ドメイン名に署名します。
 
       $ validator-keys --keyfile /PATH/TO/YOUR/validator-keys.json sign YOUR_DOMAIN_NAME
 

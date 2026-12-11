@@ -8,7 +8,7 @@ labels:
 ---
 # StatsDの設定
 
-`rippled`は自分自身に関するヘルスや動作情報を[StatsD](https://github.com/statsd/statsd)フォーマットでエクスポートできます。これらの情報は、[`rippledmon`](https://github.com/ripple/rippledmon)やStatsDフォーマットの統計情報を受け付ける他のコレクターを通して取得し、可視化することができます。
+`xrpld`は自分自身に関するヘルスや動作情報を[StatsD](https://github.com/statsd/statsd)フォーマットでエクスポートできます。これらの情報は、[`rippledmon`](https://github.com/ripple/rippledmon)やStatsDフォーマットの統計情報を受け付ける他のコレクターを通して取得し、可視化することができます。
 
 ## 設定の手順
 
@@ -30,7 +30,7 @@ labels:
     [insight]
     server=statsd
     address=192.0.2.0:8125
-    prefix=my_rippled
+    prefix=my_xrpld
     ```
 
     - `address`には`rippledmon`が接続しているIPアドレスとポートを指定します。デフォルトでは、このポートは8125です。

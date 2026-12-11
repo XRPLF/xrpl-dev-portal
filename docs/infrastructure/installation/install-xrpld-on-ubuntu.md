@@ -112,7 +112,7 @@ Before you install `xrpld`, you must meet the [System Requirements](system-requi
     ulimit -c unlimited
     ```
     
-    Now run `sudo systemctl edit rippled`. The default editor should open and add
+    Now run `sudo systemctl edit xrpld`. The default editor should open and add
 
     ```
     [Service]

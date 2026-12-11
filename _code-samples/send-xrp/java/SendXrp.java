@@ -5,8 +5,8 @@ KeyPair randomKeyPair = Seed.ed25519Seed().deriveKeyPair();
 Address classicAddress = randomKeyPair.publicKey().deriveAddress();
 
 // Connect --------------------------------------------------------------------
-HttpUrl rippledUrl = HttpUrl.get("https://s.altnet.rippletest.net:51234/");
-XrplClient xrplClient = new XrplClient(rippledUrl);
+HttpUrl xrpldUrl = HttpUrl.get("https://s.altnet.rippletest.net:51234/");
+XrplClient xrplClient = new XrplClient(xrpldUrl);
 
 // Prepare transaction --------------------------------------------------------
 // Look up your Account Info
@@ -17,7 +17,7 @@ AccountInfoRequestParams requestParams = AccountInfoRequestParams.builder()
 AccountInfoResult accountInfoResult = xrplClient.accountInfo(requestParams);
 UnsignedInteger sequence = accountInfoResult.accountData().sequence();
 
-// Request current fee information from rippled
+// Request current fee information from xrpld
 FeeResult feeResult = xrplClient.fee();
 XrpCurrencyAmount openLedgerFee = feeResult.drops().openLedgerFee();
 

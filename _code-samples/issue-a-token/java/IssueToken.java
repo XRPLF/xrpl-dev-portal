@@ -38,9 +38,9 @@ public class IssueToken {
   public static void main(String[] args)
     throws InterruptedException, JsonRpcClientErrorException, JsonProcessingException {
     // Construct a network client ----------------------------------------------
-    HttpUrl rippledUrl = HttpUrl
+    HttpUrl xrpldUrl = HttpUrl
       .get("https://s.altnet.rippletest.net:51234/");
-    XrplClient xrplClient = new XrplClient(rippledUrl);
+    XrplClient xrplClient = new XrplClient(xrpldUrl);
     // Get the current network fee
     FeeResult feeResult = xrplClient.fee();
 

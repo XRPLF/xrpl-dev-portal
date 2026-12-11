@@ -11,7 +11,7 @@ The `logrotate` command closes and reopens the log file. This is intended to hel
 
 Most Linux systems come pre-installed with a [`logrotate`](https://linux.die.net/man/8/logrotate) program, which is separate from this command. Application specific log rotation scripts are placed in `/etc/logrotate.d`
 
-The following script is a sample that can be created as `/etc/logrotate.d/rippled`
+The following script is a sample that can be created as `/etc/logrotate.d/xrpld`
 
 ```logrotate
 /var/log/xrpld/*.log {
@@ -33,7 +33,7 @@ The following script is a sample that can be created as `/etc/logrotate.d/ripple
 
 You can configure parameters such as `minsize` and `rotate` depending on the amount of logs you keep. Use the `log_level` setting in your `xrpld.cfg` file to configure how verbose your server's logs are. This sample script is based on standard `log_level` and stores approximately 2 weeks worth of logs in a compressed format.
 
-The official packages [for CentOS/Red Hat](../../../../infrastructure/installation/install-xrpld-on-rhel.md) and [Ubuntu or Debian](../../../../infrastructure/installation/install-xrpld-on-ubuntu.md) provide the script `/etc/logrotate.d/rippled` by default. You can make modifications to this as required. Your modifications will not be overwritten on package upgrades. <!-- STYLE_OVERRIDE: will -->
+The official packages [for CentOS/Red Hat](../../../../infrastructure/installation/install-xrpld-on-rhel.md) and [Ubuntu or Debian](../../../../infrastructure/installation/install-xrpld-on-ubuntu.md) provide the script `/etc/logrotate.d/xrpld` by default. You can make modifications to this as required. Your modifications will not be overwritten on package upgrades. <!-- STYLE_OVERRIDE: will -->
 
 {% admonition type="info" name="Note" %}You should have only one system log rotation script per application. Please ensure that you do not have any other log rotation that handles the same directory.{% /admonition %}
 

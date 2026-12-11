@@ -571,7 +571,7 @@
       },
       {
         "name": "server_definitions",
-        "description": "Returns an SDK-compatible definitions.json, generated from the rippled server being queried.",
+        "description": "Returns an SDK-compatible definitions.json, generated from the xrpld server being queried.",
         "link": "/docs/references/http-websocket-apis/public-api-methods/server-info-methods/server_definitions",
         "body": {
           "command": "server_definitions"
@@ -579,7 +579,7 @@
       },
       {
         "name": "server_info",
-        "description": "Reports a human-readable version of various information about the rippled server being queried.",
+        "description": "Reports a human-readable version of various information about the xrpld server being queried.",
         "link": "/docs/references/http-websocket-apis/public-api-methods/server-info-methods/server_info",
         "body": {
           "command": "server_info"
@@ -587,7 +587,7 @@
       },
       {
         "name": "server_state",
-        "description": "Reports a machine-readable version of various information about the rippled server being queried.",
+        "description": "Reports a machine-readable version of various information about the xrpld server being queried.",
         "link": "/docs/references/http-websocket-apis/public-api-methods/server-info-methods/server_state",
         "body": {
           "command": "server_state"

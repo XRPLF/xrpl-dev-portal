@@ -42,7 +42,7 @@ Paymentは、[アカウントを作成](#アカウントの作成)する唯一�
 | :--------------- | :-------------------- | :----------- | :---------- | :---- |
 | `Amount`         | [通貨額][]            | Amount       | APIv1: はい | `DeliverMax`のエイリアス |
 | `CredentialIDs`  | 文字列の配列          | Vector256    | いいえ      | このトランザクションによって作成される入金を承認するための、受取人によって事前承認された資格証明のセット。配列の各メンバは、レジャーのCredentialエントリのレジャーエントリIDでなければなりません。(_[**Credentials** amendment](../../../../../resources/known-amendments.md#credentials)が必要です。_ {% not-enabled /%}) |
-| `DeliverMax`     | [通貨額][]            | Amount       | はい        | [API v2][]: 送金する通貨額。XRP以外の金額の場合、入れ子フィールドの名前では、アルファベットの小文字のみ使用してください。[**tfPartialPayment**フラグ](#paymentのフラグ)が設定されている場合は、この金額を _上限_ とする金額を送金します。 {% badge href="https://github.com/XRPLF/rippled/releases/tag/2.0.0" %}新規: rippled 2.0.0{% /badge %} |
+| `DeliverMax`     | [通貨額][]            | Amount       | はい        | [API v2][]: 送金する通貨額。XRP以外の金額の場合、入れ子フィールドの名前では、アルファベットの小文字のみ使用してください。[**tfPartialPayment**フラグ](#paymentのフラグ)が設定されている場合は、この金額を _上限_ とする金額を送金します。 {% badge href="https://github.com/XRPLF/xrpld/releases/tag/2.0.0" %}新規: rippled 2.0.0{% /badge %} |
 | `DeliverMin`     | [通貨額][]            | Amount       | いいえ      | _（省略可）_ このトランザクションで送金する、宛先通貨での最少金額。[Partial Payments](#partial-payments)の場合のみ有効になります。XRP以外の金額の場合、入れ子フィールドの名前では、アルファベットの小文字のみ使用してください。 |
 | `Destination`    | 文字列 - [アドレス][] | AccountID    | はい        | 支払いを受取るアカウントの一意アドレス。 |
 | `DestinationTag` | 数値                  | UInt32       | いいえ      | 宛先（支払先となる、ホスティングされている受取人）への支払い理由を明確にするための任意のタグ。 |

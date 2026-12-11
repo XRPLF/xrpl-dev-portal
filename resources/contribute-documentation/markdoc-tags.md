@@ -265,7 +265,7 @@ This tag takes the following parameters:
 | Parameter | Required? | Description |
 |---|---|---|
 | `method` | Yes | The ID of the anchor to use on the WebSocket Tool page. For most WebSocket API methods, this is the API method exactly, but it could contain more. For example, different `ledger_entry` variations use a suffix like `ledger_entry-nft-page`. If you are documenting a new method, you must also add that method to the WebSocket tool by editing `/resources/dev-tools/components/websocket-api/data/command-list.json`. |
-| `server` | No | A specific server to use for the request. You may want to specify the server if a method is specific to Clio or `rippled` servers, or if the example uses data or amendments that are only on a specific test network. |
+| `server` | No | A specific server to use for the request. You may want to specify the server if a method is specific to Clio or `xrpld` servers, or if the example uses data or amendments that are only on a specific test network. |
 
 The values you can provide to the `server` parameter are as follows:
 
@@ -274,7 +274,7 @@ The values you can provide to the `server` parameter are as follows:
 | (Omitted) | The WebSocket tool's default server (currently `s1.ripple.com`) |
 | `s1` | Ripple's `s1.ripple.com` Mainnet public cluster, typically served by Clio servers. |
 | `s2` | Ripple's `s2.ripple.com` Mainnet full-history public cluster, typically served by Clio servers. |
-| `xrplcluster` | The `xrplcluster.com` cluster of public servers, typically served by `rippled` servers with a lightweight proxy in front. |
+| `xrplcluster` | The `xrplcluster.com` cluster of public servers, typically served by `xrpld` servers with a lightweight proxy in front. |
 | `devnet` | The `s.altnet.rippletest.net` cluster of Testnet servers. |
 | `testnet` | The `s.devnet.rippletest.net` cluster of Devnet servers. |
 
