@@ -12,7 +12,7 @@ import { Link } from "shared/components/Link";
 export const frontmatter = {
   seo: {
     title: 'Domain Verifier',
-    description: "Use this tool to confirm that your rippled validator has domain verification set up correctly",
+    description: "Use this tool to confirm that your xrpld validator has domain verification set up correctly",
   }
 };
 

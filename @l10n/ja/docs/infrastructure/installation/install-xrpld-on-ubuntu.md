@@ -68,7 +68,7 @@ labels:
 
    - `deb-rc` - リリース候補ビルド
    - `deb-beta` - ベータビルド
-   - `deb-develop` - [`develop`ブランチ](https://github.com/XRPLF/rippled/tree/develop)へのプッシュごとのビルド
+   - `deb-develop` - [`develop`ブランチ](https://github.com/XRPLF/xrpld/tree/develop)へのプッシュごとのビルド
 
    {% admonition type="danger" name="警告" %}`stable`以外のチャンネルのビルドはいつの時点でも壊れる可能性があります。これらのビルドを本番環境のサーバに使用しないでください。{% /admonition %}
 

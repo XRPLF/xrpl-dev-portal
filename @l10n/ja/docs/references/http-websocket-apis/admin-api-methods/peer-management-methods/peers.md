@@ -383,7 +383,7 @@ Connecting to 127.0.0.1:5005
 
 | `Field`   | 型   | 説明                                             |
 |:----------|:-------|:--------------------------------------------------------|
-| `cluster` | オブジェクト | [クラスターとして構成されている](../../../../concepts/networks-and-servers/clustering.md)場合は、同じクラスター内の他の`rippled`サーバの概要。{% badge href="https://github.com/XRPLF/rippled/releases/tag/0.30.1" %}新規: rippled 0.30.1{% /badge %} |
+| `cluster` | オブジェクト | [クラスターとして構成されている](../../../../concepts/networks-and-servers/clustering.md)場合は、同じクラスター内の他の`xrpld`サーバの概要。{% badge href="https://github.com/XRPLF/xrpld/releases/tag/0.30.1" %}新規: rippled 0.30.1{% /badge %} |
 | `peers`   | 配列  | peerオブジェクトからなる配列。                                  |
 
 `cluster`オブジェクトの各フィールドは、該当する`xrpld`サーバの識別用キーペアの公開鍵です。（これは、[server_infoメソッド][]で当該サーバから`pubkey_node`として返される値と同じです。）そのフィールドの内容は、以下のフィールドを持つオブジェクトです。
@@ -410,7 +410,7 @@ Connecting to 127.0.0.1:5005
 | `public_key`       | 文字列  | （省略される場合があります）ピアのメッセージの整合性の検証に使用できる公開鍵。これは、検証に使用する公開鍵とは異なりますが、フォーマットは同じです。 |
 | `sanity`           | 文字列  | （省略される場合があります）このピアが現行サーバと同じルールとレジャーシーケンスに従っているかどうか。値が`insane`の場合、ピアは並列ネットワークの一部である可能性があります。値が`unknown`の場合、現行サーバはピアに互換性があるかどうかを把握していません。 <!-- STYLE_OVERRIDE: insane --> |
 | `status`           | 文字列  | （省略される場合があります）ピアからの最新のステータスメッセージ。`connecting`、`connected`、`monitoring`、`validating`、`shutting`のいずれかです。 |
-| `uptime`           | 数値  | `rippled`サーバがこのピアに継続して接続していた秒数。{% badge href="https://github.com/XRPLF/rippled/releases/tag/0.30.1" %}新規: rippled 0.30.1{% /badge %} |
+| `uptime`           | 数値  | `xrpld`サーバがこのピアに継続して接続していた秒数。{% badge href="https://github.com/XRPLF/xrpld/releases/tag/0.30.1" %}新規: rippled 0.30.1{% /badge %} |
 | `version`          | 文字列  | （省略される場合があります）ピアサーバの`xrpld`バージョン番号 |
 
 ### 考えられるエラー

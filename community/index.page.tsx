@@ -98,7 +98,7 @@ export default function Community() {
             description: (
               <>
                 {translate(
-                  "Found a security issue in rippled or another core XRPL project? Disclose it confidentially via email — encrypted with our "
+                  "Found a security issue in xrpld or another core XRPL project? Disclose it confidentially via email — encrypted with our "
                 )}
                 <Link href="https://ripple.com/files/bug-bounty.asc" intention="brand">
                   {translate("PGP public key")}

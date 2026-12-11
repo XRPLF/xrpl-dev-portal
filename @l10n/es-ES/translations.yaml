@@ -105,7 +105,7 @@ Full documentation index: Índice completo de la documentación
 See Everything: Ver todo
 XRP Ledger Developer Resources: Recursos para desarrolladores XRPL
 Documentation: Documentación
-rippled API Reference: API rippled de referencia
+xrpld API Reference: API xrpld de referencia
 XRP Faucet: Grifo XRP
 Getting Started with Python: Comienza con Python
 Websocket API Tool: Herramienta API Websocket
@@ -132,7 +132,7 @@ Tokenization: Tokenización
 Faucets: Grifo XRP
 Get credentials and test-XRP for XRP Ledger Testnet or Devnet.: Consigue credenciales y XRP de prueba para la Testnet o Devnet de XRP Ledger
 WebSocket Tool: Herramienta Websocket
-Send sample requests and get responses from the rippled API.: Envía peticiones de ejemplo y recibe respuestas desde la API rippled
+Send sample requests and get responses from the xrpld API.: Envía peticiones de ejemplo y recibe respuestas desde la API xrpld
 Transaction Sender: Enviador de transacciones
 Concepts: Conceptos
 Read the Docs: Leer los documentos

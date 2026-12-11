@@ -104,6 +104,6 @@ TODO_response_params
 - `invalidParams` - One or more fields are specified incorrectly, or one or more required fields are missing.
 
 <!--{# common link defs #}-->
-{% include '_snippets/rippled-api-links.md' %}
+{% include '_snippets/xrpld-api-links.md' %}
 {% include '_snippets/tx-type-links.md' %}
-{% include '_snippets/rippled_versions.md' %}
+{% include '_snippets/xrpld_versions.md' %}

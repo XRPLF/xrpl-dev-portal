@@ -61,4 +61,4 @@ We welcome reviews of the `xrpld` code and urge researchers to responsibly discl
 For more information, see:
 
 - [Ripple's Bug Bounty Program](https://ripple.com/legal/bug-bounty/)
-- [`xrpld` Security Policy](https://github.com/XRPLF/rippled/blob/3.4.0/SECURITY.md)
+- [`xrpld` Security Policy](https://github.com/XRPLF/xrpld/blob/3.4.0/SECURITY.md)

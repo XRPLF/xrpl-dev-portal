@@ -11,7 +11,7 @@ labels:
 
 Linuxでは、`xrpld`が1回限りの`cron`構成を使用して最新バージョンに自動的にアップグレードされるように設定できます。可能であれば自動更新を有効にしておくことが推奨されます。
 
-以下の手順では、`rippled`が[`yum`リポジトリから（CentOS/RedHat）](install-xrpld-on-rhel.md)、または[`apt`（Ubuntu/Debian）を使用して](install-xrpld-on-ubuntu.md)インストールされていることを前提としています。
+以下の手順では、`xrpld`が[`yum`リポジトリから（CentOS/RedHat）](install-xrpld-on-rhel.md)、または[`apt`（Ubuntu/Debian）を使用して](install-xrpld-on-ubuntu.md)インストールされていることを前提としています。
 
 自動更新を設定するには、以下の手順に従います。
 
@@ -23,7 +23,7 @@ Linuxでは、`xrpld`が1回限りの`cron`構成を使用して最新バージ�
     $ sudo ln -s /opt/ripple/etc/update-rippled-cron /etc/cron.d/
     ```
 
-   このcron構成は、インストール済みの`rippled`パッケージを新版のリリース後1時間以内に更新するためのスクリプトを実行します。同時に更新を実行しているすべてのサーバが停止する可能性を抑えるため、このスクリプトは`rippled`サービスを再起動しません。手動再起動しますまで、以前のバージョンを実行し続けます。{% badge href="https://github.com/XRPLF/rippled/releases/tag/1.8.1" %}新規: rippled 1.8.1{% /badge %}
+   このcron構成は、インストール済みの`xrpld`パッケージを新版のリリース後1時間以内に更新するためのスクリプトを実行します。同時に更新を実行しているすべてのサーバが停止する可能性を抑えるため、このスクリプトは`xrpld`サービスを再起動しません。手動再起動しますまで、以前のバージョンを実行し続けます。{% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.8.1" %}新規: rippled 1.8.1{% /badge %}
 
 3. 新しいリリースが公開された後、`xrpld`サービスを手動再起動する。
 

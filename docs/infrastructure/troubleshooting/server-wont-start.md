@@ -45,7 +45,7 @@ This occurs because the system has a security limit on the number of files a sin
     systemctl start xrpld
     ```
 
-4. If `rippled` still does not start, open `/etc/sysctl.conf` and append the following kernel-level setting:
+4. If `xrpld` still does not start, open `/etc/sysctl.conf` and append the following kernel-level setting:
 
     ```
     fs.file-max = 65536
@@ -65,11 +65,11 @@ Aborted (core dumped)
 
 Possible solutions:
 
-- Check that the config file exists (the default location is `/etc/xrpld/xrpld.cfg`) and the user that runs your `rippled` process (usually `rippled`) has read permissions to the file.
+- Check that the config file exists (the default location is `/etc/xrpld/xrpld.cfg`) and the user that runs your `xrpld` process (usually `xrpld`) has read permissions to the file.
 
 - Create a config file that can be read by the `xrpld` user at `$HOME/.config/xrpld/xrpld.cfg` (where `$HOME` points to the `xrpld` user's home directory).
 
-    {% admonition type="success" name="Tip" %}The `rippled` repository contains {% source-link name="an example xrpld.cfg file" path="cfg/xrpld-example.cfg" /%} which is provided as the default config when you do an installation from a binary package. If you do not have the file, you can copy it from there.{% /admonition %}
+    {% admonition type="success" name="Tip" %}The `xrpld` repository contains {% source-link name="an example xrpld.cfg file" path="cfg/xrpld-example.cfg" /%} which is provided as the default config when you do an installation from a binary package. If you do not have the file, you can copy it from there.{% /admonition %}
 
 - Specify the path to your preferred config file using the `--conf` [commandline option](../commandline-usage.md).
 
@@ -78,8 +78,8 @@ Possible solutions:
 If `xrpld` crashes on startup with an error such as the following, it means it can read its primary config file, but that config file specifies a separate validators config file (typically named `validators.txt`), which `xrpld` cannot read.
 
 ```text
-Loading: "/home/rippled/.config/xrpld/xrpld.cfg"
-Terminating thread rippled: main: unhandled St13runtime_error 'The file specified in [validators_file] does not exist: /home/rippled/.config/xrpld/validators.txt'
+Loading: "/home/xrpld/.config/xrpld/xrpld.cfg"
+Terminating thread rippled: main: unhandled St13runtime_error 'The file specified in [validators_file] does not exist: /home/xrpld/.config/xrpld/validators.txt'
 Aborted (core dumped)
 ```
 
@@ -87,7 +87,7 @@ Possible solutions:
 
 - Check that the `validators.txt` file exists and the `xrpld` user has permissions to read it.
 
-    {% admonition type="success" name="Tip" %}The `rippled` repository contains {% source-link name="an example validators.txt file" path="cfg/validators-example.txt" /%} which is provided as the default config when you do an installation from a binary package. If you do not have the file, you can copy it from there.{% /admonition %}
+    {% admonition type="success" name="Tip" %}The `xrpld` repository contains {% source-link name="an example validators.txt file" path="cfg/validators-example.txt" /%} which is provided as the default config when you do an installation from a binary package. If you do not have the file, you can copy it from there.{% /admonition %}
 
 - Edit your `xrpld.cfg` file and modify the `[validators_file]` setting to have the correct path to your `validators.txt` (or equivalent) file. Check for extra whitespace before or after the filename.
 
@@ -107,12 +107,12 @@ Possible solutions:
 If `xrpld` crashes on startup with an error such as the following, it means the server does not have write permissions to the `[database_path]` from its config file.
 
 ```text
-Loading: "/home/rippled/.config/xrpld/xrpld.cfg"
+Loading: "/home/xrpld/.config/xrpld/xrpld.cfg"
 Terminating thread rippled: main: unhandled St13runtime_error 'Can not create "/var/lib/xrpld/db"'
 Aborted (core dumped)
 ```
 
-The paths to the configuration file (`/home/rippled/.config/xrpld/xrpld.cfg`) and the database path (`/var/lib/xrpld/db`) may vary depending on your system.
+The paths to the configuration file (`/home/xrpld/.config/xrpld/xrpld.cfg`) and the database path (`/var/lib/xrpld/db`) may vary depending on your system.
 
 Possible solutions:
 

@@ -9,7 +9,7 @@ labels:
 # ledger_cleaner
 {% source-link path="src/xrpld/rpc/handlers/admin/data/LedgerCleaner.cpp" /%}
 
-`ledger_cleaner`コマンドは{% source-link name="レジャークリーナー" path="src/xrpld/app/ledger/README.md#the-ledger-cleaner" /%}を制御します。レジャークリーナーは、`rippled`のレジャーデータベースの破損を検出して修復できる非同期メンテナンスプロセスです。
+`ledger_cleaner`コマンドは{% source-link name="レジャークリーナー" path="src/xrpld/app/ledger/README.md#the-ledger-cleaner" /%}を制御します。レジャークリーナーは、`xrpld`のレジャーデータベースの破損を検出して修復できる非同期メンテナンスプロセスです。
 
 _`ledger_cleaner`メソッドは、権限のないユーザは実行できない[管理メソッド](../index.md)です。_
 

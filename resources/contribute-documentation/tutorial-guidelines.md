@@ -144,7 +144,7 @@ All three types of sample code have their time and place. However, for most of t
 
 ### JSON-RPC / WebSocket / Commandline Examples as Sample Code
 
-Some legacy tutorials show example requests and responses using WebSocket, JSON-RPC APIs, or the `rippled` commandline. These are not recommended, for the following reasons:
+Some legacy tutorials show example requests and responses using WebSocket, JSON-RPC APIs, or the `xrpld` commandline. These are not recommended, for the following reasons:
 
 - People (or LLMs) who copy these formats tend to end up submitting their secret keys to public servers, which is extremely insecure.
 - Many tutorials involve steps where you need application logic that can't be represented in API requests/responses. You end up with code in other programming languages anyway, or pseudocode, or just steps that are missing examples of how to do critical work.

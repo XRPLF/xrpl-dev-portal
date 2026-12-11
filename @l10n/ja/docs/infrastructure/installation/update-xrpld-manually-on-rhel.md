@@ -11,9 +11,9 @@ labels:
 
 このページでは、CentOSまたはRed Hat Enterprise Linuxで最新リリースの`xrpld`に手動で更新する手順を説明します。可能であれば手動更新ではなく[自動更新](update-xrpld-automatically-on-linux.md)を設定することが推奨されます。
 
-以下の手順は、[`rippled`がすでに`yum`リポジトリからインストール](install-xrpld-on-rhel.md)されていることを前提としています。
+以下の手順は、[`xrpld`がすでに`yum`リポジトリからインストール](install-xrpld-on-rhel.md)されていることを前提としています。
 
-{% admonition type="success" name="ヒント" %}これらの手順をすべて一度に実行するには、`rippled`パッケージに含まれている`/opt/ripple/bin/update-rippled.sh`スクリプトを実行します。このスクリプトは`sudo`ユーザとして実行する必要があります。{% /admonition %}
+{% admonition type="success" name="ヒント" %}これらの手順をすべて一度に実行するには、`xrpld`パッケージに含まれている`/opt/ripple/bin/update-rippled.sh`スクリプトを実行します。このスクリプトは`sudo`ユーザとして実行する必要があります。{% /admonition %}
 
 手動で更新するには、以下の手順を実行します。
 

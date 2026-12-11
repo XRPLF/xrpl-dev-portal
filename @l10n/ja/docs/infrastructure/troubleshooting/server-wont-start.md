@@ -44,7 +44,7 @@ limit the number of simultaneous connections.
     systemctl start xrpld
     ```
 
-4. それでも`rippled`が起動しない場合は、`/etc/sysctl.conf`を開き、以下のカーネルレベル設定を付加します。
+4. それでも`xrpld`が起動しない場合は、`/etc/sysctl.conf`を開き、以下のカーネルレベル設定を付加します。
 
     ```
     fs.file-max = 65536
@@ -64,11 +64,11 @@ Aborted (core dumped)
 
 考えられる解決策:
 
-- 構成ファイル（デフォルトのロケーションは`/etc/xrpld/xrpld.cfg`）が存在しており、`rippled`プロセスを実行するユーザ（通常は`rippled`）にこのファイルの読み取り権限があることを確認します。
+- 構成ファイル（デフォルトのロケーションは`/etc/xrpld/xrpld.cfg`）が存在しており、`xrpld`プロセスを実行するユーザ（通常は`xrpld`）にこのファイルの読み取り権限があることを確認します。
 
 - `xrpld`ユーザが読み取ることができる構成ファイルを`$HOME/.config/xrpld/xrpld.cfg`に作成します（`$HOME`は`xrpld`ユーザのホームディレクトリを指しています）。
 
-    {% admonition type="success" name="ヒント" %}`rippled`リポジトリには、パケージのインストール時にデフォルトの構成として提供される{% source-link name="xrpld.cfgサンプルファイル" path="cfg/xrpld-example.cfg" /%}が含まれています。このファイルがない場合は、上記のリンク先からコピーできます。{% /admonition %}
+    {% admonition type="success" name="ヒント" %}`xrpld`リポジトリには、パケージのインストール時にデフォルトの構成として提供される{% source-link name="xrpld.cfgサンプルファイル" path="cfg/xrpld-example.cfg" /%}が含まれています。このファイルがない場合は、上記のリンク先からコピーできます。{% /admonition %}
 
 - `--conf`[コマンドラインオプション](../commandline-usage.md)を使用して、使用する構成ファイルのパスを指定します。
 
@@ -77,8 +77,8 @@ Aborted (core dumped)
 `xrpld`が起動時にクラッシュし、以下のようなエラーが出力される場合は、`xrpld`はプライマリ構成ファイルを読み取ることはできても、この構成ファイルに指定されている別のバリデータ構成ファイル（通常は`validators.txt`）を読み取ることができません。
 
 ```text
-Loading: "/home/rippled/.config/xrpld/xrpld.cfg"
-Terminating thread rippled: main: unhandled St13runtime_error 'The file specified in [validators_file] does not exist: /home/rippled/.config/xrpld/validators.txt'
+Loading: "/home/xrpld/.config/xrpld/xrpld.cfg"
+Terminating thread rippled: main: unhandled St13runtime_error 'The file specified in [validators_file] does not exist: /home/xrpld/.config/xrpld/validators.txt'
 Aborted (core dumped)
 ```
 
@@ -86,7 +86,7 @@ Aborted (core dumped)
 
 - `validators.txt`ファイルが存在し、`xrpld`ユーザにこのファイルの読み取り権限があることを確認します。
 
-    {% admonition type="success" name="ヒント" %}`rippled`リポジトリには、パケージのインストール時にデフォルトの構成として提供される{% source-link name="validators.txtサンプルファイル" path="cfg/validators-example.txt" /%}が含まれています。このファイルがない場合は、上記のリンク先からコピーできます。{% /admonition %}
+    {% admonition type="success" name="ヒント" %}`xrpld`リポジトリには、パケージのインストール時にデフォルトの構成として提供される{% source-link name="validators.txtサンプルファイル" path="cfg/validators-example.txt" /%}が含まれています。このファイルがない場合は、上記のリンク先からコピーできます。{% /admonition %}
 
 - `xrpld.cfg`ファイルを編集し、`[validators_file]`設定を変更して、`validators.txt`ファイル（またはこれに相当するファイル）の正しいパスを指定します。ファイル名の前後に余分な空白があるかどうかを確認します。
 
@@ -106,12 +106,12 @@ Aborted (core dumped)
 `xrpld`が起動時にクラッシュし、以下のようなエラーが出力される場合は、その構成ファイルの`[database_path]`への書き込み権限がサーバにありません。
 
 ```text
-Loading: "/home/rippled/.config/xrpld/xrpld.cfg"
+Loading: "/home/xrpld/.config/xrpld/xrpld.cfg"
 Terminating thread rippled: main: unhandled St13runtime_error 'Can not create "/var/lib/xrpld/db"'
 Aborted (core dumped)
 ```
 
-構成ファイルのパス（`/home/rippled/.config/xrpld/xrpld.cfg`）とデータベースのパス（`/var/lib/xrpld/db`）は、システムによっては異なる可能性があります。
+構成ファイルのパス（`/home/xrpld/.config/xrpld/xrpld.cfg`）とデータベースのパス（`/var/lib/xrpld/db`）は、システムによっては異なる可能性があります。
 
 考えられる解決策:
 

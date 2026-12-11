@@ -9,7 +9,7 @@ labels:
 # manifest
 {% source-link path="src/xrpld/rpc/handlers/server_info/Manifest.cpp" /%}
 
-{% code-page-name /%}メソッドは、指定したバリデータ公開鍵の現在の"マニフェスト"情報を報告します。"マニフェスト"は、バリデータのマスターキーペアから署名付きの公開鍵(ephemeral signing key)を認証するためのデータブロックです。{% badge href="https://github.com/XRPLF/rippled/releases/tag/1.7.0" %}更新: rippled 1.7.0{% /badge %}.
+{% code-page-name /%}メソッドは、指定したバリデータ公開鍵の現在の"マニフェスト"情報を報告します。"マニフェスト"は、バリデータのマスターキーペアから署名付きの公開鍵(ephemeral signing key)を認証するためのデータブロックです。{% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.7.0" %}更新: rippled 1.7.0{% /badge %}.
 
 
 ### リクエストのフォーマット
@@ -122,7 +122,7 @@ Connecting to 127.0.0.1:5005
 
 {% /tabs %}
 
-<!-- Note, the CLI response above is mocked up to compensate for https://github.com/XRPLF/rippled/issues/3317 -->
+<!-- Note, the CLI response above is mocked up to compensate for https://github.com/XRPLF/xrpld/issues/3317 -->
 
 レスポンスは[標準フォーマット][]に従い、成功した結果には以下のフィールドが含まれます。
 

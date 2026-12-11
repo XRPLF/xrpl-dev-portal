@@ -92,7 +92,7 @@ labels:
 | `server`                | `serverStatus`       | `xrpld`サーバのステータス（ネットワーク接続など）が変更されるたびにメッセージを送信します。 |
 | `validations`           | `validationReceived` | サーバがバリデータを信頼しているか否かにかかわらず、サーバが検証メッセージを受信するたびに、メッセージを送信します。（個々の`xrpld`は、サーバが少なくとも定数の信頼できるバリデータから検証メッセージを受信した時点で、レジャーが検証済みであると宣言します。） |
 
-{% admonition type="info" name="注記" %}以下のストリームは Clioおよび[レポートモード][]の`rippled`サーバからは利用できません: `server`、`peer_status`、`consensus`。これらのストリームを要求すると、どちらも`reportingUnsupported`エラーを返します。 {% badge href="https://github.com/XRPLF/rippled/releases/tag/1.8.1" %}更新: rippled 1.8.1{% /badge %} {% badge href="https://github.com/XRPLF/clio/releases/tag/2.0.0" %}新規: Clio v2.0{% /badge %}{% /admonition %}
+{% admonition type="info" name="注記" %}以下のストリームは Clioおよび[レポートモード][]の`xrpld`サーバからは利用できません: `server`、`peer_status`、`consensus`。これらのストリームを要求すると、どちらも`reportingUnsupported`エラーを返します。 {% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.8.1" %}更新: rippled 1.8.1{% /badge %} {% badge href="https://github.com/XRPLF/clio/releases/tag/2.0.0" %}新規: Clio v2.0{% /badge %}{% /admonition %}
 
 ### Bookオブジェクト
 
@@ -222,7 +222,7 @@ labels:
 | `type`                  | 文字列        | 値`validationReceived`は、このメッセージが検証ストリームからであることを示します。 |
 | `amendments`            | 文字列の配列  | （省略される場合があります）このサーバがプロトコルへの追加を求める[Amendment](../../../../concepts/networks-and-servers/amendments.md)。 |
 | `base_fee`              | 整数          | （省略される場合があります）サーバが[手数料投票](../../../../concepts/consensus-protocol/fee-voting.md)による設定を希望するスケーリングされていないトランザクションコスト（`reference_fee`値）。 |
-| `cookie`                | 文字列 - 数値 | _（省略される場合があります）_ サーバが起動時に選択した任意の値。同じ検証キーペアで異なるクッキーを使用して同時に有効な検証を送信する場合、通常は複数のサーバが同じ検証キーペアを使用していることを示します。 {% badge href="https://github.com/XRPLF/rippled/releases/tag/1.8.1" %}新規: rippled 1.8.1{% /badge %} |
+| `cookie`                | 文字列 - 数値 | _（省略される場合があります）_ サーバが起動時に選択した任意の値。同じ検証キーペアで異なるクッキーを使用して同時に有効な検証を送信する場合、通常は複数のサーバが同じ検証キーペアを使用していることを示します。 {% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.8.1" %}新規: rippled 1.8.1{% /badge %} |
 | `flags`                 | 数値          | この検証メッセージに追加されるフラグのビットマスク。フラグ`0x80000000`は、検証の署名が完全に正規であることを示します。フラグ`0x00000001`は、完全な検証であることを示します。それ以外の場合は部分検証です。部分検証とは、特定のレジャーに対する投票ではありません。部分検証は、バリデータがオンラインであるがコンセンサスにまだ同意していないことを示します。 |
 | `full`                  | ブール値      | `true`の場合は、完全な検証です。それ以外の場合は部分検証です。部分検証とは、特定のレジャーに対する投票ではありません。部分検証は、バリデータがオンラインであるがコンセンサスにまだ同意していないことを示します。 |
 | `ledger_hash`           | 文字列        | 提案されたレジャーの識別ハッシュを検証中です。 |
@@ -231,10 +231,10 @@ labels:
 | `master_key`            | 文字列        | _（省略される場合があります）_ バリデータのマスター公開鍵（バリデータがXRP Ledgerの[base58][]フォーマットのバリデータトークンを使用している場合）。（関連項目: [`xrpld`サーバで検証を有効化](../../../../infrastructure/configuration/server-modes/run-xrpld-as-a-validator.md#3-xrpldサーバで検証を有効化)。） |
 | `reserve_base`          | 整数          | （省略される場合があります）このバリデータが[手数料投票](../../../../concepts/consensus-protocol/fee-voting.md)による設定を希望する最低必要準備金（`account_reserve`値）。 |
 | `reserve_inc`           | 整数          | （省略される場合があります）このバリデータが[手数料投票](../../../../concepts/consensus-protocol/fee-voting.md)による設定を希望する必要準備金（`owner_reserve`値）の増分。 |
-| `server_version`        | 文字列 - 数値 | _(省略される場合があります)_ バリデータサーバのバージョン番号を表す 64 ビットの整数。例えば`「1745990410175512576」`。256レジャーに一度だけ提供されます。 {% badge href="https://github.com/XRPLF/rippled/releases/tag/1.8.1" %}新規: rippled 1.8.1{% /badge %} |
+| `server_version`        | 文字列 - 数値 | _(省略される場合があります)_ バリデータサーバのバージョン番号を表す 64 ビットの整数。例えば`「1745990410175512576」`。256レジャーに一度だけ提供されます。 {% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.8.1" %}新規: rippled 1.8.1{% /badge %} |
 | `signature`             | 文字列        | バリデータがこのレジャーへの投票に署名するときに使用する署名。 |
 | `signing_time`          | 数値          | この検証投票が署名された時刻（[Rippleエポック以降の経過秒数][]）。 |
-| `validated_hash`        | 文字列        | この検証が適用される提案レジャーの一意のハッシュ。 {% badge href="https://github.com/XRPLF/rippled/releases/tag/1.8.1" %}新規: rippled 1.8.1{% /badge %} |
+| `validated_hash`        | 文字列        | この検証が適用される提案レジャーの一意のハッシュ。 {% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.8.1" %}新規: rippled 1.8.1{% /badge %} |
 | `validation_public_key` | 文字列        | バリデータがメッセージの署名に使用したキーペアの公開鍵（XRP Ledgerの[base58][]形式）。このフィールドは、メッセージを送信するバリデータを特定します。また`signature`の検証にも使用できます。バリデータがトークンを使用している場合は一時的な公開鍵です。 |
 
 

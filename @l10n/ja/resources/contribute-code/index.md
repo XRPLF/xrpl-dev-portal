@@ -16,7 +16,7 @@ XRP Ledgerを動かすソフトウェアはオープンソースです。コミ�
 
 | XRP Ledger ソースコード  |                                                     |
 |:-----------------------|:----------------------------------------------------|
-| リポジトリ               | <https://github.com/XRPLF/rippled>                |
+| リポジトリ               | <https://github.com/XRPLF/xrpld>                |
 | ライセンス               | {% source-link name="Multiple; ISC (permissive)" path="LICENSE.md" /%} |
 | プログラム言語            | C++                                                 |
 
@@ -25,7 +25,7 @@ XRP Ledgerを動かすソフトウェアはオープンソースです。コミ�
 
 ## XRP Ledgerの規格
 
-`rippled`に対する変更はXRP Ledger Standard (XLS)、つまり変更の仕様を特定し詳細に記述した文書によって管理されます。開発にコミットする前に、[XRPL-Standardsリポジトリ](https://github.com/XRPLF/XRPL-Standards/discussions)で議論を始める必要があります。これにより、コミュニティはあなたの変更に関して議論し、フィードバックを提供する機会を得ることができます。
+`xrpld`に対する変更はXRP Ledger Standard (XLS)、つまり変更の仕様を特定し詳細に記述した文書によって管理されます。開発にコミットする前に、[XRPL-Standardsリポジトリ](https://github.com/XRPLF/XRPL-Standards/discussions)で議論を始める必要があります。これにより、コミュニティはあなたの変更に関して議論し、フィードバックを提供する機会を得ることができます。
 
 **注記:*** バグ修正にはXLSは必要ありませんが、Amendmentが必要になる場合があります。
 
@@ -63,7 +63,7 @@ XLSドラフトを作成した後、その変更にAmendmentが必要かどう�
 
 一般的な開発プロセスは以下の通りです。
 
-1. コードを開発するためにはまず、[`rippled` リポジトリ](https://github.com/XRPLF/rippled) をフォークまたはブランチを作成します。
+1. コードを開発するためにはまず、[`xrpld` リポジトリ](https://github.com/XRPLF/xrpld) をフォークまたはブランチを作成します。
 
     {% admonition type="success" name="ヒント" %}何から始めたらいいかわからない場合は、_Dev Null Productions_ が詳細かつ充実した [`xrpld` ソースコードガイド](https://xrpintel.com/source) を提供しています。{% /admonition %}
 

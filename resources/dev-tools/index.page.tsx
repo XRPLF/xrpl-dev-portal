@@ -51,7 +51,7 @@ const api_access_tools = [
     id: "websocket",
     title: "WebSocket Tool",
     description:
-      "Send sample requests and get responses from the rippled API.",
+      "Send sample requests and get responses from the xrpld API.",
     href: "/resources/dev-tools/websocket-api-tool",
     img: require("../../static/img/dev-tools/websocket-tool.png"),
   },

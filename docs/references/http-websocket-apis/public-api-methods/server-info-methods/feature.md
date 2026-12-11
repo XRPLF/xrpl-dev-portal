@@ -14,7 +14,7 @@ The `feature` command returns information about [amendments](../../../../concept
 
 This is the non-admin version of the [`feature` admin command](../../admin-api-methods/status-and-debugging-methods/feature.md). It follows the same formatting as the _admin_ command, but hides potentially sensitive data.
 
-{% badge href="https://github.com/XRPLF/rippled/releases/tag/2.2.0" %}New in: rippled 2.2.0{% /badge %}
+{% badge href="https://github.com/XRPLF/xrpld/releases/tag/2.2.0" %}New in: rippled 2.2.0{% /badge %}
 
 ## Request Format
 

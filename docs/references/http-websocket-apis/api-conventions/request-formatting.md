@@ -66,7 +66,7 @@ A WebSocket request can be up to 1,000,000 bytes. For anything larger, the serve
 
 ## JSON-RPC Format
 
-To make a JSON-RPC request, send an HTTP **POST** request to the root path (`/`) on the port and IP where the `xrpld` server is listening for JSON-RPC connections. You can use HTTP/1.0 or HTTP/1.1. If you use HTTPS, you should use TLS version 1.2. For security reasons, `rippled` _does not support_ SSL version 3 or earlier.
+To make a JSON-RPC request, send an HTTP **POST** request to the root path (`/`) on the port and IP where the `xrpld` server is listening for JSON-RPC connections. You can use HTTP/1.0 or HTTP/1.1. If you use HTTPS, you should use TLS version 1.2. For security reasons, `xrpld` _does not support_ SSL version 3 or earlier.
 
 Always include a `Content-Type` header with the value `application/json`.
 

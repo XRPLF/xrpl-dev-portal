@@ -597,7 +597,7 @@ async function submit_handler(event) {
  * General-purpose transaction submission helper.
  * @param {jQuery} block Output preliminary results inside this wrapping
  *                       .interactive-block's .output-area.
- * @param {Object} submit_opts The JSON object to be passed to the rippled
+ * @param {Object} submit_opts The JSON object to be passed to the xrpld
  *                             submit command. At a minimum, needs "tx_blob"
  * @param {String} wait_step_name The name of a wait step. Report the final
  *                                results of the transaction there. Must be a

@@ -86,7 +86,7 @@ def fetch_commit_files(sha):
     Returns empty list on failure instead of exiting.
     """
     result = subprocess.run(
-        ["gh", "api", f"repos/XRPLF/rippled/commits/{sha}"],
+        ["gh", "api", f"repos/XRPLF/xrpld/commits/{sha}"],
         capture_output=True,
         text=True,
     )
@@ -105,7 +105,7 @@ def fetch_version_info(ref):
     """
     data = run_gh_graphql(f"""
     {{
-        repository(owner: "XRPLF", name: "rippled") {{
+        repository(owner: "XRPLF", name: "xrpld") {{
             file: object(expression: "{ref}:src/libxrpl/protocol/BuildInfo.cpp") {{
                 ... on Blob {{ text }}
             }}
@@ -171,7 +171,7 @@ def fetch_commits(from_ref, to_ref):
         results, page = [], 1
         while True:
             data = run_gh_rest(
-                f"repos/XRPLF/rippled/compare/{base}...{head}?per_page=250&page={page}"
+                f"repos/XRPLF/xrpld/compare/{base}...{head}?per_page=250&page={page}"
             )
             batch = data.get("commits", [])
             results.extend(batch)
@@ -242,7 +242,7 @@ def fetch_amendment_diff(from_ref, to_ref):
     - unchanged: {name: True/False} for amendments with no status change
     True = include; False = exclude
     """
-    macro_path = "repos/XRPLF/rippled/contents/include/xrpl/protocol/detail/features.macro"
+    macro_path = "repos/XRPLF/xrpld/contents/include/xrpl/protocol/detail/features.macro"
 
     from_data = run_gh_rest(f"{macro_path}?ref={from_ref}")
     from_text = base64.b64decode(from_data["content"]).decode()
@@ -307,7 +307,7 @@ def fetch_prs_graphql(pr_numbers):
 
         query = f"""
         {{
-            repository(owner: "XRPLF", name: "rippled") {{
+            repository(owner: "XRPLF", name: "xrpld") {{
                 {"".join(fragments)}
             }}
         }}
@@ -351,7 +351,7 @@ def fetch_prs_graphql(pr_numbers):
 
             query = f"""
             {{
-                repository(owner: "XRPLF", name: "rippled") {{
+                repository(owner: "XRPLF", name: "xrpld") {{
                     {"".join(fragments)}
                 }}
             }}
@@ -417,9 +417,9 @@ def clean_pr_body(text):
     # Remove all markdown headings
     text = re.sub(r"^#{1,6} .+$", "", text, flags=re.MULTILINE)
     # Convert bare GitHub URLs to markdown links
-    text = re.sub(r"(?<!\()https://github\.com/XRPLF/rippled/(pull|issues)/(\d+)(#[^\s)]*)?", r"[#\2](https://github.com/XRPLF/rippled/\1/\2\3)", text)
+    text = re.sub(r"(?<!\()https://github\.com/XRPLF/(?:rippled|xrpld)/(pull|issues)/(\d+)(#[^\s)]*)?", r"[#\2](https://github.com/XRPLF/xrpld/\1/\2\3)", text)
     # Convert remaining bare PR/issue references (#1234) to full GitHub links
-    text = re.sub(r"(?<!\[)#(\d+)(?!\])", r"[#\1](https://github.com/XRPLF/rippled/pull/\1)", text)
+    text = re.sub(r"(?<!\[)#(\d+)(?!\])", r"[#\1](https://github.com/XRPLF/xrpld/pull/\1)", text)
     # Collapse multiple blank lines into one
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
@@ -460,7 +460,7 @@ def compute_sha256(url):
 def format_commit_entry(sha, title, body="", files=None):
     """Format an entry linked to a commit (no PR/Issue found)."""
     short_sha = sha[:7]
-    url = f"https://github.com/XRPLF/rippled/commit/{sha}"
+    url = f"https://github.com/XRPLF/xrpld/commit/{sha}"
     parts = [
         f"- **{title.strip()}**",
         f"  - Link: [{short_sha}]({url})",
@@ -476,7 +476,7 @@ def format_commit_entry(sha, title, body="", files=None):
 
 def format_uncategorized_entry(pr_number, title, labels, body, files=None, link_type="pull"):
     """Format an uncategorized entry with full context for AI sorting."""
-    url = f"https://github.com/XRPLF/rippled/{link_type}/{pr_number}"
+    url = f"https://github.com/XRPLF/xrpld/{link_type}/{pr_number}"
     parts = [
         f"- **{title.strip()}**",
         f"  - Link: [#{pr_number}]({url})",
@@ -530,7 +530,7 @@ On supported platforms, see the [instructions on installing or updating `xrpld`]
 | [RPM for Red Hat / CentOS (x86-64)]({rpm_url}) | `{rpm_sha}` |
 | [DEB for Ubuntu / Debian (x86-64)]({deb_url}) | `{deb_sha}` |
 
-For other platforms, please [build from source](https://github.com/XRPLF/rippled/blob/{to_ref}/BUILD.md). The most recent commit in the git log should be the change setting the version:
+For other platforms, please [build from source](https://github.com/XRPLF/xrpld/blob/{to_ref}/BUILD.md). The most recent commit in the git log should be the change setting the version:
 
 ```text
 {version_commit}
@@ -586,7 +586,7 @@ We welcome reviews of the `xrpld` code and urge researchers to responsibly discl
 For more information, see:
 
 - [Ripple's Bug Bounty Program](https://ripple.com/legal/bug-bounty/)
-- [`xrpld` Security Policy](https://github.com/XRPLF/rippled/blob/{to_ref}/SECURITY.md)
+- [`xrpld` Security Policy](https://github.com/XRPLF/xrpld/blob/{to_ref}/SECURITY.md)
 """)
 
     # Unsorted entries with full context (after all published sections)

@@ -487,7 +487,7 @@ The response follows the [standard format][], with a successful result containin
 | `trusted_validator_keys` | Array  | Array of master public keys of all currently trusted validators. |
 | `validation_quorum`      | Number | Minimum number of trusted validations required to validate a ledger version. Some circumstances may cause the server to require more validations. |
 | `validator_list.expiration` | String | The human readable time when the current validator list expires. There are two special cases: the string `unknown` if the server has not yet loaded a published validator list, or the string `never` if the server uses a static validator list. |
-| `validator_list.validator_list_threshold` | Number | The threshold number of UNL publisher lists a validator must be one for the server to use it. {% badge href="https://github.com/XRPLF/rippled/releases/tag/2.4.0" %}New in: rippled 2.4.0{% /badge %} |
+| `validator_list.validator_list_threshold` | Number | The threshold number of UNL publisher lists a validator must be one for the server to use it. {% badge href="https://github.com/XRPLF/xrpld/releases/tag/2.4.0" %}New in: rippled 2.4.0{% /badge %} |
 
 Each member of the `publisher_lists` array is a **Publisher List** object with the following fields:
 

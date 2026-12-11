@@ -88,7 +88,7 @@ xrpld tx C53ECF838647FA5A4C780377025FEC7999AB4182590510CA461444B207AB74A9 false
 
 | フィールド    | 型     | 必須?  | 説明 |
 | :------------ | :----- | :----- | --- |
-| `ctid`        | 文字列 | いいえ | 検索するトランザクションの[コンパクトトランザクション識別子](../../api-conventions/ctid.md)。大文字の16進数のみを使用する必要があります。 {% badge href="https://github.com/XRPLF/rippled/releases/tag/1.12.0" %}新規: rippled 1.12.0{% /badge %} _(Clio v2.0以前では対応していません)_ |
+| `ctid`        | 文字列 | いいえ | 検索するトランザクションの[コンパクトトランザクション識別子](../../api-conventions/ctid.md)。大文字の16進数のみを使用する必要があります。 {% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.12.0" %}新規: rippled 1.12.0{% /badge %} _(Clio v2.0以前では対応していません)_ |
 | `transaction` | 文字列 | いいえ | 検索するトランザクションの16進数の256ビットハッシュ |
 | `binary`      | 真偽値 | いいえ | `true` の場合、トランザクションデータとメタデータを16進数文字列へのバイナリ[シリアライズ](../../../protocol/binary-format.md)として返します。`false` の場合、トランザクションデータとメタデータを JSON で返します。デフォルトは `false` 。 |
 | `min_ledger`  | 数値   | いいえ | `max_ledger`と一緒に使うことで、このレジャーを起点として最大1000件までの[レジャーインデックス][]の範囲を指定することができます(自身を含む)。サーバーが[トランザクションを見つけられない](#not-foundレスポンス)場合、この範囲内のいずれのレジャーにも存在しないことになります。 |
@@ -126,7 +126,7 @@ xrpld tx C53ECF838647FA5A4C780377025FEC7999AB4182590510CA461444B207AB74A9 false
 
 | `Field`        | 型                  | 説明 |
 | :------------- | :------------------ | ---- |
-| `ctid`         | 文字列              | 検索するトランザクションの[コンパクトトランザクション識別子](../../api-conventions/ctid.md)。大文字の16進数のみを使用する必要があります。 {% badge href="https://github.com/XRPLF/rippled/releases/tag/1.12.0" %}新規: rippled 1.12.0{% /badge %} _(Clio v2.0以前では対応していません)_ |
+| `ctid`         | 文字列              | 検索するトランザクションの[コンパクトトランザクション識別子](../../api-conventions/ctid.md)。大文字の16進数のみを使用する必要があります。 {% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.12.0" %}新規: rippled 1.12.0{% /badge %} _(Clio v2.0以前では対応していません)_ |
 | `date`         | 数値                | トランザクションが適用されたレジャーの[閉鎖時間](../../../../concepts/ledgers/ledger-close-times.md)。[Ripple Epoch][]からの秒数で表されます。 |
 | `hash`         | 文字列              | トランザクションの一意の[識別ハッシュ][] |
 | `inLedger`     | 数値                | _(非推奨)_ `ledger_index`の別名。 |
@@ -145,7 +145,7 @@ xrpld tx C53ECF838647FA5A4C780377025FEC7999AB4182590510CA461444B207AB74A9 false
 
 | `Field`        | 型                                       | 説明 |
 | :------------- | :--------------------------------------- | --- |
-| `ctid`         | 文字列                                   | 検索するトランザクションの[コンパクトトランザクション識別子](../../api-conventions/ctid.md)。大文字の16進数のみを使用する必要があります。 {% badge href="https://github.com/XRPLF/rippled/releases/tag/1.12.0" %}新規: rippled 1.12.0{% /badge %} _(Clio v2.0以前では対応していません)_ |
+| `ctid`         | 文字列                                   | 検索するトランザクションの[コンパクトトランザクション識別子](../../api-conventions/ctid.md)。大文字の16進数のみを使用する必要があります。 {% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.12.0" %}新規: rippled 1.12.0{% /badge %} _(Clio v2.0以前では対応していません)_ |
 | `date`         | 数値                                     | トランザクションが適用されたレジャーの[閉鎖時間](../../../../concepts/ledgers/ledger-close-times.md)。[Ripple Epoch][]からの秒数で表されます。 |
 | `hash`         | 文字列                                   | トランザクションの一意の[識別ハッシュ][] |
 | `inLedger`     | 数値                                     | _(非推奨)_ `ledger_index`の別名。 |

@@ -92,7 +92,7 @@ export default function Resources() {
               "Dive into the open-source codebase and track new developments."
             ),
             buttonLabel: translate("GitHub"),
-            href: "https://github.com/XRPLF/rippled",
+            href: "https://github.com/XRPLF/xrpld",
           },
           {
             image: require("../static/img/bds-2026/community-feature-media-2.jpg"),

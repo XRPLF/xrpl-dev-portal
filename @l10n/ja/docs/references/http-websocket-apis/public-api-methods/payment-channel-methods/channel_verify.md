@@ -58,7 +58,7 @@ xrpld channel_verify aB44YfzW24VDEJQ2UuLPV2PvqcPCSoLnL7y5M1EzhdW4LnK5xMS3 5DB01B
 |-------|------|-------------|
 | `amount` | 文字列 | 指定された`signature`で承認するXRPの額（[XRPのdrop数][]）。 |
 | `channel_id` | 文字列 | XRPを供給するChannelのChannel ID。これは64文字の16進文字列です。 |
-| `public_key` | 文字列 | Channelの公開鍵と、署名の作成に使用されたキーペア（16進数またはXRP Ledgerの[base58][]形式）。{% badge href="https://github.com/XRPLF/rippled/releases/tag/0.90.0" %}更新: rippled 0.90.0{% /badge %} |
+| `public_key` | 文字列 | Channelの公開鍵と、署名の作成に使用されたキーペア（16進数またはXRP Ledgerの[base58][]形式）。{% badge href="https://github.com/XRPLF/xrpld/releases/tag/0.90.0" %}更新: rippled 0.90.0{% /badge %} |
 | `signature` | 文字列 | 検証する署名（16進数）。 |
 
 ## レスポンスのフォーマット
