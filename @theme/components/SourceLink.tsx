@@ -6,7 +6,7 @@
 import type { Node } from '@markdoc/markdoc'
 import { Link } from '@redocly/theme/components/Link/Link'
 
-const XRPLD_REPO = 'https://github.com/XRPLF/rippled'
+const XRPLD_REPO = 'https://github.com/XRPLF/xrpld'
 
 function buildSourceHref(path: string, release: string): string {
   const treeblob = path.indexOf('.') >= 0 ? 'blob' : 'tree'
