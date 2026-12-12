@@ -16,7 +16,7 @@ The peer protocol is the main mode of communication between servers in the XRP L
 - Requesting ledger data from historical ledgers, or providing that data.
 - Proposing a set of transactions for consensus, or sharing the calculated outcome of applying a consensus transaction set.
 
-To set up a peer-to-peer connection, one server connects to another using HTTPS and requests an [HTTP upgrade](https://tools.ietf.org/html/rfc7230#section-6.7) to switch to the `XRPL/2.0` protocol (formerly `RTXP/1.2`). For more information, see the source code's {% source-link name="Overlay Network" path="src/xrpld/overlay/README.md#handshake" /%} article.
+To set up a peer-to-peer connection, one server connects to another using HTTPS and requests an [HTTP upgrade](https://tools.ietf.org/html/rfc7230#section-6.7) to switch to the peer protocol (formerly called `RTXP`). `xrpld` supports peer protocol versions `XRPL/2.2` and `XRPL/2.3`, and uses the newest version that both servers support. {% badge href="https://xrpl.org/blog/2026/xrpld-3.4.0" %}Updated in: xrpld 3.4.0{% /badge %} For more information, see the source code's {% source-link name="Overlay Network" path="src/xrpld/overlay/README.md#handshake" /%} article.
 
 ## Peer Discovery
 

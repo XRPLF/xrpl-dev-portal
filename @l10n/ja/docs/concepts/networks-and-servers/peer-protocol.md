@@ -9,7 +9,7 @@ labels:
 ---
 # ピアプロトコル
 
-XRP Ledgerのサーバは、XRP Ledgerピアプロトコル（RTXP）を使用して相互に通信します。
+XRP Ledgerのサーバは、XRP Ledgerピアプロトコルを使用して相互に通信します。
 
 ピアプロトコルは、XRP Ledgerのサーバ間のメイン通信モードです。XRP Ledgerの動作、進捗状況、接続に関するすべての情報がピアプロトコルを通じて伝達されます。ピアツーピア通信の例を以下に示します。
 
@@ -18,7 +18,7 @@ XRP Ledgerのサーバは、XRP Ledgerピアプロトコル（RTXP）を使用�
 - 履歴レジャーへのレジャーデータのリクエスト、またはレジャーデータの提供。
 - コンセンサスのための一連のトランザクションの提示、またはコンセンサストランザクションセットの適用に関する算出結果の共有。
 
-ピアツーピア接続を確立するには、サーバどうしをHTTPSで接続し、一方のサーバはRTXPへの切り替えのために[HTTPアップグレード](https://tools.ietf.org/html/rfc7230#section-6.7)をリクエストします。（詳細は、[`rippled`リポジトリ](https://github.com/XRPLF/rippled)の{% source-link name="Overlay Network" path="src/xrpld/overlay/README.md#handshake" /%}をご覧ください。）
+ピアツーピア接続を確立するには、サーバどうしをHTTPSで接続し、一方のサーバはピアプロトコル（旧称`RTXP`）への切り替えのために[HTTPアップグレード](https://tools.ietf.org/html/rfc7230#section-6.7)をリクエストします。`xrpld`はピアプロトコルのバージョン`XRPL/2.2`と`XRPL/2.3`をサポートしており、双方のサーバがサポートする最新のバージョンを使用します。{% badge href="https://xrpl.org/blog/2026/xrpld-3.4.0" %}更新: xrpld 3.4.0{% /badge %}（詳細は、[`rippled`リポジトリ](https://github.com/XRPLF/rippled)の{% source-link name="Overlay Network" path="src/xrpld/overlay/README.md#handshake" /%}をご覧ください。）
 
 ## ピアの検出
 
