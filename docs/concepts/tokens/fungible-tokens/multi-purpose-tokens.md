@@ -5,7 +5,6 @@ labels:
   - Tokens
   - MPTs
   - Multi-purpose Tokens
-status: not_enabled
 ---
 # Multi-Purpose Tokens (MPTs)
 
