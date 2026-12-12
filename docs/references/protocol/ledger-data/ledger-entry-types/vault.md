@@ -28,13 +28,10 @@ Additionally, to facilitate `Vault` object lookup, the object is tracked in the 
       "currency": "USD",
       "issuer": "rXJSJiZMxaLuH3kQBUV5DLipnYtrE6iVb"
   },
-  "AssetsAvailable": "0",
   "AssetsMaximum": "1000000",
-  "AssetsTotal": "0",
   "Data": "5661756C74206D65746164617461",
   "Flags": 0,
   "LEVersion": 1,
-  "LossUnrealized": "0",
   "Owner": "rNGHoQwNG753zyfDrib4qDvvswbrtmV8Es",
   "OwnerNode": "0",
   "RedemptionDate": 883008000,
@@ -55,12 +52,12 @@ In addition to the [common ledger entry fields](../../../protocol/ledger-data/co
 | :------------------ | :------------ | :---------------- | :-------- | -----------------|
 | `Account`           | String        | AccountID         | Yes       | The address of the vault's pseudo-account. |
 | `Asset`             | Object        | Issue             | Yes       | The asset of the vault. The vault supports XRP, trust line tokens, and MPTs. |
-| `AssetsTotal`       | String        | Number            | Yes       | The total value of the vault. Calculated as: `assets available + assets on loan`.<ul><li>_Cash-basis vaults_: Potential interest from scheduled, unpaid loans **doesn't** count toward the total. {% amendment-disclaimer name="LendingProtocolV1_1" mode="updated" /%}</li><li>_Instant interest recognition vaults_: Potential interest from scheduled, unpaid loans **does** count toward the total.</li></ul> |
-| `AssetsAvailable`   | String        | Number            | Yes       | The amount of assets available for loans and withdrawals. |
+| `AssetsTotal`       | String        | Number            | No        | The total value of the vault. Calculated as: `assets available + assets on loan`. If omitted, the value is `0`.<ul><li>_Cash-basis vaults_: Potential interest from scheduled, unpaid loans **doesn't** count toward the total. {% amendment-disclaimer name="LendingProtocolV1_1" mode="updated" /%}</li><li>_Instant interest recognition vaults_: Potential interest from scheduled, unpaid loans **does** count toward the total.</li></ul> |
+| `AssetsAvailable`   | String        | Number            | No        | The amount of assets available for loans and withdrawals. If omitted, the value is `0`. |
 | `AssetsMaximum`     | String        | Number            | No        | The maximum amount of assets that can be deposited into the vault. Set to `0` for no cap. |
 | `Data`              | String        | Blob              | No        | Arbitrary metadata, in hex format, about the vault. Limited to 256 bytes. See [Data Field Format](#data-field-format) for more information. |
 | `LEVersion`         | Number        | UInt8             | No        | Indicates what type of accounting the vault uses. `1` indicates the vault uses cash-basis accounting. If this field is omitted, the vault uses instant interest recognition accounting. {% amendment-disclaimer name="LendingProtocolV1_1" /%} |
-| `LossUnrealized`    | String        | Number            | Yes       | The potential loss amount that is not yet realized, expressed as the vault's asset. Only a protocol connected to the vault can modify this attribute.<ul><li>_Cash-basis vaults_: Unrealized losses from interest **aren't** included in this value. {% amendment-disclaimer name="LendingProtocolV1_1" mode="updated" /%}</li><li>_Instant interest recognition vaults_: Unrealized losses from interest **are** included in this value.</li></ul> |
+| `LossUnrealized`    | String        | Number            | No        | The potential loss amount that is not yet realized, expressed as the vault's asset. Only a protocol connected to the vault can modify this attribute. If omitted, the value is `0`.<ul><li>_Cash-basis vaults_: Unrealized losses from interest **aren't** included in this value. {% amendment-disclaimer name="LendingProtocolV1_1" mode="updated" /%}</li><li>_Instant interest recognition vaults_: Unrealized losses from interest **are** included in this value.</li></ul> |
 | `OwnerNode`         | String        | UInt64            | Yes       | Identifies the page where this item is referenced in the owner's directory. |
 | `Owner`             | String        | AccountID         | Yes       | The account address of the Vault Owner. |
 | `PreviousTxnID`     | String        | Hash256           | Yes       | Identifies the transaction ID that most recently modified this object. |

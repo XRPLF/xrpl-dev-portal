@@ -70,7 +70,7 @@ In addition to the [common fields](../common-fields.md), {% code-page-name /%} e
 | `LPTokenBalance` | [Currency Amount][] | Amount            | Yes       | The total outstanding balance of liquidity provider tokens from this AMM instance. The holders of these tokens can vote on the AMM's trading fee in proportion to their holdings, or redeem the tokens for a share of the AMM's assets which grows with the trading fees collected. |
 | `PreviousTxnID`  | String - [Hash][]   | UInt256           | No        | The identifying hash of the transaction that most recently modified this entry. {% amendment-disclaimer name="fixPreviousTxnID" /%} |
 | `PreviousTxnLgrSeq` | Number           | UInt32            | No        | The [index of the ledger][Ledger Index] that contains the transaction that most recently modified this entry. {% amendment-disclaimer name="fixPreviousTxnID" /%} |
-| `TradingFee`     | Number              | UInt16            | Yes       | The percentage fee to be charged for trades against this AMM instance, in units of 1/100,000. The maximum value is 1000, for a 1% fee. |
+| `TradingFee`     | Number              | UInt16            | No        | The percentage fee to be charged for trades against this AMM instance, in units of 1/100,000. The maximum value is 1000, for a 1% fee. If omitted, the value is `0`. |
 | `VoteSlots`      | Array               | Array             | No        | A list of vote objects, representing votes on the pool's trading fee. |
 
 
@@ -93,7 +93,7 @@ The `VoteSlots` field contains an array of `VoteEntry` objects with the followin
 | Field            | JSON Type           | [Internal Type][] | Required? | Description  |
 |:-----------------|:--------------------|:------------------|:----------|--------------|
 | `Account`        | String - Address    | AccountID         | Yes       | The account that cast the vote. |
-| `TradingFee`     | Number              | UInt16            | Yes       | The proposed trading fee, in units of 1/100,000; a value of 1 is equivalent to 0.001%. The maximum value is 1000, indicating a 1% fee. |
+| `TradingFee`     | Number              | UInt16            | No        | The proposed trading fee, in units of 1/100,000; a value of 1 is equivalent to 0.001%. The maximum value is 1000, indicating a 1% fee. If omitted, the value is `0`. |
 | `VoteWeight`     | Number              | UInt32            | Yes       | The weight of the vote, in units of 1/100,000. For example, a value of 1234 means this vote counts as 1.234% of the weighted total vote. The weight is determined by the percentage of this AMM's LP Tokens the account owns. The maximum value is 100000. |
 
 
