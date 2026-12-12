@@ -2566,3 +2566,69 @@ html.dark .bds-lang-dropdown {
     transform: translateY(0);
   }
 }
+
+// Top-level "MCP Server" copy-endpoint button (desktop; mobile reuses the accordion header styles)
+.bds-navbar__item.bds-navbar__copy-endpoint {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+
+  // Hover only on devices with a real pointer, so a tap doesn't leave the tooltip stuck open
+  @media (hover: hover) {
+    &:hover:not(.bds-navbar__copy-endpoint--hover-dismissed) .bds-navbar__copy-tooltip {
+      display: block;
+    }
+  }
+
+  &:focus-visible:not(.bds-navbar__copy-endpoint--focus-dismissed) .bds-navbar__copy-tooltip {
+    display: block;
+  }
+}
+
+// Instant hover/focus tooltip (native `title` has a browser-controlled delay); desktop only
+.bds-navbar__copy-tooltip {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 260px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background-color: $black;
+  color: $white;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+  z-index: 1;
+}
+
+html.dark .bds-navbar__copy-tooltip {
+  background-color: $white;
+  color: $black;
+}
+
+// Overlay the alternate label (invisible) so the button keeps the wider label's width
+.bds-navbar__copy-label {
+  display: inline-grid;
+
+  > span,
+  &::after {
+    grid-area: 1 / 1;
+  }
+
+  &::after {
+    content: attr(data-reserve);
+    visibility: hidden;
+  }
+}
+
+.bds-navbar__copy-icon {
+  flex-shrink: 0;
+}
