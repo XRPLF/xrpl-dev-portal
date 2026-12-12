@@ -92,7 +92,7 @@ On supported platforms, see the [instructions on installing or updating `rippled
 | [RPM for Red Hat / CentOS (x86-64)](https://repos.ripple.com/repos/rippled-rpm/stable/rippled-3.1.1-1.el9.x86_64.rpm) | `c6d028db1e2a4da898df68e5a92a893bebf1d167a0539d15ae27435f2155ccb2` |
 | [DEB for Ubuntu / Debian (x86-64)](https://repos.ripple.com/repos/rippled-deb/pool/stable/rippled_3.1.1-1_amd64.deb) | `cc30c33012bd83ed793b38738870cf931a96ae106fde60b71685c766da1d22e3` |
 
-For other platforms, please [build from source](https://github.com/XRPLF/rippled/blob/release-3.1/BUILD.md). The most recent commit in the git log should be the change setting the version:
+For other platforms, please [build from source](https://github.com/XRPLF/xrpld/blob/release-3.1/BUILD.md). The most recent commit in the git log should be the change setting the version:
 
 ```text
 commit c5988233d05bedddac28866ed37607f4869855f9
@@ -117,12 +117,12 @@ systemctl restart rippled.service
 
 ### Amendments
 
-- **Batch** - A bug was discovered in `Batch`, and the amendment was disabled. The fix for this feature will be included in a future release as `BatchV1_1`. ([#6402](https://github.com/XRPLF/rippled/pull/6402))
-- **fixBatchInnerSigs** - A bug was discovered in `Batch`, so this amendment was also disabled. This fix will be included in a future release as part of `BatchV1_1`. ([#6402](https://github.com/XRPLF/rippled/pull/6402))
+- **Batch** - A bug was discovered in `Batch`, and the amendment was disabled. The fix for this feature will be included in a future release as `BatchV1_1`. ([#6402](https://github.com/XRPLF/xrpld/pull/6402))
+- **fixBatchInnerSigs** - A bug was discovered in `Batch`, so this amendment was also disabled. This fix will be included in a future release as part of `BatchV1_1`. ([#6402](https://github.com/XRPLF/xrpld/pull/6402))
 
 ### CI/Build
 
-- CI: Update `prepare-runner` action to fix macOS build environment. ([#6402](https://github.com/XRPLF/rippled/pull/6402))
+- CI: Update `prepare-runner` action to fix macOS build environment. ([#6402](https://github.com/XRPLF/xrpld/pull/6402))
 
 
 ## Credits
@@ -143,4 +143,4 @@ We welcome reviews of the `rippled` code and urge researchers to responsibly dis
 For more information, see:
 
 - [Ripple's Bug Bounty Program](https://ripple.com/legal/bug-bounty/)
-- [rippled Security Policy](https://github.com/XRPLF/rippled/blob/develop/SECURITY.md)
+- [rippled Security Policy](https://github.com/XRPLF/xrpld/blob/develop/SECURITY.md)

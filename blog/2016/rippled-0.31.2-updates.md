@@ -24,7 +24,7 @@ The `rippled` team is proud to announce a bundle of related news items:
 We recommend all users, especially validators, upgrade as soon as possible:
 
 * For Red Hat Enterprise Linux 7 or CentOS, you can [update to the new version using `yum`](/docs/infrastructure/installation/update-rippled-automatically-on-linux).
-* For other platforms, please [compile the new version from source](https://github.com/XRPLF/rippled/tree/0.31.2/Builds).
+* For other platforms, please [compile the new version from source](https://github.com/XRPLF/xrpld/tree/0.31.2/Builds).
 * For more information, see the `rippled` [0.31.2 release notes](https://github.com/ripple/rippled/releases/tag/0.31.2) and [0.31.0 release notes](https://github.com/ripple/rippled/releases/tag/0.31.0) on GitHub.
 
 ## Amendments System ##

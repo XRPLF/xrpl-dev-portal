@@ -38,7 +38,7 @@ The md5sum for the rpm is: 27d0d142f29bcde7d240d91d44b5d7dc
 
 The md5sum for the source rpm is: b3b5ab6897f3c08b492f383ef7763c21
 
-For other platforms, please [compile version 0.40.0 from source](https://github.com/XRPLF/rippled/tree/0.40.0/Builds).
+For other platforms, please [compile version 0.40.0 from source](https://github.com/XRPLF/xrpld/tree/0.40.0/Builds).
 
 The first log entry should be the change setting the version:
 
@@ -67,7 +67,7 @@ Other resources:
 
 The `rippled` 0.40.0 release includes Suspended Payments, a new transaction type on the Ripple network that functions similar to an escrow service, which permits users to lock XRP until a cryptographic condition is met or it expires. Ripple expects Suspended Payments to be enabled via an [Amendment named “SusPay”](/resources/known-amendments.md#suspay) on Tuesday, 2017-01-17.
 
-You can [update to the new version](/docs/infrastructure/installation/update-rippled-automatically-on-linux) on Red Hat Enterprise Linux 7 or CentOS 7 using yum. For other platforms, please [compile the new version from source](https://github.com/XRPLF/rippled/blob/master/BUILD.md).
+You can [update to the new version](/docs/infrastructure/installation/update-rippled-automatically-on-linux) on Red Hat Enterprise Linux 7 or CentOS 7 using yum. For other platforms, please [compile the new version from source](https://github.com/XRPLF/xrpld/blob/master/BUILD.md).
 
 **New and Updated Features**
 

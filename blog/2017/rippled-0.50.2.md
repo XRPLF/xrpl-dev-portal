@@ -27,7 +27,7 @@ The md5sum for the rpm is: 05cf675685158aabfc3ff6af7b1549d8
 
 The md5sum for the source rpm is: 0a8c93d67e1c27726ee57693177e7745
 
-For other platforms, please [compile version 0.50.2 from source](https://github.com/XRPLF/rippled/tree/0.50.2/Builds).
+For other platforms, please [compile version 0.50.2 from source](https://github.com/XRPLF/xrpld/tree/0.50.2/Builds).
 
 The first log entry should be the change setting the version:
 

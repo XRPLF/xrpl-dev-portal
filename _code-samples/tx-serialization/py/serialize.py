@@ -495,7 +495,7 @@ def serialize_tx(tx, for_signing=False):
     }
     """
     # Special case: DeliverMax is an API alias for Amount. De-alias it here.
-    # See also: https://github.com/XRPLF/rippled/issues/5506
+    # See also: https://github.com/XRPLF/xrpld/issues/5506
     if "DeliverMax" in tx.keys():
         tx["Amount"] = tx["DeliverMax"]
         del tx["DeliverMax"]

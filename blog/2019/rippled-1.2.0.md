@@ -46,7 +46,7 @@ On supported platforms, see the [instructions on updating `rippled`](/docs/infra
 
 - The SHA-256 for the source RPM is: `1927e5411619cc66170730342f1a7c38f6eafae8c4246d68e24cc0ad4fd62b9e`
 
-For other platforms, please [compile version 1.2.0 from source](https://github.com/XRPLF/rippled/tree/1.2.0/Builds).
+For other platforms, please [compile version 1.2.0 from source](https://github.com/XRPLF/xrpld/tree/1.2.0/Builds).
 
 The first log entry should be the change setting the version:
 

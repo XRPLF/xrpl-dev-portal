@@ -34,7 +34,7 @@ On supported platforms, see the [instructions on installing or updating `rippled
 | [RPM for Red Hat / CentOS (x86-64)](https://repos.ripple.com/repos/rippled-rpm/stable/rippled-2.2.1-1.el7.x86_64.rpm) | `32312c90ac4c685f11b168c5b9ec75aee8f4b2d7bef5dc11b42232679d0cd1f4` |
 | [DEB for Ubuntu / Debian (x86-64)](https://repos.ripple.com/repos/rippled-deb/pool/stable/rippled_2.2.1-1_amd64.deb) | `f696e6898ad64e73d75bb9a1f50fb325b9675b168ffaeeacfce53fbd9e35bbee` |
 
-For other platforms, please [build from source](https://github.com/XRPLF/rippled/blob/master/BUILD.md). The most recent commit in the git log should be the change setting the version:
+For other platforms, please [build from source](https://github.com/XRPLF/xrpld/blob/master/BUILD.md). The most recent commit in the git log should be the change setting the version:
 
 ```text
 commit e6ef0fc26cb8d4db25075eaa1fe21fcc7f984751
@@ -53,15 +53,15 @@ Date:   Mon Jul 22 18:08:16 2024 -0400
 
 ### Bug fixes
 
-- Improve error handling in some RPC commands. [#5078](https://github.com/XRPLF/rippled/pull/5078)
-- Use error codes throughout fast Base58 implementation. [#5078](https://github.com/XRPLF/rippled/pull/5078)
+- Improve error handling in some RPC commands. [#5078](https://github.com/XRPLF/xrpld/pull/5078)
+- Use error codes throughout fast Base58 implementation. [#5078](https://github.com/XRPLF/xrpld/pull/5078)
 
 
 ## Contact and More Information
 
 [Sign Up for Future Release Announcements](https://groups.google.com/g/ripple-server)
 
-The public source code repository for `rippled` is hosted on GitHub at <https://github.com/XRPLF/rippled>.
+The public source code repository for `rippled` is hosted on GitHub at <https://github.com/XRPLF/xrpld>.
 
 We welcome all contributions and invite everyone to join the community of XRP Ledger developers to help build the Internet of Value. 
 

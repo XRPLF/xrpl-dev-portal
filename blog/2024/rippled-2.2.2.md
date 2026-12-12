@@ -34,7 +34,7 @@ On supported platforms, see the [instructions on installing or updating `rippled
 | [RPM for Red Hat / CentOS (x86-64)](https://repos.ripple.com/repos/rippled-rpm/stable/rippled-2.2.2-1.el7.x86_64.rpm) | `d17d2dfc52a776015ba71a93bdd70cca5d57e51ba2c27ab0bb01afe6b645d3f0` |
 | [DEB for Ubuntu / Debian (x86-64)](https://repos.ripple.com/repos/rippled-deb/pool/stable/rippled_2.2.2-1_amd64.deb) | `9e0734966089d9cfde40d1a3551ae1e219faaadfe9fdc69eb900c6cb5024d658` |
 
-For other platforms, please [build from source](https://github.com/XRPLF/rippled/blob/master/BUILD.md). The most recent commit in the git log should be the change setting the version:
+For other platforms, please [build from source](https://github.com/XRPLF/xrpld/blob/master/BUILD.md). The most recent commit in the git log should be the change setting the version:
 
 ```text
 commit 85214bdf811e1ff11a02977211fe59b07619b856
@@ -53,9 +53,9 @@ Date:   Fri Aug 23 17:19:52 2024 -0400
 
 ### Bug fixes
 
-- Allow only 1 job queue slot for acquiring inbound ledger ([7741483](https://github.com/XRPLF/rippled/commit/774148389467781aca7c01bac90af2fba870570c))
-- Allow only 1 job queue slot for each validation ledger check ([fbbea9e](https://github.com/XRPLF/rippled/commit/fbbea9e6e25795a8a6bd1bf64b780771933a9579))
+- Allow only 1 job queue slot for acquiring inbound ledger ([7741483](https://github.com/XRPLF/xrpld/commit/774148389467781aca7c01bac90af2fba870570c))
+- Allow only 1 job queue slot for each validation ledger check ([fbbea9e](https://github.com/XRPLF/xrpld/commit/fbbea9e6e25795a8a6bd1bf64b780771933a9579))
 
 ### Other Improvements
 
--  Track latencies of certain code blocks, and log if they take too long ([00ed7c9](https://github.com/XRPLF/rippled/commit/00ed7c942436f02644a13169002b5123f4e2a116))
+-  Track latencies of certain code blocks, and log if they take too long ([00ed7c9](https://github.com/XRPLF/xrpld/commit/00ed7c942436f02644a13169002b5123f4e2a116))

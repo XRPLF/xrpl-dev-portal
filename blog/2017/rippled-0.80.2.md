@@ -31,7 +31,7 @@ The SHA-256 for the RPM is: `a0f431a55a241770d7496b240e4d2c638f2cadd4126ee621c5e
 
 The SHA-256 for the source RPM is: `d25bda2c384c67e48fe6c29250c07039d33c6ed5d280ad19fc246469213fe251`
 
-For other platforms, please [compile version 0.80.2 from source](https://github.com/XRPLF/rippled/tree/0.80.2/Builds).
+For other platforms, please [compile version 0.80.2 from source](https://github.com/XRPLF/xrpld/tree/0.80.2/Builds).
 
 The first log entry should be the change setting the version:
 

@@ -5,7 +5,7 @@ labels:
   - Multi-purpose Tokens, MPTs, Tokens
 ---
 # MPToken
-[[Source]](https://github.com/XRPLF/rippled/blob/release/3.3.x/include/xrpl/protocol/detail/ledger_entries.macro#L414-L431 "Source")
+[[Source]](https://github.com/XRPLF/xrpld/blob/release/3.3.x/include/xrpl/protocol/detail/ledger_entries.macro#L414-L431 "Source")
 
 An `MPToken` entry tracks [MPTs](../../../../concepts/tokens/fungible-tokens/multi-purpose-tokens.md) held by an account that is not the token issuer. You can create or delete an empty `MPToken` entry by sending an [MPTokenAuthorize transaction][]. You can send and receive MPTs using a [Payment transaction][].
 

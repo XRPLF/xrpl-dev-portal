@@ -26,7 +26,7 @@ If you operate a `rippled` server but don’t upgrade to version 0.32.1 by Wedne
 
 For instruction on updating `rippled` on supported platforms, see: </docs/infrastructure/installation/update-rippled-automatically-on-linux>
 
-For other platforms, please [compile version 0.32.1 from source](https://github.com/XRPLF/rippled/tree/0.32.1/Builds).
+For other platforms, please [compile version 0.32.1 from source](https://github.com/XRPLF/xrpld/tree/0.32.1/Builds).
 
 ## Learn, Ask Questions, and Discuss
 

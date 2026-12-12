@@ -44,7 +44,7 @@ For instructions on updating the XRP Ledger server on supported platforms, see h
 
 - The SHA-256 for the source RPM is: `936844990e70615183681c41884ea96804ee4130d6f9ec32242fb3a16120824f`
 
-For other platforms, please [compile version 1.1.0 from source](https://github.com/XRPLF/rippled/tree/1.1.0/Builds).
+For other platforms, please [compile version 1.1.0 from source](https://github.com/XRPLF/xrpld/tree/1.1.0/Builds).
 
 The first log entry should be the change setting the version:
 

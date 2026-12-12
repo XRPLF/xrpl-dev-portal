@@ -44,7 +44,7 @@ The md5sum for the rpm is: 82eb29f7e464e44eb24e3c891a021041
 
 The md5sum for the source rpm is: 7bf25c86f018daf82c5d5f8ab621153a
 
-For other platforms, please [compile version 0.50.0 from source](https://github.com/XRPLF/rippled/tree/0.50.0/Builds).
+For other platforms, please [compile version 0.50.0 from source](https://github.com/XRPLF/xrpld/tree/0.50.0/Builds).
 
 The first log entry should be the change setting the version:
 
@@ -73,7 +73,7 @@ Other resources:
 
 The `rippled` 0.50.0 release includes **TickSize**, which allows gateways to set a "tick size" for assets they issue to to help promote faster price discovery and deeper liquidity, as well as reduce transaction spam and ledger churn on RCL. Ripple expects TickSize to be enabled via an Amendment called **TickSize** on Tuesday, 2017-02-21. This feature underlines Ripple’s continued support to improving RCL and making it even better suited for settlement of global payments.
 
-You can [update to the new version](/docs/infrastructure/installation/update-rippled-automatically-on-linux) on Red Hat Enterprise Linux 7 or CentOS 7 using yum. For other platforms, please [compile the new version from source](https://github.com/XRPLF/rippled/blob/master/BUILD.md).
+You can [update to the new version](/docs/infrastructure/installation/update-rippled-automatically-on-linux) on Red Hat Enterprise Linux 7 or CentOS 7 using yum. For other platforms, please [compile the new version from source](https://github.com/XRPLF/xrpld/blob/master/BUILD.md).
 
 **New and Updated Features**
 

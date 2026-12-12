@@ -30,7 +30,7 @@ If you operate a `rippled` server but don’t upgrade to version 0.33.0 or later
 
 For instructions on updating `rippled` on supported platforms, see [Updating `rippled` on supported platforms](/docs/infrastructure/installation/update-rippled-automatically-on-linux).
 
-For other platforms, please [compile version 0.33.0 from source](https://github.com/XRPLF/rippled/tree/0.33.0/Builds).
+For other platforms, please [compile version 0.33.0 from source](https://github.com/XRPLF/xrpld/tree/0.33.0/Builds).
 
 ## Learn, ask questions, and discuss
 Related documentation is available in the Ripple Developer Portal, including detailed example API calls and web tools for API testing.

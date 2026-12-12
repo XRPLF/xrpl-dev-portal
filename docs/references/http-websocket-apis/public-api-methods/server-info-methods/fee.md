@@ -9,7 +9,7 @@ labels:
 
 The `fee` command reports the current state of the open-ledger requirements for the [transaction cost](../../../../concepts/transactions/transaction-cost.md). This requires the [FeeEscalation amendment][] to be enabled.
 
-This is a public command available to unprivileged users. {% badge href="https://github.com/XRPLF/rippled/releases/tag/0.32.0" %}Updated in: rippled 0.32.0{% /badge %}
+This is a public command available to unprivileged users. {% badge href="https://github.com/XRPLF/xrpld/releases/tag/0.32.0" %}Updated in: rippled 0.32.0{% /badge %}
 
 ## Request Format
 An example of the request format:

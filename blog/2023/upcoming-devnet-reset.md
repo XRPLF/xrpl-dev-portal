@@ -19,7 +19,7 @@ We are resetting Devnet due to incompatibility with a previous in-development ve
 
 Ripple runs [several altnets](https://xrpl.org/parallel-networks.html) for various purposes, including Testnet, Devnet, AMM-Devnet. Unlike Mainnet, these chains are centralized with validators run by a single entity so that they can be reset as needed. Each network has its own upgrade cadence and can have different [amendments to the protocol](https://xrpl.org/amendments.html) enabled. Devnet is a test network that runs pre-release versions of the code with new amendments enabled so that various parties can experiment with new features.
 
-Ripple proposed Automated Market Makers as [XLS-30d](https://github.com/XRPLF/XRPL-Standards/discussions/78), and implemented this feature as the AMM amendment, which was merged to the reference server implementation as part of [version **1.12.0-b2**](https://github.com/XRPLF/rippled/tree/1.12.0-b2).
+Ripple proposed Automated Market Makers as [XLS-30d](https://github.com/XRPLF/XRPL-Standards/discussions/78), and implemented this feature as the AMM amendment, which was merged to the reference server implementation as part of [version **1.12.0-b2**](https://github.com/XRPLF/xrpld/tree/1.12.0-b2).
 
 
 ## Changes Leading to This Reset

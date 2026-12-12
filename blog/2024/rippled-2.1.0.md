@@ -34,7 +34,7 @@ On supported platforms, see the [instructions on installing or updating `rippled
 | [DEB for Ubuntu / Debian (x86-64)](https://repos.ripple.com/repos/rippled-deb/pool/stable/rippled_2.1.0-1_amd64.deb) | `42ff780d692b82744c37320a138750a108f1915aad7d7e4c23f64fa4e5059889` |
 | [Portable Builds (Linux x86-64)](https://github.com/XRPLF/rippled-portable-builds) | (Use signature verification) |
 
-For other platforms, please [build from source](https://github.com/XRPLF/rippled/blob/master/BUILD.md). The most recent commit in the git log should be the change setting the version:
+For other platforms, please [build from source](https://github.com/XRPLF/xrpld/blob/master/BUILD.md). The most recent commit in the git log should be the change setting the version:
 
 ```text
 commit d7d15a922a93593eecdaa77dbac177293344aebf
@@ -50,36 +50,36 @@ Date:   Fri Feb 16 16:42:08 2024 -0500
 ### Amendments
 (These are changes which may impact or be useful to end users. For example, you may be able to update your code/workflow to take advantage of these changes.)
 
-- **fixNFTokenReserve**: Adds a check to the `NFTokenAcceptOffer` transactor to see if the `OwnerCount` changed. If it did, it checks that the reserve requirement is met. [#4767](https://github.com/XRPLF/rippled/pull/4767)
+- **fixNFTokenReserve**: Adds a check to the `NFTokenAcceptOffer` transactor to see if the `OwnerCount` changed. If it did, it checks that the reserve requirement is met. [#4767](https://github.com/XRPLF/xrpld/pull/4767)
 
-- **fixInnerObjTemplate**: Adds an `STObject` constructor overload that includes an additional boolean argument to set the inner object template; currently, the inner object template isn't set upon object creation. In some circumstances, this causes a `tefEXCEPTION` error when trying to access the AMM `sfTradingFee` and `sfDiscountedFee` fields in the inner objects of `sfVoteEntry` and `sfAuctionSlot`. [#4906](https://github.com/XRPLF/rippled/pull/4906)
+- **fixInnerObjTemplate**: Adds an `STObject` constructor overload that includes an additional boolean argument to set the inner object template; currently, the inner object template isn't set upon object creation. In some circumstances, this causes a `tefEXCEPTION` error when trying to access the AMM `sfTradingFee` and `sfDiscountedFee` fields in the inner objects of `sfVoteEntry` and `sfAuctionSlot`. [#4906](https://github.com/XRPLF/xrpld/pull/4906)
 
 
 ### Bug Fixes and Performance Improvements
 (These are behind-the-scenes improvements, such as internal changes to the code, which are not expected to impact end users.)
 
-- Fixed a bug that prevented the gRPC port info from being specified in the `rippled` config file. [#4728](https://github.com/XRPLF/rippled/pull/4728)
+- Fixed a bug that prevented the gRPC port info from being specified in the `rippled` config file. [#4728](https://github.com/XRPLF/xrpld/pull/4728)
 
 
 ### Docs and Build System
 
-- Added unit tests to check that payees and payers aren't the same account. [#4860](https://github.com/XRPLF/rippled/pull/4860)
+- Added unit tests to check that payees and payers aren't the same account. [#4860](https://github.com/XRPLF/xrpld/pull/4860)
 
-- Removed a workaround that bypassed Windows CI unit test failures. [#4871](https://github.com/XRPLF/rippled/pull/4871)
+- Removed a workaround that bypassed Windows CI unit test failures. [#4871](https://github.com/XRPLF/xrpld/pull/4871)
 
-- Updated library names to be platform-agnostic in Conan recipes. [#4831](https://github.com/XRPLF/rippled/pull/4831)
+- Updated library names to be platform-agnostic in Conan recipes. [#4831](https://github.com/XRPLF/xrpld/pull/4831)
 
-- Added headers required in the Conan package to build xbridge witness servers. [#4885](https://github.com/XRPLF/rippled/pull/4885)
+- Added headers required in the Conan package to build xbridge witness servers. [#4885](https://github.com/XRPLF/xrpld/pull/4885)
 
-- Improved object lifetime management when creating a temporary `Rules` object, fixing a crash in Windows unit tests. [#4917](https://github.com/XRPLF/rippled/pull/4917)
+- Improved object lifetime management when creating a temporary `Rules` object, fixing a crash in Windows unit tests. [#4917](https://github.com/XRPLF/xrpld/pull/4917)
 
 
-[Full Commit Log](https://github.com/XRPLF/rippled/compare/2.0.1...2.1.0)
+[Full Commit Log](https://github.com/XRPLF/xrpld/compare/2.0.1...2.1.0)
 
 
 ### GitHub
 
-The public source code repository for `rippled` is hosted on GitHub at <https://github.com/XRPLF/rippled>.
+The public source code repository for `rippled` is hosted on GitHub at <https://github.com/XRPLF/xrpld>.
 
 We welcome all contributions and invite everyone to join the community of XRP Ledger developers to help build the Internet of Value.
 

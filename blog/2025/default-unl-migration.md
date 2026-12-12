@@ -86,7 +86,7 @@ This process is two steps:
     }
     ```
 
-    For more information and troubleshooting steps, see [Configuration Guidance for Using the new UNL (discussion on rippled GitHub)](https://github.com/XRPLF/rippled/discussions/5463).
+    For more information and troubleshooting steps, see [Configuration Guidance for Using the new UNL (discussion on rippled GitHub)](https://github.com/XRPLF/xrpld/discussions/5463).
 
 ## Impact of not updating the configuration
 
@@ -118,4 +118,4 @@ Updating the config with the new key and site should fix the problem.
 
 ## Next Steps
 
-For more information and troubleshooting steps, see [Configuration Guidance for Using the new UNL (discussion on rippled GitHub)](https://github.com/XRPLF/rippled/discussions/5463).
+For more information and troubleshooting steps, see [Configuration Guidance for Using the new UNL (discussion on rippled GitHub)](https://github.com/XRPLF/xrpld/discussions/5463).

@@ -6,7 +6,7 @@ labels:
   - 権限
 ---
 # Delegate
-[[ソース]](https://github.com/XRPLF/rippled/blob/a5d238e7d4fa6ef2b539b759d58744d0a1c33c0c/include/xrpl/protocol/detail/ledger_entries.macro#L465-L473 "Source")
+[[ソース]](https://github.com/XRPLF/xrpld/blob/a5d238e7d4fa6ef2b539b759d58744d0a1c33c0c/include/xrpl/protocol/detail/ledger_entries.macro#L465-L473 "Source")
 
 `Delegate`レジャーエントリは、あるアカウントが別のアカウントに委任した権限のセットを保存します。`Delegate`エントリは[DelegateSetトランザクション][]を送信して作成します。
 

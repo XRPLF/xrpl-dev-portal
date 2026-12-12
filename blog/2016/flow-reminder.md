@@ -29,7 +29,7 @@ If the Flow amendment is vetoed or does not pass, then your server will not beco
 
 For instructions on updating `rippled` on supported platforms, see [Updating `rippled` on supported platforms](/docs/infrastructure/installation/update-rippled-automatically-on-linux).
 
-For other platforms, please [compile version 0.33.0-hf1 from source](https://github.com/XRPLF/rippled/blob/0.33.0-hf1/Builds).
+For other platforms, please [compile version 0.33.0-hf1 from source](https://github.com/XRPLF/xrpld/blob/0.33.0-hf1/Builds).
 
 ## Learn, ask questions, and discuss
 

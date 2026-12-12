@@ -46,5 +46,5 @@ To learn more about the XRP Ledger, the amendment process, or other topics, see 
 
 - [XRPL.org](https://xrpl.org) documentation
 - [XRP Ledger Developers on Discord](https://xrpldevs.org/)
-- [XRPL Server Software (rippled) on GitHub](https://github.com/XRPLF/rippled)
-    - [Create a new issue](https://github.com/XRPLF/rippled/issues/new/choose)
+- [XRPL Server Software (rippled) on GitHub](https://github.com/XRPLF/xrpld)
+    - [Create a new issue](https://github.com/XRPLF/xrpld/issues/new/choose)
