@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import clsx from 'clsx';
+import { Link as RouterLink } from '@redocly/theme/components/Link/Link';
 import { LinkArrow } from '../Link/legacy/LinkArrow';
 
 export interface CardIconProps {
@@ -121,15 +122,15 @@ export const CardIcon: React.FC<CardIconProps> = ({
   // Render as anchor tag when href is provided
   if (href && !disabled) {
     return (
-      <a
-        href={href}
+      <RouterLink
+        to={href}
         className={classNames}
         aria-label={label}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
         {content}
-      </a>
+      </RouterLink>
     );
   }
 
