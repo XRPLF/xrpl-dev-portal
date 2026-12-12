@@ -1,7 +1,7 @@
 {
-  "fetched_at": "2026-09-16T21:45:29Z",
+  "fetched_at": "2026-12-06T16:37:11Z",
   "result": "success",
-  "count": 105,
+  "count": 107,
   "amendments": [
     {
       "id": "8CC0774A3BF66D1D22E76BBDA8E8A232E6B6313834301B3B23E8601196AE6455",
@@ -25,243 +25,13 @@
     },
     {
       "id": "9F287AED3CDB50A7BD1ACEC24296A30C9B5230CCD136219317AC790E3B884377",
+      "ledger_index": 107540993,
+      "tx_hash": "1717BD8BE3FED93C142C8CD38DA5AD1208A0E9AE4E24F0F7ED545FC750BCA20A",
+      "date": "2026-10-09T14:47:52.000Z",
       "name": "BatchV1_1",
       "rippled_version": "3.3.0",
       "retired": false,
-      "obsolete": false,
-      "threshold": "28/35",
-      "consensus": "82.86%",
-      "eta": "2026-09-29T14:06:42.000Z",
-      "voted": {
-        "count": 45,
-        "validators": [
-          {
-            "signing_key": "n94a894ARPe5RdcaRgdMBB9gG9ukS5mqsd7q2oNmC1NKqtZqEJnb",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n94QdD6ZAz84rgHJvKXGGNPySYTqPqNnWzvrZrrB3JcdESQNtd8z",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n94rGrfuwvYTS1HEeWboW2nGvAQgVDpiD8id2pLWSHFVggBRpQRE",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n94RkpbJYRYQrWUmL8PAVQ1XTVKtfyKkLm8C6SWzWPcKEbuNb6EV",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9JeA5Q54JhUQYHieb2j7ZTCg9RTBagDkam3UP2kWQxTXfxFkA8R",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9JebyUXwBa5GoYJQ6AbupoMKyE2zaiR3FTfDTMkxpMMv1KPmQEn",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9JgxBLdCHii4xnRNMk7WJhD2qmfJGRvCxmmNNivBZXPRVpeZkH3",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9JiXhdJTciGiENZ3xUgo6hGN3ZPpeLSzJiPgwY17exsNxo9yRws",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9Jk38y9XCznqiLq53UjREJQbZWnz4Pvmph55GP5ofUPg3RG8eVr",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9JqQG9KVpmHVsQHsLofAyg3XSYm6vsmHNRt3U2vgFGYFTB8Dm5m",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9K6kjnk3m17gaMeHKxgCp7zkGsxrdpKTkuLXYp8jryDywnYXY8Z",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9KAE7DUEB62ZQ3yWzygKWWqsj7ZqchW5rXg63puZA46k7WzGfQu",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9KaxgJv69FucW5kkiaMhCqS6sAR1wUVxpZaZmLGVXxAcAse9YhR",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9KD2iYZTT6RSHp877hZm9QwDH5EtGBwPJgxxoz9due1LarnWSjf",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9KE55fz1jF3UAgd4Xbq3LyuqriyAWn8Z6YvvnK8hx3Q3qt5KDFa",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9KeTQ3UyMtaJJD78vT7QiGRMv1GcWHEnhNbwKfdbW2HfRqtvUUt",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9KkB2VrSQuRNF1KpaS7G9i6yz7pinN4XAoREhqKya2aWirjcEXz",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9KkK4BiTTXjeF31KX4fTJkyVtH89ik4apq4wF7sQzqmbqBYcU3H",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9Km4Xz53K9kcTaVn3mYAHsXqNuAo7A2HazSr34SFufvNwBxYGLn",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9KQ2DVL7QhgovChk81W8idxm7wDsYzXutDMQzwUBKuxb9WTWBVG",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9KQqPTYJN2qqeNgaqQGNFhJqyiDqxBntp2qbkFsxt9oUqYGXjuc",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9KRttNtSJ2NHX7P2RkoYpqf2cxhDfkcGCFswarLqHdjjfjPJFJB",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9KspSEXySgfiMUCL7bYsYfY1HLDuHusrMnABd4grzCY5fRy34MG",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9KToXL6QaiMMDJWEpnJg5yt26nEoftNnkLjaJYLCikdfaveR2hr",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9L2qZJrWbcaQodFLXoLU3Uo6YbzrU889vpYQZMaHBFYrfLcjfvk",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9LabXG8Vo7SfrUcZudeDCuFvWXW5TXbhUSYwgqmgYMFpUYuMN87",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9LbM9S5jeGopF5J1vBDoGxzV6rNS8K1T5DzhNynkFLqR9N2fywX",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9LBTr3b82CHMtpKKatKPZDcBEit1WX27SUVgmt9AJ6NmbxqycEr",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9LgeaZHS8XBgMrFinacxKNn28mdbknFoP1g1woMJXvtEFoXxivr",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9LkAv98aaGupypuLMH5ogjJ3rTEX178s9EnmRvmySL9k3cVuxTu",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9LL7K3Ubnob3ExqmgpigL3AgzKKhTaVvnZiXqsvz85VjbY3KqFp",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9LP4JUHpqVH2yaPqfFqikyrHYxTPm6yGUCagwxsxgtcw5vCzUCt",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9Lqr4YZxk7WYRDTBZjjmoAraikLCjAgAswaPaZ6LaGW6Q4Y2eoo",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9LvxiHe5wve7yLe1R1MagKboVs5WrWSJMEsXtJrfqtAwCswjKsd",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9Lx3VU74ghkm29Gg5ay3xzynDhpUqaH8BLMFYc3MBrWT8pxKWk4",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9LY8MFrFKudddAjrs3BZ33SwqCypV4aYqP7sH3VKgaJSz3aJUwL",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9M2UqXLK25h9YEQTskmCXbWPGhQmB1pFVqeXia38UwLaL838VbG",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9M5q9FaYgrBYSU5TuV3tATpy1DuAFKdtdjufDAzWUGXLKr3Trfq",
-            "ledger_index": "107032831",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9MhLZsK7Av6ny2gV5SAGLDsnFXE9p85aYR8diD8xvuvuucqad85",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9MkZiiEddwZc25NNknh8XZ66R4hQCW7CR665CVyA2BhSGE3mZzx",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9MLGK3YiSFTVGGs8nhiyANMhNAxWJbhYrJ57CJhTMWZ4aPuM3RE",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9MngHUqEeJXd8cgeEGsjvm9FqQRm4DwhCrTYCtrfnm5FWGFaR6m",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9MSTcx1fmfyKpaDTtpXucugcqM7yxpaggmwRxcyA3Nr4pE1pN3x",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9MxDjQMr1DkzW3Z5X1guKJq4QNDEeYFPgqGgHfpzerGbHWGZvj4",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9MZ7EVGKypqdyNguP31xSqhFqDBF4V5FESLMmLiGrBJ3khP2AzQ",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          }
-        ]
-      }
+      "obsolete": false
     },
     {
       "id": "98DECF327BF79997AEC178323AD51A830E457BFC6D454DAF3E46E5EC42DC619F",
@@ -300,94 +70,199 @@
       "retired": false,
       "obsolete": false,
       "threshold": "28/35",
-      "consensus": "31.43%",
+      "consensus": "60.00%",
       "voted": {
-        "count": 17,
+        "count": 38,
         "validators": [
           {
+            "signing_key": "n94npttJE5zwQo4DvjaeENKFbb4cnKAkQ54ZQ5CSUMKGuwDnwbmC",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
             "signing_key": "n94QdD6ZAz84rgHJvKXGGNPySYTqPqNnWzvrZrrB3JcdESQNtd8z",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
+            "signing_key": "n94RkpbJYRYQrWUmL8PAVQ1XTVKtfyKkLm8C6SWzWPcKEbuNb6EV",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n94sbYhKKczwVvXZb1VDg6mkYQuS3UjDAYwPeBHJYfDgw5kSTgS7",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9JCsBDizMDQWSjtHycVM8Uyp7S4eVxqViKeHmhJHPstJ6qwBedK",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9JeA5Q54JhUQYHieb2j7ZTCg9RTBagDkam3UP2kWQxTXfxFkA8R",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
             "signing_key": "n9JgxBLdCHii4xnRNMk7WJhD2qmfJGRvCxmmNNivBZXPRVpeZkH3",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9JiXhdJTciGiENZ3xUgo6hGN3ZPpeLSzJiPgwY17exsNxo9yRws",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
             "signing_key": "n9JqQG9KVpmHVsQHsLofAyg3XSYm6vsmHNRt3U2vgFGYFTB8Dm5m",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n9KAE7DUEB62ZQ3yWzygKWWqsj7ZqchW5rXg63puZA46k7WzGfQu",
-            "ledger_index": "107033087",
+            "signing_key": "n9JyJtfqKVAJz7C8mszr9eLii4XsMY252X3Su71PqM7C1JCgGEbg",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
-            "signing_key": "n9KaxgJv69FucW5kkiaMhCqS6sAR1wUVxpZaZmLGVXxAcAse9YhR",
-            "ledger_index": "107033087",
+            "signing_key": "n9KcrNBzrJUhdujcP8PK57WAmaZKcyXTNRaUFnqBmxwQj18eu3LU",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9KD2iYZTT6RSHp877hZm9QwDH5EtGBwPJgxxoz9due1LarnWSjf",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9KDKbmDyDUGb1XPwwWacsKSQ1qcyJvCNBNn43NNNYDTNqekhmGQ",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9KE55fz1jF3UAgd4Xbq3LyuqriyAWn8Z6YvvnK8hx3Q3qt5KDFa",
+            "ledger_index": "108807167",
+            "unl": false
           },
           {
             "signing_key": "n9KeTQ3UyMtaJJD78vT7QiGRMv1GcWHEnhNbwKfdbW2HfRqtvUUt",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9KkB2VrSQuRNF1KpaS7G9i6yz7pinN4XAoREhqKya2aWirjcEXz",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9KkK4BiTTXjeF31KX4fTJkyVtH89ik4apq4wF7sQzqmbqBYcU3H",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9Km4Xz53K9kcTaVn3mYAHsXqNuAo7A2HazSr34SFufvNwBxYGLn",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9KQ2DVL7QhgovChk81W8idxm7wDsYzXutDMQzwUBKuxb9WTWBVG",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9KQqPTYJN2qqeNgaqQGNFhJqyiDqxBntp2qbkFsxt9oUqYGXjuc",
-            "ledger_index": "107033087",
+            "ledger_index": "108806655",
             "unl": false
           },
           {
-            "signing_key": "n9L2qZJrWbcaQodFLXoLU3Uo6YbzrU889vpYQZMaHBFYrfLcjfvk",
-            "ledger_index": "107033087",
+            "signing_key": "n9KrHt2Q18UBzp1RzVX169yviThnXb5jmQ7Fnjn3teQ8R6MBNx1g",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9KRttNtSJ2NHX7P2RkoYpqf2cxhDfkcGCFswarLqHdjjfjPJFJB",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9KToXL6QaiMMDJWEpnJg5yt26nEoftNnkLjaJYLCikdfaveR2hr",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9L996F3HA2t8jL4WhRfkaj55zXJmYnQsAiqoPPCu1WjrYy8C6wm",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
             "signing_key": "n9LbM9S5jeGopF5J1vBDoGxzV6rNS8K1T5DzhNynkFLqR9N2fywX",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9LgeaZHS8XBgMrFinacxKNn28mdbknFoP1g1woMJXvtEFoXxivr",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n9LkAv98aaGupypuLMH5ogjJ3rTEX178s9EnmRvmySL9k3cVuxTu",
-            "ledger_index": "107033087",
+            "signing_key": "n9LiwLdBsi6rH3LiBiLwgYDbSKbgDHmSwY47htWTg3dFqyS4yjTp",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LjgnqcgcucqykQfc5ZRhahU2nKdAfQ6grxZAZv5viLKAzHdRC9",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LL7K3Ubnob3ExqmgpigL3AgzKKhTaVvnZiXqsvz85VjbY3KqFp",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9LouUim5Uk78YuGF1fv4SYfAtCnL5xbSzGH6mSGRxcGMequrfcf",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LSMdKRHLdFTZhDJvUg49w9WTEtxbV1LaAEfi4tihx7Qtt1xcK7",
+            "ledger_index": "108534783",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LY8MFrFKudddAjrs3BZ33SwqCypV4aYqP7sH3VKgaJSz3aJUwL",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9M2UqXLK25h9YEQTskmCXbWPGhQmB1pFVqeXia38UwLaL838VbG",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
+            "signing_key": "n9Mn1Sn34ZpgqgkTAQgjj3QsL59UJp6AtXHrWSk9763kiWwfJRyD",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
             "signing_key": "n9MngHUqEeJXd8cgeEGsjvm9FqQRm4DwhCrTYCtrfnm5FWGFaR6m",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9MSTcx1fmfyKpaDTtpXucugcqM7yxpaggmwRxcyA3Nr4pE1pN3x",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9MZ7EVGKypqdyNguP31xSqhFqDBF4V5FESLMmLiGrBJ3khP2AzQ",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9MZqaFETiwsvb1MdmXdjo1QK9eEsxitwrcNecGW2r8UBQE2pQvz",
+            "ledger_index": "108807167",
+            "unl": false
           }
         ]
       }
@@ -479,94 +354,179 @@
       "retired": false,
       "obsolete": false,
       "threshold": "28/35",
-      "consensus": "31.43%",
+      "consensus": "48.57%",
       "voted": {
-        "count": 17,
+        "count": 34,
         "validators": [
           {
-            "signing_key": "n94QdD6ZAz84rgHJvKXGGNPySYTqPqNnWzvrZrrB3JcdESQNtd8z",
-            "ledger_index": "107033087",
+            "signing_key": "n94a894ARPe5RdcaRgdMBB9gG9ukS5mqsd7q2oNmC1NKqtZqEJnb",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n94fVBYNon41RvGyvvMAMHF1cnKYFDnoe1iweAU2v1Fp7Sm6EV6A",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
+            "signing_key": "n94npttJE5zwQo4DvjaeENKFbb4cnKAkQ54ZQ5CSUMKGuwDnwbmC",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n94QdD6ZAz84rgHJvKXGGNPySYTqPqNnWzvrZrrB3JcdESQNtd8z",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9JCsBDizMDQWSjtHycVM8Uyp7S4eVxqViKeHmhJHPstJ6qwBedK",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9JeA5Q54JhUQYHieb2j7ZTCg9RTBagDkam3UP2kWQxTXfxFkA8R",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
             "signing_key": "n9JgxBLdCHii4xnRNMk7WJhD2qmfJGRvCxmmNNivBZXPRVpeZkH3",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9JiXhdJTciGiENZ3xUgo6hGN3ZPpeLSzJiPgwY17exsNxo9yRws",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
             "signing_key": "n9JqQG9KVpmHVsQHsLofAyg3XSYm6vsmHNRt3U2vgFGYFTB8Dm5m",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n9KAE7DUEB62ZQ3yWzygKWWqsj7ZqchW5rXg63puZA46k7WzGfQu",
-            "ledger_index": "107033087",
+            "signing_key": "n9JyJtfqKVAJz7C8mszr9eLii4XsMY252X3Su71PqM7C1JCgGEbg",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
-            "signing_key": "n9KaxgJv69FucW5kkiaMhCqS6sAR1wUVxpZaZmLGVXxAcAse9YhR",
-            "ledger_index": "107033087",
+            "signing_key": "n9KcrNBzrJUhdujcP8PK57WAmaZKcyXTNRaUFnqBmxwQj18eu3LU",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9KD2iYZTT6RSHp877hZm9QwDH5EtGBwPJgxxoz9due1LarnWSjf",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9KDKbmDyDUGb1XPwwWacsKSQ1qcyJvCNBNn43NNNYDTNqekhmGQ",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9KE55fz1jF3UAgd4Xbq3LyuqriyAWn8Z6YvvnK8hx3Q3qt5KDFa",
+            "ledger_index": "108807167",
+            "unl": false
           },
           {
             "signing_key": "n9KeTQ3UyMtaJJD78vT7QiGRMv1GcWHEnhNbwKfdbW2HfRqtvUUt",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9Km4Xz53K9kcTaVn3mYAHsXqNuAo7A2HazSr34SFufvNwBxYGLn",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9KQ2DVL7QhgovChk81W8idxm7wDsYzXutDMQzwUBKuxb9WTWBVG",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9KQqPTYJN2qqeNgaqQGNFhJqyiDqxBntp2qbkFsxt9oUqYGXjuc",
-            "ledger_index": "107033087",
+            "ledger_index": "108806655",
             "unl": false
           },
           {
-            "signing_key": "n9L2qZJrWbcaQodFLXoLU3Uo6YbzrU889vpYQZMaHBFYrfLcjfvk",
-            "ledger_index": "107033087",
+            "signing_key": "n9KrHt2Q18UBzp1RzVX169yviThnXb5jmQ7Fnjn3teQ8R6MBNx1g",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9KToXL6QaiMMDJWEpnJg5yt26nEoftNnkLjaJYLCikdfaveR2hr",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9L996F3HA2t8jL4WhRfkaj55zXJmYnQsAiqoPPCu1WjrYy8C6wm",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
             "signing_key": "n9LbM9S5jeGopF5J1vBDoGxzV6rNS8K1T5DzhNynkFLqR9N2fywX",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9LgeaZHS8XBgMrFinacxKNn28mdbknFoP1g1woMJXvtEFoXxivr",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n9LkAv98aaGupypuLMH5ogjJ3rTEX178s9EnmRvmySL9k3cVuxTu",
-            "ledger_index": "107033087",
+            "signing_key": "n9LjgnqcgcucqykQfc5ZRhahU2nKdAfQ6grxZAZv5viLKAzHdRC9",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LL7K3Ubnob3ExqmgpigL3AgzKKhTaVvnZiXqsvz85VjbY3KqFp",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9LouUim5Uk78YuGF1fv4SYfAtCnL5xbSzGH6mSGRxcGMequrfcf",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LSMdKRHLdFTZhDJvUg49w9WTEtxbV1LaAEfi4tihx7Qtt1xcK7",
+            "ledger_index": "108534783",
+            "unl": false
+          },
+          {
+            "signing_key": "n9Lx3VU74ghkm29Gg5ay3xzynDhpUqaH8BLMFYc3MBrWT8pxKWk4",
+            "ledger_index": "108807167",
+            "unl": false
           },
           {
             "signing_key": "n9M2UqXLK25h9YEQTskmCXbWPGhQmB1pFVqeXia38UwLaL838VbG",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
+            "signing_key": "n9Mn1Sn34ZpgqgkTAQgjj3QsL59UJp6AtXHrWSk9763kiWwfJRyD",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
             "signing_key": "n9MngHUqEeJXd8cgeEGsjvm9FqQRm4DwhCrTYCtrfnm5FWGFaR6m",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9MSTcx1fmfyKpaDTtpXucugcqM7yxpaggmwRxcyA3Nr4pE1pN3x",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9MZ7EVGKypqdyNguP31xSqhFqDBF4V5FESLMmLiGrBJ3khP2AzQ",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9MZqaFETiwsvb1MdmXdjo1QK9eEsxitwrcNecGW2r8UBQE2pQvz",
+            "ledger_index": "108807167",
+            "unl": false
           }
         ]
       }
@@ -678,134 +638,154 @@
       "retired": false,
       "obsolete": false,
       "threshold": "28/35",
-      "consensus": "37.14%",
+      "consensus": "28.57%",
       "voted": {
-        "count": 25,
+        "count": 29,
         "validators": [
           {
-            "signing_key": "n94JBmHVjAFvpH7UA9YSPwUdZjG93LwTVgN4zzZkhRdkVmP71jBz",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
+            "signing_key": "n94fVBYNon41RvGyvvMAMHF1cnKYFDnoe1iweAU2v1Fp7Sm6EV6A",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n94McSJoA9WXm2vENTZyLpvnvrJKonm2yQ57BSdrftgrNVyVeWCQ",
+            "ledger_index": "108807167",
+            "unl": false
           },
           {
             "signing_key": "n94NmYJ5BW9VRZiBziUgEjGXQDm1aP16yDPTVzsmipCsA6315b6F",
-            "ledger_index": "107033087",
+            "ledger_index": "108588799",
             "unl": false
+          },
+          {
+            "signing_key": "n94npttJE5zwQo4DvjaeENKFbb4cnKAkQ54ZQ5CSUMKGuwDnwbmC",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n94QdD6ZAz84rgHJvKXGGNPySYTqPqNnWzvrZrrB3JcdESQNtd8z",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n9Jek49NhiVnmaQcEspu9vNUzQYgBgE5Gbga9QdRFHA51a2wfu1p",
-            "ledger_index": "106563583",
+            "signing_key": "n94sbYhKKczwVvXZb1VDg6mkYQuS3UjDAYwPeBHJYfDgw5kSTgS7",
+            "ledger_index": "108807167",
             "unl": false
+          },
+          {
+            "signing_key": "n9JCsBDizMDQWSjtHycVM8Uyp7S4eVxqViKeHmhJHPstJ6qwBedK",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9JgxBLdCHii4xnRNMk7WJhD2qmfJGRvCxmmNNivBZXPRVpeZkH3",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9JiXhdJTciGiENZ3xUgo6hGN3ZPpeLSzJiPgwY17exsNxo9yRws",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n9JqQG9KVpmHVsQHsLofAyg3XSYm6vsmHNRt3U2vgFGYFTB8Dm5m",
-            "ledger_index": "107033087",
+            "signing_key": "n9KD2iYZTT6RSHp877hZm9QwDH5EtGBwPJgxxoz9due1LarnWSjf",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n9KbSbvD6AEfhw9QarooW8VHn5vrsY3cyuFpAS3duY7Jfdmb2MTG",
-            "ledger_index": "106585087",
+            "signing_key": "n9KDKbmDyDUGb1XPwwWacsKSQ1qcyJvCNBNn43NNNYDTNqekhmGQ",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
             "signing_key": "n9KE55fz1jF3UAgd4Xbq3LyuqriyAWn8Z6YvvnK8hx3Q3qt5KDFa",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n9KeTQ3UyMtaJJD78vT7QiGRMv1GcWHEnhNbwKfdbW2HfRqtvUUt",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9KkB2VrSQuRNF1KpaS7G9i6yz7pinN4XAoREhqKya2aWirjcEXz",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
             "signing_key": "n9KkK4BiTTXjeF31KX4fTJkyVtH89ik4apq4wF7sQzqmbqBYcU3H",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9Km4Xz53K9kcTaVn3mYAHsXqNuAo7A2HazSr34SFufvNwBxYGLn",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
-            "signing_key": "n9Knrjv6XofqZJi56fjkWxoUJ9KURyvNTf8RQs1vjHZdr7zZf6js",
-            "ledger_index": "106564095",
+            "signing_key": "n9KQqPTYJN2qqeNgaqQGNFhJqyiDqxBntp2qbkFsxt9oUqYGXjuc",
+            "ledger_index": "108806655",
             "unl": false
           },
           {
-            "signing_key": "n9KQqPTYJN2qqeNgaqQGNFhJqyiDqxBntp2qbkFsxt9oUqYGXjuc",
-            "ledger_index": "107033087",
+            "signing_key": "n9KrHt2Q18UBzp1RzVX169yviThnXb5jmQ7Fnjn3teQ8R6MBNx1g",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
             "signing_key": "n9KToXL6QaiMMDJWEpnJg5yt26nEoftNnkLjaJYLCikdfaveR2hr",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
-            "signing_key": "n9L2qZJrWbcaQodFLXoLU3Uo6YbzrU889vpYQZMaHBFYrfLcjfvk",
-            "ledger_index": "107033087",
+            "signing_key": "n9LBTr3b82CHMtpKKatKPZDcBEit1WX27SUVgmt9AJ6NmbxqycEr",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n9L996F3HA2t8jL4WhRfkaj55zXJmYnQsAiqoPPCu1WjrYy8C6wm",
-            "ledger_index": "107033087",
+            "signing_key": "n9Lgkq8mZXY5j4ns6MY2GmTMZjL7C5smsjM3Nmxbzzk5sry9mgD4",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n9LbM9S5jeGopF5J1vBDoGxzV6rNS8K1T5DzhNynkFLqR9N2fywX",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9LgeaZHS8XBgMrFinacxKNn28mdbknFoP1g1woMJXvtEFoXxivr",
-            "ledger_index": "107033087",
+            "signing_key": "n9LGVkTdX6KytqvipgPkBTg29HXLE5FY5LHTvJ7KKPXLqA1oakxg",
+            "ledger_index": "108756991",
             "unl": false
           },
           {
-            "signing_key": "n9LkAv98aaGupypuLMH5ogjJ3rTEX178s9EnmRvmySL9k3cVuxTu",
-            "ledger_index": "107033087",
+            "signing_key": "n9LiwLdBsi6rH3LiBiLwgYDbSKbgDHmSwY47htWTg3dFqyS4yjTp",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LjgnqcgcucqykQfc5ZRhahU2nKdAfQ6grxZAZv5viLKAzHdRC9",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LL7K3Ubnob3ExqmgpigL3AgzKKhTaVvnZiXqsvz85VjbY3KqFp",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
-            "signing_key": "n9Lqr4YZxk7WYRDTBZjjmoAraikLCjAgAswaPaZ6LaGW6Q4Y2eoo",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
+            "signing_key": "n9LouUim5Uk78YuGF1fv4SYfAtCnL5xbSzGH6mSGRxcGMequrfcf",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LSMdKRHLdFTZhDJvUg49w9WTEtxbV1LaAEfi4tihx7Qtt1xcK7",
+            "ledger_index": "108534783",
+            "unl": false
           },
           {
             "signing_key": "n9MngHUqEeJXd8cgeEGsjvm9FqQRm4DwhCrTYCtrfnm5FWGFaR6m",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9MSTcx1fmfyKpaDTtpXucugcqM7yxpaggmwRxcyA3Nr4pE1pN3x",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9MZ7EVGKypqdyNguP31xSqhFqDBF4V5FESLMmLiGrBJ3khP2AzQ",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9MZqaFETiwsvb1MdmXdjo1QK9eEsxitwrcNecGW2r8UBQE2pQvz",
+            "ledger_index": "108807167",
+            "unl": false
           }
         ]
       }
@@ -813,14 +793,145 @@
     {
       "id": "A360E2BFD775A5B0DCE1C36C16DF31B72735A57584FD163655D2F9564F8E7AC8",
       "name": "LendingProtocolV1_1",
-      "rippled_version": "",
+      "rippled_version": "3.4.0",
       "retired": false,
       "obsolete": false,
       "threshold": "28/35",
-      "consensus": "0.00%",
+      "consensus": "28.57%",
       "voted": {
-        "count": 0,
-        "validators": []
+        "count": 26,
+        "validators": [
+          {
+            "signing_key": "n94fVBYNon41RvGyvvMAMHF1cnKYFDnoe1iweAU2v1Fp7Sm6EV6A",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n94McSJoA9WXm2vENTZyLpvnvrJKonm2yQ57BSdrftgrNVyVeWCQ",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n94npttJE5zwQo4DvjaeENKFbb4cnKAkQ54ZQ5CSUMKGuwDnwbmC",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n94sbYhKKczwVvXZb1VDg6mkYQuS3UjDAYwPeBHJYfDgw5kSTgS7",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9JCsBDizMDQWSjtHycVM8Uyp7S4eVxqViKeHmhJHPstJ6qwBedK",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9JgxBLdCHii4xnRNMk7WJhD2qmfJGRvCxmmNNivBZXPRVpeZkH3",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9JqQG9KVpmHVsQHsLofAyg3XSYm6vsmHNRt3U2vgFGYFTB8Dm5m",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9KD2iYZTT6RSHp877hZm9QwDH5EtGBwPJgxxoz9due1LarnWSjf",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9KDKbmDyDUGb1XPwwWacsKSQ1qcyJvCNBNn43NNNYDTNqekhmGQ",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9KE55fz1jF3UAgd4Xbq3LyuqriyAWn8Z6YvvnK8hx3Q3qt5KDFa",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9KkK4BiTTXjeF31KX4fTJkyVtH89ik4apq4wF7sQzqmbqBYcU3H",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9Km4Xz53K9kcTaVn3mYAHsXqNuAo7A2HazSr34SFufvNwBxYGLn",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9KQqPTYJN2qqeNgaqQGNFhJqyiDqxBntp2qbkFsxt9oUqYGXjuc",
+            "ledger_index": "108806655",
+            "unl": false
+          },
+          {
+            "signing_key": "n9KrHt2Q18UBzp1RzVX169yviThnXb5jmQ7Fnjn3teQ8R6MBNx1g",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9KToXL6QaiMMDJWEpnJg5yt26nEoftNnkLjaJYLCikdfaveR2hr",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9LBTr3b82CHMtpKKatKPZDcBEit1WX27SUVgmt9AJ6NmbxqycEr",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LGVkTdX6KytqvipgPkBTg29HXLE5FY5LHTvJ7KKPXLqA1oakxg",
+            "ledger_index": "108756991",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LiwLdBsi6rH3LiBiLwgYDbSKbgDHmSwY47htWTg3dFqyS4yjTp",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LL7K3Ubnob3ExqmgpigL3AgzKKhTaVvnZiXqsvz85VjbY3KqFp",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9LouUim5Uk78YuGF1fv4SYfAtCnL5xbSzGH6mSGRxcGMequrfcf",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LP4JUHpqVH2yaPqfFqikyrHYxTPm6yGUCagwxsxgtcw5vCzUCt",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LSMdKRHLdFTZhDJvUg49w9WTEtxbV1LaAEfi4tihx7Qtt1xcK7",
+            "ledger_index": "108534783",
+            "unl": false
+          },
+          {
+            "signing_key": "n9MngHUqEeJXd8cgeEGsjvm9FqQRm4DwhCrTYCtrfnm5FWGFaR6m",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9MSTcx1fmfyKpaDTtpXucugcqM7yxpaggmwRxcyA3Nr4pE1pN3x",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9MZ7EVGKypqdyNguP31xSqhFqDBF4V5FESLMmLiGrBJ3khP2AzQ",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9MZqaFETiwsvb1MdmXdjo1QK9eEsxitwrcNecGW2r8UBQE2pQvz",
+            "ledger_index": "108807167",
+            "unl": false
+          }
+        ]
       }
     },
     {
@@ -895,182 +1006,13 @@
     },
     {
       "id": "0F48FF561C709540328F31F1C97FD512ACC8B4E42138A161CB0E21ECA292540B",
+      "ledger_index": 107524865,
+      "tx_hash": "478284066BA0B83CC35CA1174F667F43D9577782F221440AFCC5541788F25A77",
+      "date": "2026-10-08T21:29:50.000Z",
       "name": "PermissionDelegationV1_1",
       "rippled_version": "3.3.0",
       "retired": false,
-      "obsolete": false,
-      "threshold": "28/35",
-      "consensus": "62.86%",
-      "voted": {
-        "count": 33,
-        "validators": [
-          {
-            "signing_key": "n94a894ARPe5RdcaRgdMBB9gG9ukS5mqsd7q2oNmC1NKqtZqEJnb",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n94JBmHVjAFvpH7UA9YSPwUdZjG93LwTVgN4zzZkhRdkVmP71jBz",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n94QdD6ZAz84rgHJvKXGGNPySYTqPqNnWzvrZrrB3JcdESQNtd8z",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n94rGrfuwvYTS1HEeWboW2nGvAQgVDpiD8id2pLWSHFVggBRpQRE",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9JeA5Q54JhUQYHieb2j7ZTCg9RTBagDkam3UP2kWQxTXfxFkA8R",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9JebyUXwBa5GoYJQ6AbupoMKyE2zaiR3FTfDTMkxpMMv1KPmQEn",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9JgxBLdCHii4xnRNMk7WJhD2qmfJGRvCxmmNNivBZXPRVpeZkH3",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9JiXhdJTciGiENZ3xUgo6hGN3ZPpeLSzJiPgwY17exsNxo9yRws",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9JqQG9KVpmHVsQHsLofAyg3XSYm6vsmHNRt3U2vgFGYFTB8Dm5m",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9K6kjnk3m17gaMeHKxgCp7zkGsxrdpKTkuLXYp8jryDywnYXY8Z",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9KAE7DUEB62ZQ3yWzygKWWqsj7ZqchW5rXg63puZA46k7WzGfQu",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9KaxgJv69FucW5kkiaMhCqS6sAR1wUVxpZaZmLGVXxAcAse9YhR",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9KD2iYZTT6RSHp877hZm9QwDH5EtGBwPJgxxoz9due1LarnWSjf",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9KeTQ3UyMtaJJD78vT7QiGRMv1GcWHEnhNbwKfdbW2HfRqtvUUt",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9KkB2VrSQuRNF1KpaS7G9i6yz7pinN4XAoREhqKya2aWirjcEXz",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9Km4Xz53K9kcTaVn3mYAHsXqNuAo7A2HazSr34SFufvNwBxYGLn",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9KQ2DVL7QhgovChk81W8idxm7wDsYzXutDMQzwUBKuxb9WTWBVG",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9KQqPTYJN2qqeNgaqQGNFhJqyiDqxBntp2qbkFsxt9oUqYGXjuc",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9KRttNtSJ2NHX7P2RkoYpqf2cxhDfkcGCFswarLqHdjjfjPJFJB",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9KToXL6QaiMMDJWEpnJg5yt26nEoftNnkLjaJYLCikdfaveR2hr",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9L2qZJrWbcaQodFLXoLU3Uo6YbzrU889vpYQZMaHBFYrfLcjfvk",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9LabXG8Vo7SfrUcZudeDCuFvWXW5TXbhUSYwgqmgYMFpUYuMN87",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9LbM9S5jeGopF5J1vBDoGxzV6rNS8K1T5DzhNynkFLqR9N2fywX",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9LBTr3b82CHMtpKKatKPZDcBEit1WX27SUVgmt9AJ6NmbxqycEr",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9LgeaZHS8XBgMrFinacxKNn28mdbknFoP1g1woMJXvtEFoXxivr",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9LkAv98aaGupypuLMH5ogjJ3rTEX178s9EnmRvmySL9k3cVuxTu",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9Lqr4YZxk7WYRDTBZjjmoAraikLCjAgAswaPaZ6LaGW6Q4Y2eoo",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9LY8MFrFKudddAjrs3BZ33SwqCypV4aYqP7sH3VKgaJSz3aJUwL",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9M2UqXLK25h9YEQTskmCXbWPGhQmB1pFVqeXia38UwLaL838VbG",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9MLGK3YiSFTVGGs8nhiyANMhNAxWJbhYrJ57CJhTMWZ4aPuM3RE",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9MngHUqEeJXd8cgeEGsjvm9FqQRm4DwhCrTYCtrfnm5FWGFaR6m",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9MSTcx1fmfyKpaDTtpXucugcqM7yxpaggmwRxcyA3Nr4pE1pN3x",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9MZ7EVGKypqdyNguP31xSqhFqDBF4V5FESLMmLiGrBJ3khP2AzQ",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          }
-        ]
-      }
+      "obsolete": false
     },
     {
       "id": "677E401A423E3708363A36BA8B3A7D019D21AC5ABD00387BDBEA6BDE4C91247E",
@@ -1119,154 +1061,164 @@
       "retired": false,
       "obsolete": false,
       "threshold": "28/35",
-      "consensus": "45.71%",
+      "consensus": "28.57%",
       "voted": {
-        "count": 29,
+        "count": 31,
         "validators": [
           {
-            "signing_key": "n94JBmHVjAFvpH7UA9YSPwUdZjG93LwTVgN4zzZkhRdkVmP71jBz",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
+            "signing_key": "n94fVBYNon41RvGyvvMAMHF1cnKYFDnoe1iweAU2v1Fp7Sm6EV6A",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n94McSJoA9WXm2vENTZyLpvnvrJKonm2yQ57BSdrftgrNVyVeWCQ",
+            "ledger_index": "108807167",
+            "unl": false
           },
           {
             "signing_key": "n94NmYJ5BW9VRZiBziUgEjGXQDm1aP16yDPTVzsmipCsA6315b6F",
-            "ledger_index": "107033087",
+            "ledger_index": "108588799",
             "unl": false
           },
           {
-            "signing_key": "n94QdD6ZAz84rgHJvKXGGNPySYTqPqNnWzvrZrrB3JcdESQNtd8z",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9JeA5Q54JhUQYHieb2j7ZTCg9RTBagDkam3UP2kWQxTXfxFkA8R",
-            "ledger_index": "107033087",
+            "signing_key": "n94npttJE5zwQo4DvjaeENKFbb4cnKAkQ54ZQ5CSUMKGuwDnwbmC",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
-            "signing_key": "n9Jek49NhiVnmaQcEspu9vNUzQYgBgE5Gbga9QdRFHA51a2wfu1p",
-            "ledger_index": "106563583",
+            "signing_key": "n94QdD6ZAz84rgHJvKXGGNPySYTqPqNnWzvrZrrB3JcdESQNtd8z",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
+            "signing_key": "n94sbYhKKczwVvXZb1VDg6mkYQuS3UjDAYwPeBHJYfDgw5kSTgS7",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9JCsBDizMDQWSjtHycVM8Uyp7S4eVxqViKeHmhJHPstJ6qwBedK",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
             "signing_key": "n9JgxBLdCHii4xnRNMk7WJhD2qmfJGRvCxmmNNivBZXPRVpeZkH3",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9JiXhdJTciGiENZ3xUgo6hGN3ZPpeLSzJiPgwY17exsNxo9yRws",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
             "signing_key": "n9JqQG9KVpmHVsQHsLofAyg3XSYm6vsmHNRt3U2vgFGYFTB8Dm5m",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9KbSbvD6AEfhw9QarooW8VHn5vrsY3cyuFpAS3duY7Jfdmb2MTG",
-            "ledger_index": "106585087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
             "signing_key": "n9KD2iYZTT6RSHp877hZm9QwDH5EtGBwPJgxxoz9due1LarnWSjf",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9KDKbmDyDUGb1XPwwWacsKSQ1qcyJvCNBNn43NNNYDTNqekhmGQ",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
             "signing_key": "n9KE55fz1jF3UAgd4Xbq3LyuqriyAWn8Z6YvvnK8hx3Q3qt5KDFa",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n9KeTQ3UyMtaJJD78vT7QiGRMv1GcWHEnhNbwKfdbW2HfRqtvUUt",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9KkB2VrSQuRNF1KpaS7G9i6yz7pinN4XAoREhqKya2aWirjcEXz",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
             "signing_key": "n9KkK4BiTTXjeF31KX4fTJkyVtH89ik4apq4wF7sQzqmbqBYcU3H",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9Km4Xz53K9kcTaVn3mYAHsXqNuAo7A2HazSr34SFufvNwBxYGLn",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9Knrjv6XofqZJi56fjkWxoUJ9KURyvNTf8RQs1vjHZdr7zZf6js",
-            "ledger_index": "106564095",
-            "unl": false
-          },
-          {
-            "signing_key": "n9KQ2DVL7QhgovChk81W8idxm7wDsYzXutDMQzwUBKuxb9WTWBVG",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9KQqPTYJN2qqeNgaqQGNFhJqyiDqxBntp2qbkFsxt9oUqYGXjuc",
-            "ledger_index": "107033087",
+            "ledger_index": "108806655",
+            "unl": false
+          },
+          {
+            "signing_key": "n9KrHt2Q18UBzp1RzVX169yviThnXb5jmQ7Fnjn3teQ8R6MBNx1g",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
             "signing_key": "n9KToXL6QaiMMDJWEpnJg5yt26nEoftNnkLjaJYLCikdfaveR2hr",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
-            "signing_key": "n9L2qZJrWbcaQodFLXoLU3Uo6YbzrU889vpYQZMaHBFYrfLcjfvk",
-            "ledger_index": "107033087",
+            "signing_key": "n9LBTr3b82CHMtpKKatKPZDcBEit1WX27SUVgmt9AJ6NmbxqycEr",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n9L996F3HA2t8jL4WhRfkaj55zXJmYnQsAiqoPPCu1WjrYy8C6wm",
-            "ledger_index": "107033087",
+            "signing_key": "n9Lgkq8mZXY5j4ns6MY2GmTMZjL7C5smsjM3Nmxbzzk5sry9mgD4",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n9LbM9S5jeGopF5J1vBDoGxzV6rNS8K1T5DzhNynkFLqR9N2fywX",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9LbPrCy3SC2n6YsxYd7MAABKptTbrk4kNQYKQKc3PWphUWNRPXS",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9LgeaZHS8XBgMrFinacxKNn28mdbknFoP1g1woMJXvtEFoXxivr",
-            "ledger_index": "107033087",
+            "signing_key": "n9LGVkTdX6KytqvipgPkBTg29HXLE5FY5LHTvJ7KKPXLqA1oakxg",
+            "ledger_index": "108756991",
             "unl": false
           },
           {
-            "signing_key": "n9LkAv98aaGupypuLMH5ogjJ3rTEX178s9EnmRvmySL9k3cVuxTu",
-            "ledger_index": "107033087",
+            "signing_key": "n9LiwLdBsi6rH3LiBiLwgYDbSKbgDHmSwY47htWTg3dFqyS4yjTp",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LjgnqcgcucqykQfc5ZRhahU2nKdAfQ6grxZAZv5viLKAzHdRC9",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LL7K3Ubnob3ExqmgpigL3AgzKKhTaVvnZiXqsvz85VjbY3KqFp",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
-            "signing_key": "n9Lqr4YZxk7WYRDTBZjjmoAraikLCjAgAswaPaZ6LaGW6Q4Y2eoo",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
+            "signing_key": "n9LouUim5Uk78YuGF1fv4SYfAtCnL5xbSzGH6mSGRxcGMequrfcf",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LP4JUHpqVH2yaPqfFqikyrHYxTPm6yGUCagwxsxgtcw5vCzUCt",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LSMdKRHLdFTZhDJvUg49w9WTEtxbV1LaAEfi4tihx7Qtt1xcK7",
+            "ledger_index": "108534783",
+            "unl": false
           },
           {
             "signing_key": "n9MngHUqEeJXd8cgeEGsjvm9FqQRm4DwhCrTYCtrfnm5FWGFaR6m",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9MSTcx1fmfyKpaDTtpXucugcqM7yxpaggmwRxcyA3Nr4pE1pN3x",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9MZ7EVGKypqdyNguP31xSqhFqDBF4V5FESLMmLiGrBJ3khP2AzQ",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9MZqaFETiwsvb1MdmXdjo1QK9eEsxitwrcNecGW2r8UBQE2pQvz",
+            "ledger_index": "108807167",
+            "unl": false
           }
         ]
       }
@@ -1288,69 +1240,134 @@
       "retired": false,
       "obsolete": false,
       "threshold": "28/35",
-      "consensus": "17.14%",
+      "consensus": "34.29%",
       "voted": {
-        "count": 12,
+        "count": 25,
         "validators": [
           {
             "signing_key": "n94QdD6ZAz84rgHJvKXGGNPySYTqPqNnWzvrZrrB3JcdESQNtd8z",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
+            "signing_key": "n9JCsBDizMDQWSjtHycVM8Uyp7S4eVxqViKeHmhJHPstJ6qwBedK",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9JeA5Q54JhUQYHieb2j7ZTCg9RTBagDkam3UP2kWQxTXfxFkA8R",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
             "signing_key": "n9JebyUXwBa5GoYJQ6AbupoMKyE2zaiR3FTfDTMkxpMMv1KPmQEn",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
             "signing_key": "n9JqQG9KVpmHVsQHsLofAyg3XSYm6vsmHNRt3U2vgFGYFTB8Dm5m",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n9KAE7DUEB62ZQ3yWzygKWWqsj7ZqchW5rXg63puZA46k7WzGfQu",
-            "ledger_index": "107033087",
+            "signing_key": "n9JyJtfqKVAJz7C8mszr9eLii4XsMY252X3Su71PqM7C1JCgGEbg",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
-            "signing_key": "n9KaxgJv69FucW5kkiaMhCqS6sAR1wUVxpZaZmLGVXxAcAse9YhR",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
+            "signing_key": "n9KE55fz1jF3UAgd4Xbq3LyuqriyAWn8Z6YvvnK8hx3Q3qt5KDFa",
+            "ledger_index": "108807167",
+            "unl": false
           },
           {
             "signing_key": "n9KeTQ3UyMtaJJD78vT7QiGRMv1GcWHEnhNbwKfdbW2HfRqtvUUt",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9KQ2DVL7QhgovChk81W8idxm7wDsYzXutDMQzwUBKuxb9WTWBVG",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9KQqPTYJN2qqeNgaqQGNFhJqyiDqxBntp2qbkFsxt9oUqYGXjuc",
-            "ledger_index": "107033087",
+            "ledger_index": "108806655",
+            "unl": false
+          },
+          {
+            "signing_key": "n9KrHt2Q18UBzp1RzVX169yviThnXb5jmQ7Fnjn3teQ8R6MBNx1g",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9KToXL6QaiMMDJWEpnJg5yt26nEoftNnkLjaJYLCikdfaveR2hr",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9LbM9S5jeGopF5J1vBDoGxzV6rNS8K1T5DzhNynkFLqR9N2fywX",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9LiwLdBsi6rH3LiBiLwgYDbSKbgDHmSwY47htWTg3dFqyS4yjTp",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LjgnqcgcucqykQfc5ZRhahU2nKdAfQ6grxZAZv5viLKAzHdRC9",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LL7K3Ubnob3ExqmgpigL3AgzKKhTaVvnZiXqsvz85VjbY3KqFp",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9LSMdKRHLdFTZhDJvUg49w9WTEtxbV1LaAEfi4tihx7Qtt1xcK7",
+            "ledger_index": "108534783",
             "unl": false
           },
           {
             "signing_key": "n9LsmtA5gcLUBk9khprqwgq1HdLGXQWV8Ef8tjkbePrCKAo2jBhi",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n9LvxiHe5wve7yLe1R1MagKboVs5WrWSJMEsXtJrfqtAwCswjKsd",
-            "ledger_index": "107033087",
+            "signing_key": "n9LY8MFrFKudddAjrs3BZ33SwqCypV4aYqP7sH3VKgaJSz3aJUwL",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9MLGK3YiSFTVGGs8nhiyANMhNAxWJbhYrJ57CJhTMWZ4aPuM3RE",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
+            "signing_key": "n9Mn1Sn34ZpgqgkTAQgjj3QsL59UJp6AtXHrWSk9763kiWwfJRyD",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9MngHUqEeJXd8cgeEGsjvm9FqQRm4DwhCrTYCtrfnm5FWGFaR6m",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
             "signing_key": "n9MSTcx1fmfyKpaDTtpXucugcqM7yxpaggmwRxcyA3Nr4pE1pN3x",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
           },
           {
             "signing_key": "n9MZ7EVGKypqdyNguP31xSqhFqDBF4V5FESLMmLiGrBJ3khP2AzQ",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9MZqaFETiwsvb1MdmXdjo1QK9eEsxitwrcNecGW2r8UBQE2pQvz",
+            "ledger_index": "108807167",
+            "unl": false
           }
         ]
       }
@@ -1400,61 +1417,31 @@
       "name": "XChainBridge",
       "rippled_version": "2.0.0",
       "retired": false,
-      "obsolete": false,
+      "obsolete": true,
       "threshold": "28/35",
-      "consensus": "14.29%",
+      "consensus": "0.00%",
       "voted": {
-        "count": 10,
+        "count": 4,
         "validators": [
           {
-            "signing_key": "n9JiUqAXcHFzNFtdJ9uYeNZsdJTs1LGf4zr98bN7mWHxdtDpijAB",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
             "signing_key": "n9JvsY3yhCdsHe3JsVTwvCtvKnchg2eridHLWdBdWf8VkpZSqqS9",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9KAE7DUEB62ZQ3yWzygKWWqsj7ZqchW5rXg63puZA46k7WzGfQu",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9KE55fz1jF3UAgd4Xbq3LyuqriyAWn8Z6YvvnK8hx3Q3qt5KDFa",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
             "signing_key": "n9Lgkq8mZXY5j4ns6MY2GmTMZjL7C5smsjM3Nmxbzzk5sry9mgD4",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n9LkAv98aaGupypuLMH5ogjJ3rTEX178s9EnmRvmySL9k3cVuxTu",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9LnmfJ7vXGyeoWu2wgarmRNcyTjdTHX6re1AZn98h7uEPxeQADD",
-            "ledger_index": "107033087",
+            "signing_key": "n9LjgnqcgcucqykQfc5ZRhahU2nKdAfQ6grxZAZv5viLKAzHdRC9",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n9LvxiHe5wve7yLe1R1MagKboVs5WrWSJMEsXtJrfqtAwCswjKsd",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9MngHUqEeJXd8cgeEGsjvm9FqQRm4DwhCrTYCtrfnm5FWGFaR6m",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9MZ7EVGKypqdyNguP31xSqhFqDBF4V5FESLMmLiGrBJ3khP2AzQ",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
+            "signing_key": "n9MZqaFETiwsvb1MdmXdjo1QK9eEsxitwrcNecGW2r8UBQE2pQvz",
+            "ledger_index": "108807167",
+            "unl": false
           }
         ]
       }
@@ -1616,7 +1603,7 @@
       "date": "2024-04-11T07:41:50.000Z",
       "name": "fixAMMOverflowOffer",
       "rippled_version": "2.1.1",
-      "retired": false,
+      "retired": true,
       "obsolete": false
     },
     {
@@ -1626,7 +1613,7 @@
       "date": "2024-09-24T12:18:31.000Z",
       "name": "fixAMMv1_1",
       "rippled_version": "2.2.0",
-      "retired": false,
+      "retired": true,
       "obsolete": false
     },
     {
@@ -1657,6 +1644,16 @@
       "name": "fixAmendmentMajorityCalc",
       "rippled_version": "1.6.0",
       "retired": true,
+      "obsolete": false
+    },
+    {
+      "id": "14A2B45E48A4A124D1BBA657AC7B0DC3D5EA8C256C89E8F0D8142D32960A7944",
+      "ledger_index": 107540481,
+      "tx_hash": "4A3B7683B30BE4E62FA6D8D92BFE9C5CC08627190286360DB42AC6CCDC7D3CD7",
+      "date": "2026-10-09T14:15:21.000Z",
+      "name": "fixBatchV1_2",
+      "rippled_version": "3.4.1",
+      "retired": false,
       "obsolete": false
     },
     {
@@ -1701,15 +1698,56 @@
     },
     {
       "id": "98433DD001A5737F773D74F8CA2A25A065089C73B2E611C760BAF369E4FECA76",
+      "ledger_index": 108112129,
+      "tx_hash": "F2E0342BC2419508DBAB9E869B7057941A07782426167396F87C7D0CA008FA6C",
+      "date": "2026-11-04T14:52:00.000Z",
       "name": "fixCleanup3_4_0",
-      "rippled_version": "",
+      "rippled_version": "3.4.0",
+      "retired": false,
+      "obsolete": false
+    },
+    {
+      "id": "7300E10109D19BF1E87ACE63D3A79CD4ED6B9851C37D93ED94DE9BD41CF56835",
+      "name": "fixCleanup3_5_0",
+      "rippled_version": "3.5.0",
       "retired": false,
       "obsolete": false,
       "threshold": "28/35",
-      "consensus": "0.00%",
+      "consensus": "8.57%",
       "voted": {
-        "count": 0,
-        "validators": []
+        "count": 6,
+        "validators": [
+          {
+            "signing_key": "n94a894ARPe5RdcaRgdMBB9gG9ukS5mqsd7q2oNmC1NKqtZqEJnb",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9KQqPTYJN2qqeNgaqQGNFhJqyiDqxBntp2qbkFsxt9oUqYGXjuc",
+            "ledger_index": "108806655",
+            "unl": false
+          },
+          {
+            "signing_key": "n9L996F3HA2t8jL4WhRfkaj55zXJmYnQsAiqoPPCu1WjrYy8C6wm",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9Lx3VU74ghkm29Gg5ay3xzynDhpUqaH8BLMFYc3MBrWT8pxKWk4",
+            "ledger_index": "108807167",
+            "unl": false
+          },
+          {
+            "signing_key": "n9LY8MFrFKudddAjrs3BZ33SwqCypV4aYqP7sH3VKgaJSz3aJUwL",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          },
+          {
+            "signing_key": "n9McDrz9tPujrQK3vMXJXzuEJv1B8UG3opfZEsFA8t6QxdZh1H6m",
+            "ledger_index": "108807167",
+            "unl": "vl.ripple.com"
+          }
+        ]
       }
     },
     {
@@ -2027,136 +2065,51 @@
       "name": "fixXChainRewardRounding",
       "rippled_version": "2.2.0",
       "retired": false,
-      "obsolete": false,
+      "obsolete": true,
       "threshold": "28/35",
-      "consensus": "31.43%",
+      "consensus": "0.00%",
       "voted": {
-        "count": 25,
+        "count": 8,
         "validators": [
           {
             "signing_key": "n94NmYJ5BW9VRZiBziUgEjGXQDm1aP16yDPTVzsmipCsA6315b6F",
-            "ledger_index": "107033087",
+            "ledger_index": "108588799",
             "unl": false
           },
           {
             "signing_key": "n94QdD6ZAz84rgHJvKXGGNPySYTqPqNnWzvrZrrB3JcdESQNtd8z",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n94rGrfuwvYTS1HEeWboW2nGvAQgVDpiD8id2pLWSHFVggBRpQRE",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n94RkpbJYRYQrWUmL8PAVQ1XTVKtfyKkLm8C6SWzWPcKEbuNb6EV",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9JiUqAXcHFzNFtdJ9uYeNZsdJTs1LGf4zr98bN7mWHxdtDpijAB",
-            "ledger_index": "107033087",
+            "signing_key": "n94sbYhKKczwVvXZb1VDg6mkYQuS3UjDAYwPeBHJYfDgw5kSTgS7",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
             "signing_key": "n9JvsY3yhCdsHe3JsVTwvCtvKnchg2eridHLWdBdWf8VkpZSqqS9",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9K6kjnk3m17gaMeHKxgCp7zkGsxrdpKTkuLXYp8jryDywnYXY8Z",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9KAE7DUEB62ZQ3yWzygKWWqsj7ZqchW5rXg63puZA46k7WzGfQu",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9KE55fz1jF3UAgd4Xbq3LyuqriyAWn8Z6YvvnK8hx3Q3qt5KDFa",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9Knrjv6XofqZJi56fjkWxoUJ9KURyvNTf8RQs1vjHZdr7zZf6js",
-            "ledger_index": "106564095",
-            "unl": false
-          },
-          {
-            "signing_key": "n9KRttNtSJ2NHX7P2RkoYpqf2cxhDfkcGCFswarLqHdjjfjPJFJB",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9L3nFdjPppHZe1UT4TSSr8sskJBdAKXsrN8zw8rwytLPaZSPMwV",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9L996F3HA2t8jL4WhRfkaj55zXJmYnQsAiqoPPCu1WjrYy8C6wm",
-            "ledger_index": "107033087",
-            "unl": false
-          },
-          {
-            "signing_key": "n9LabXG8Vo7SfrUcZudeDCuFvWXW5TXbhUSYwgqmgYMFpUYuMN87",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9LbPrCy3SC2n6YsxYd7MAABKptTbrk4kNQYKQKc3PWphUWNRPXS",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9LgeaZHS8XBgMrFinacxKNn28mdbknFoP1g1woMJXvtEFoXxivr",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
             "signing_key": "n9Lgkq8mZXY5j4ns6MY2GmTMZjL7C5smsjM3Nmxbzzk5sry9mgD4",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
             "signing_key": "n9Li3nhouMDBu1cw7PDa4Dh8QAQzBLNXoStpMdZ96T5W1bfKWpX2",
-            "ledger_index": "107033087",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n9LkWXS9HEY9adzT4y4J4Fbc1EFpKfuLf1gj2sTAktgZRukJcFiS",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9LnmfJ7vXGyeoWu2wgarmRNcyTjdTHX6re1AZn98h7uEPxeQADD",
-            "ledger_index": "107033087",
+            "signing_key": "n9LjgnqcgcucqykQfc5ZRhahU2nKdAfQ6grxZAZv5viLKAzHdRC9",
+            "ledger_index": "108807167",
             "unl": false
           },
           {
-            "signing_key": "n9LvxiHe5wve7yLe1R1MagKboVs5WrWSJMEsXtJrfqtAwCswjKsd",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9M2UqXLK25h9YEQTskmCXbWPGhQmB1pFVqeXia38UwLaL838VbG",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9McDrz9tPujrQK3vMXJXzuEJv1B8UG3opfZEsFA8t6QxdZh1H6m",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
-          },
-          {
-            "signing_key": "n9MLGK3YiSFTVGGs8nhiyANMhNAxWJbhYrJ57CJhTMWZ4aPuM3RE",
-            "ledger_index": "107033087",
+            "signing_key": "n9MZqaFETiwsvb1MdmXdjo1QK9eEsxitwrcNecGW2r8UBQE2pQvz",
+            "ledger_index": "108807167",
             "unl": false
-          },
-          {
-            "signing_key": "n9MZ7EVGKypqdyNguP31xSqhFqDBF4V5FESLMmLiGrBJ3khP2AzQ",
-            "ledger_index": "107033087",
-            "unl": "vl.ripple.com"
           }
         ]
       }
