@@ -17,7 +17,7 @@ labels:
 
 キーを生成および管理するには、以下のメソッドを使用します。
 
-* **[`validation_create`](key-generation-methods/validation_create.md)** - `xrpld`のノードキーペアを生成します。（バリデータは、このメソッドで生成したキーではなく[トークン](../../../infrastructure/configuration/server-modes/run-xrpld-as-a-validator.md)を使用してください。）
+* **[`validation_create`](key-generation-methods/validation_create.md)** - `xrpld`のノードキーペアを生成します。（バリデータは、このメソッドで生成したキーではなく[トークン](../../../infrastructure/configuration/server-modes/validator.md)を使用してください。）
 * **[`wallet_propose`](key-generation-methods/wallet_propose.md)** - 新規アカウントのキーを生成します。
 
 

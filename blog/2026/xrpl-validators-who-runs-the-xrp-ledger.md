@@ -33,7 +33,7 @@ All validators on XRPL keep the network safe, stable, and secure by running dedi
 
 UNL validators, specifically, are relied on by all other validators who use them to assess agreement. The stability and reliability of a validator is dependent on a nominated set of peers (other validator nodes) which it assesses agreement with. Most validators use the UNL validators for this peer assessment work. This results in the UNL ensuring reliability, stability and governance of the network.
 
-UNL validators are globally distributed and include universities, exchanges and companies, non-profits and independent market participants and operators that build on the XRP Ledger, with servers across Europe, North America, Asia-Pacific and the Middle East. The current validator list is public. Anyone can see who is validating right now and how each one is voting by visiting [XRPScan](https://xrpscan.com/validators). Learn more about [how validators run](/docs/infrastructure/configuration/server-modes/run-xrpld-as-a-validator).
+UNL validators are globally distributed and include universities, exchanges and companies, non-profits and independent market participants and operators that build on the XRP Ledger, with servers across Europe, North America, Asia-Pacific and the Middle East. The current validator list is public. Anyone can see who is validating right now and how each one is voting by visiting [XRPScan](https://xrpscan.com/validators). Learn more about [how validators run](/docs/infrastructure/configuration/server-modes/validator).
 
 
 ## What does it take to become a UNL validator?
@@ -96,7 +96,7 @@ Every server applies the same rules to every transaction. Each operator secures 
 ## Get involved
 
 * [Learn how the UNL works](/docs/concepts/consensus-protocol/unl)
-* [Run xrpld as a Validator](/docs/infrastructure/configuration/server-modes/run-xrpld-as-a-validator)
+* [Run xrpld as a Validator](/docs/infrastructure/configuration/server-modes/validator)
 * [Validator list on XRPScan](https://xrpscan.com/validators)
 * [Read the XRP Ledger Foundation's criteria for UNL Validators](https://github.com/XRPLF/unl/blob/main/docs/UNL-application-guide.md)
 * [Learn how Consensus works](/docs/concepts/consensus-protocol)
