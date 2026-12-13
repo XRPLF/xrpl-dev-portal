@@ -76,17 +76,19 @@ A single {% code-page-name /%} transaction can make several loan payments at onc
 
 | Regular Payments Covered by `Amount` | Cost Before Load Scaling |
 |:-------------------------------------|:-------------------------|
-| 1 to 5                               | {% $env.PUBLIC_BASE_FEE %} |
+| 5 or fewer                           | {% $env.PUBLIC_BASE_FEE %} |
 | 6 to 10                              | {% $env.PUBLIC_BASE_FEE %} × 2 |
 | 11 to 15                             | {% $env.PUBLIC_BASE_FEE %} × 3 |
 | ...                                  | ... |
 | 96 or more                           | {% $env.PUBLIC_BASE_FEE %} × 20 |
 
+If the `Fee` is lower than the required cost, the server rejects the transaction with the result code `telINSUF_FEE_P`.
+
 The number of payments is calculated as follows:
 
-- The size of one regular payment is the `PeriodicPayment` of the `Loan` entry, rounded up to the precision that the loan uses, plus the `LoanServiceFee`.
+- The size of one regular payment is the `PeriodicPayment` of the `Loan` entry, rounded up to the next whole number (or to the loan's `LoanScale` for trust line tokens), plus the `LoanServiceFee`.
 - The `Amount` is divided by the size of one regular payment, and the result is rounded down to a whole number. If the `tfLoanOverpayment` flag is enabled, the result is rounded up instead.
-- The cost stops increasing at 20 times the standard cost, because a single transaction processes at most 100 payments.
+- The cost stops increasing at 20 times the standard cost, because a single transaction processes at most 100 payments. {% amendment-disclaimer name="fixCleanup3_1_3" mode="updated" /%}
 
 If the transaction is [multi-signed](../../../../concepts/accounts/multi-signing.md), the standard cost includes the additional cost for each signature, so that part is multiplied too.
 
