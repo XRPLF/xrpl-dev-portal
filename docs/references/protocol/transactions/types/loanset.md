@@ -116,16 +116,18 @@ Transactions of the {% code-page-name /%} type support additional values in the 
 
 ## Special Transaction Cost
 
-A {% code-page-name /%} transaction is signed by two parties, so it requires a higher than usual [transaction cost][]. In addition to the standard transaction cost, the transaction must pay {% $env.PUBLIC_BASE_FEE %} for each signature in the `CounterpartySignature` field:
+A {% code-page-name /%} transaction is signed by two parties, so it requires a higher than usual [transaction cost][]. In addition to the standard transaction cost, the transaction must pay {% $env.PUBLIC_BASE_FEE %} for each signature in the `CounterpartySignature` field.
+
+If the first party signs with a single signature, the total cost is as follows:
 
 | How the Counterparty Signs               | Cost Before Load Scaling |
 |:-----------------------------------------|:-------------------------|
 | With a single signature (`TxnSignature`) | {% $env.PUBLIC_BASE_FEE %} × 2 |
 | With multiple signatures (`Signers`)     | {% $env.PUBLIC_BASE_FEE %} × (1 + Number of Signatures in `Signers`) |
 
-If the `Fee` is lower than the required cost, the server rejects the transaction with the result code `telINSUF_FEE_P`.
+If the first party [multi-signs](../../../../concepts/accounts/multi-signing.md) the transaction instead, add {% $env.PUBLIC_BASE_FEE %} to these amounts for each of the first party's signatures, as with any multi-signed transaction.
 
-If the first party [multi-signs](../../../../concepts/accounts/multi-signing.md) the transaction, the usual additional cost for each of their signatures also applies.
+If the `Fee` is lower than the required cost, the server rejects the transaction with the result code `telINSUF_FEE_P`.
 
 The first party sets the `Fee` field, and it can't be changed after they sign. The first party must set a `Fee` that is enough for the way the counterparty signs.
 
