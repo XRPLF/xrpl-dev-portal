@@ -1,0 +1,31 @@
+{
+    "Account": "rhVouAMSgAD8zRs6twspBandsYRachKjFN",
+    "Amount": "100109",
+    "Amount2": {
+        "currency": "524C555344000000000000000000000000000000",
+        "issuer": "rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De",
+        "value": "0.0791734733"
+    },
+    "Asset": {
+        "currency": "0000000000000000000000000000000000000000"
+    },
+    "Asset2": {
+        "currency": "524C555344000000000000000000000000000000",
+        "issuer": "rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De"
+    },
+    "Fee": "12",
+    "Flags": 1048576,
+    "LastLedgerSequence": 108956198,
+    "Memos": [
+        {
+            "Memo": {
+                "MemoData": "5472616E73616374696F6E20696E697469617465642076696120786D61676E657469632E6F72673B"
+            }
+        }
+    ],
+    "Sequence": 108955994,
+    "SigningPubKey": "029753C6F78A8CE3D660065D2E4D360C036EEBA968996BA9891EFA23909BFEA0AB",
+    "SourceTag": 10011010,
+    "TransactionType": "AMMDeposit",
+    "TxnSignature": "30440220780B1948253DE3D5D90EA8A5EF8728552FE9F362D8AFD873865E584B723E9B2802206887139201A76A7A5E6C866A5E572AF29FD519F1359C6C62FA0471EEE0202ADB"
+}
