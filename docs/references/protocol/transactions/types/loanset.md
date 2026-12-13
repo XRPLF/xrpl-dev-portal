@@ -123,6 +123,8 @@ A {% code-page-name /%} transaction is signed by two parties, so it requires a h
 | With a single signature (`TxnSignature`) | {% $env.PUBLIC_BASE_FEE %} × 2 |
 | With multiple signatures (`Signers`)     | {% $env.PUBLIC_BASE_FEE %} × (1 + Number of Signatures in `Signers`) |
 
+If the `Fee` is lower than the required cost, the server rejects the transaction with the result code `telINSUF_FEE_P`.
+
 If the first party [multi-signs](../../../../concepts/accounts/multi-signing.md) the transaction, the usual additional cost for each of their signatures also applies.
 
 The first party sets the `Fee` field, and it can't be changed after they sign. The first party must set a `Fee` that is enough for the way the counterparty signs.
