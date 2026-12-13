@@ -32,7 +32,7 @@ Loans created after the [LendingProtocolV1_1 amendment][] is enabled can only be
 {
   "TransactionType": "LoanSet",
   "Account": "rEXAMPLE9AbCdEfGhIjKlMnOpQrStUvWxYz",
-  "Fee": "12",
+  "Fee": "20",
   "Flags": 0,
   "LastLedgerSequence": 7108682,
   "Sequence": 8,
@@ -112,6 +112,20 @@ Transactions of the {% code-page-name /%} type support additional values in the 
 | Flag Name | Hex Value | Decimal Value | Description |
 |:----------|:----------|:--------------|:------------|
 | `tfLoanOverpayment` | `0x00010000` | 65536 | Indicates that the loan supports overpayments. |
+
+
+## Special Transaction Cost
+
+A {% code-page-name /%} transaction is signed by two parties, so it requires a higher than usual [transaction cost][]. In addition to the standard transaction cost, the transaction must pay {% $env.PUBLIC_BASE_FEE %} for each signature in the `CounterpartySignature` field:
+
+| How the Counterparty Signs               | Cost Before Load Scaling |
+|:-----------------------------------------|:-------------------------|
+| With a single signature (`TxnSignature`) | {% $env.PUBLIC_BASE_FEE %} × 2 |
+| With multiple signatures (`Signers`)     | {% $env.PUBLIC_BASE_FEE %} × (1 + Number of Signatures in `Signers`) |
+
+If the first party [multi-signs](../../../../concepts/accounts/multi-signing.md) the transaction, the usual additional cost for each of their signatures also applies.
+
+The first party sets the `Fee` field, and it can't be changed after they sign. The first party must set a `Fee` that is enough for the way the counterparty signs.
 
 
 ## Error Cases
