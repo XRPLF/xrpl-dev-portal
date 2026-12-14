@@ -1,15 +1,15 @@
 ---
 name: generate-release-notes
-description: Generate and sort rippled release notes from GitHub commit history
+description: Generate and sort xrpld release notes from GitHub commit history
 argument-hint: --from <ref> --to <ref> [--date YYYY-MM-DD] [--output <path>]
 allowed-tools: Bash, Read, Edit, Write, Grep, Glob
 model: "claude-opus-4-8[1m]"
 effort: max
 ---
 
-# Generate rippled Release Notes
+# Generate xrpld Release Notes
 
-This skill generates a draft release notes blog post for a new rippled version, then sorts the entries into the correct subsections.
+This skill generates a draft release notes blog post for a new xrpld version, then sorts the entries into the correct subsections.
 
 ## Execution constraints
 
@@ -117,20 +117,20 @@ After sorting, reformat each entry to match the release notes style.
 
 **Amendment entries** should follow this format:
 ```markdown
-- **amendmentName**: Description of what the amendment does. ([#1234](https://github.com/XRPLF/rippled/pull/1234))
+- **amendmentName**: Description of what the amendment does. ([#1234](https://github.com/XRPLF/xrpld/pull/1234))
 ```
 - Use more detail for amendment descriptions since they are the most important. Use present tense.
 - If there are multiple entries for the same amendment, merge into one, prioritizing the entry that describes the actual amendment.
 
 **Feature and Breaking Change entries** should follow this format:
 ```markdown
-- Description of the change. ([#1234](https://github.com/XRPLF/rippled/pull/1234))
+- Description of the change. ([#1234](https://github.com/XRPLF/xrpld/pull/1234))
 ```
 - Keep the description concise. Use past tense.
 
 **All other entries** should follow this format:
 ```markdown
-- The PR title of the entry. ([#1234](https://github.com/XRPLF/rippled/pull/1234))
+- The PR title of the entry. ([#1234](https://github.com/XRPLF/xrpld/pull/1234))
 ```
 - Copy the PR title as-is. Only fix capitalization, remove conventional commit prefixes (fix:, feat:, ci:, refactor:, docs:, test:, chore:, build:), and adjust to past tense if needed. Do NOT rewrite, paraphrase, or summarize.
 

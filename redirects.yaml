@@ -1252,7 +1252,7 @@ build-run-rippled-in-reporting-mode.html:
 capacity-planning.html:
     to: /docs/infrastructure/installation/capacity-planning
 rippled-1-3-migration-instructions.html:
-    to: /docs/infrastructure/installation/rippled-1-3-migration-instructions
+    to: /docs/infrastructure/installation/
 configure-rippled.html:
     to: /docs/infrastructure/configuration/
 server-modes.html:
