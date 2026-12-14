@@ -1,56 +1,10 @@
 {
   "tutorials": [
     {
-      "path": "/docs/tutorials/payments/send-xrp/",
-      "title": "Send XRP",
-      "description": "Learn how to send test payments right from your browser.",
-      "lastModified": "2026-12-11T04:12:57.000Z",
-      "category": "payments",
-      "labels": [
-        "XRP",
-        "Payments"
-      ],
-      "languages": [
-        "javascript",
-        "python",
-        "java",
-        "php",
-        "go"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/payments/use-payment-channels/",
-      "title": "Use Payment Channels",
-      "description": "Payment Channels are an advanced feature for sending \"asynchronous\" XRP payments that can be divided into very small increments and settled later. This tutorial walks through the entire process of using a payment channel, with examples using the JSON-RPC API of a local xrpld server.",
-      "lastModified": "2026-12-11T04:12:57.000Z",
-      "category": "payments",
-      "labels": [
-        "Payment Channels",
-        "Smart Contracts"
-      ],
-      "languages": [
-        "javascript",
-        "python"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/get-started/get-started-java/",
-      "title": "Get Started Using Java Library",
-      "description": "Build a Java app that interacts with the XRP Ledger.",
-      "lastModified": "2026-12-03T18:35:21.000Z",
-      "category": "get-started",
-      "labels": [
-        "Development"
-      ],
-      "languages": [
-        "java"
-      ]
-    },
-    {
       "path": "/docs/tutorials/defi/dex/add-assets-to-amm-in-javascript/",
       "title": "Add Assets to an AMM in JavaScript",
       "description": "Deposit assets into an existing Automated Market Maker (AMM), vote on its trading fee, and redeem LP tokens using JavaScript.",
-      "lastModified": "2026-11-26T13:58:00.000Z",
+      "lastModified": "2026-11-03T19:19:55.000Z",
       "category": "defi",
       "labels": [],
       "languages": [
@@ -61,69 +15,11 @@
       "path": "/docs/tutorials/defi/dex/use-amm-auction-slot-for-lower-fees/",
       "title": "Use the AMM Auction Slot for Lower Fees",
       "description": "Bid on an Automated Market Maker (AMM) auction slot to trade against the pool at a discounted fee.",
-      "lastModified": "2026-11-26T13:58:00.000Z",
+      "lastModified": "2026-11-03T19:19:55.000Z",
       "category": "defi",
       "labels": [],
       "languages": [
         "javascript"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/get-started/get-started-go/",
-      "title": "Get Started Using Go Library",
-      "description": "Build a Go application that interacts with the XRP Ledger.",
-      "lastModified": "2026-11-19T09:30:24.000Z",
-      "category": "get-started",
-      "labels": [
-        "Development"
-      ],
-      "languages": [
-        "go"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/get-started/get-started-php/",
-      "title": "Get Started Using PHP Library",
-      "description": "Build a PHP app that interacts with the XRP Ledger.",
-      "lastModified": "2026-11-18T16:20:14.000Z",
-      "category": "get-started",
-      "labels": [
-        "Development"
-      ],
-      "languages": [
-        "php"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/best-practices/transaction-sending/send-a-single-account-batch-transaction/",
-      "title": "Send a Single Account Batch Transaction",
-      "description": "Send a Batch transaction from a single account.",
-      "lastModified": "2026-11-05T16:12:41.000Z",
-      "category": "best-practices",
-      "labels": [
-        "Batch",
-        "Transactions"
-      ],
-      "languages": [
-        "javascript",
-        "python",
-        "go"
-      ]
-    },
-    {
-      "path": "/docs/tutorials/best-practices/transaction-sending/send-a-multi-account-batch-transaction/",
-      "title": "Send a Multi-Account Batch Transaction",
-      "description": "Send a Batch transaction containing transactions from multiple accounts.",
-      "lastModified": "2026-11-05T16:12:41.000Z",
-      "category": "best-practices",
-      "labels": [
-        "Batch",
-        "Transactions"
-      ],
-      "languages": [
-        "javascript",
-        "python",
-        "go"
       ]
     },
     {
@@ -371,6 +267,34 @@
       ]
     },
     {
+      "path": "/docs/tutorials/payments/use-payment-channels/",
+      "title": "Use Payment Channels",
+      "description": "Payment Channels are an advanced feature for sending \"asynchronous\" XRP payments that can be divided into very small increments and settled later. This tutorial walks through the entire process of using a payment channel, with examples using the JSON-RPC API of a local xrpld server.",
+      "lastModified": "2026-10-05T21:47:30.000Z",
+      "category": "payments",
+      "labels": [
+        "Payment Channels",
+        "Smart Contracts"
+      ],
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/get-started/get-started-go/",
+      "title": "Get Started Using Go Library",
+      "description": "Build a Go application that interacts with the XRP Ledger.",
+      "lastModified": "2026-09-25T10:06:32.000Z",
+      "category": "get-started",
+      "labels": [
+        "Development"
+      ],
+      "languages": [
+        "go"
+      ]
+    },
+    {
       "path": "/docs/tutorials/defi/lending/use-the-lending-protocol/manage-a-loan/",
       "title": "Manage a Loan",
       "description": "Impair and default a loan on the XRP Ledger.",
@@ -382,6 +306,24 @@
       "languages": [
         "javascript",
         "python",
+        "go"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/payments/send-xrp/",
+      "title": "Send XRP",
+      "description": "Learn how to send test payments right from your browser.",
+      "lastModified": "2026-09-25T10:06:32.000Z",
+      "category": "payments",
+      "labels": [
+        "XRP",
+        "Payments"
+      ],
+      "languages": [
+        "javascript",
+        "python",
+        "java",
+        "php",
         "go"
       ]
     },
@@ -737,6 +679,32 @@
       ],
       "languages": [
         "python"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/get-started/get-started-java/",
+      "title": "Get Started Using Java Library",
+      "description": "Build a Java app that interacts with the XRP Ledger.",
+      "lastModified": "2026-06-17T20:46:52.000Z",
+      "category": "get-started",
+      "labels": [
+        "Development"
+      ],
+      "languages": [
+        "java"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/get-started/get-started-php/",
+      "title": "Get Started Using PHP Library",
+      "description": "Build a PHP app that interacts with the XRP Ledger.",
+      "lastModified": "2026-06-17T20:46:52.000Z",
+      "category": "get-started",
+      "labels": [
+        "Development"
+      ],
+      "languages": [
+        "php"
       ]
     },
     {
@@ -1158,6 +1126,34 @@
         "javascript",
         "python"
       ]
+    },
+    {
+      "path": "/docs/tutorials/best-practices/transaction-sending/send-a-single-account-batch-transaction/",
+      "title": "Send a Single Account Batch Transaction",
+      "description": "Send a Batch transaction from a single account.",
+      "lastModified": "2025-08-18T20:38:57.000Z",
+      "category": "best-practices",
+      "labels": [
+        "Batch",
+        "Transactions"
+      ],
+      "languages": [
+        "javascript"
+      ]
+    },
+    {
+      "path": "/docs/tutorials/best-practices/transaction-sending/send-a-multi-account-batch-transaction/",
+      "title": "Send a Multi-Account Batch Transaction",
+      "description": "Send a Batch transaction containing transactions from multiple accounts.",
+      "lastModified": "2025-08-18T20:38:57.000Z",
+      "category": "best-practices",
+      "labels": [
+        "Batch",
+        "Transactions"
+      ],
+      "languages": [
+        "javascript"
+      ]
     }
   ],
   "categories": [
@@ -1200,13 +1196,13 @@
   ],
   "translations": {
     "ja": {
-      "/docs/tutorials/payments/send-xrp/": {
-        "title": "XRPの送金",
-        "description": "Test Netを使用してXRPの送金をテストします。"
-      },
       "/docs/tutorials/payments/use-payment-channels/": {
         "title": "Payment Channelの使用",
         "description": "Payment Channelは、少額の単位に分割可能な「非同期」のXRPペイメントを送信し、後日決済する高度な機能です。このチュートリアルでは、全体的なPayment Channelの使用方法を、ローカルのxrpldサーバのJSON-RPC APIを使用する例を使って説明します。"
+      },
+      "/docs/tutorials/payments/send-xrp/": {
+        "title": "XRPの送金",
+        "description": "Test Netを使用してXRPの送金をテストします。"
       },
       "/docs/tutorials/advanced-developer-topics/client-library-development/monitor-incoming-payments-with-websocket/": {
         "title": "WebSocketを使用した着信ペイメントの監視",
