@@ -38,39 +38,39 @@ labels:
 
 XRP Ledgerは、各トランザクションについて、以下のすべての不変条件をチェックします。
 
-[[ソース]](https://github.com/XRPLF/rippled/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L110 "ソース")
+[[ソース]](https://github.com/XRPLF/xrpld/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L110 "ソース")
 
 - [トランザクション手数料チェック](#トランザクション手数料チェック)
 
-[[ソース]](https://github.com/XRPLF/rippled/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L128 "ソース")
+[[ソース]](https://github.com/XRPLF/xrpld/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L128 "ソース")
 
 - [XRPは作成されません](#xrpは作成されません)
 
-[[ソース]](https://github.com/XRPLF/rippled/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L148 "ソース")
+[[ソース]](https://github.com/XRPLF/xrpld/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L148 "ソース")
 
 - [アカウントルートが削除されていない](#アカウントルートが削除されていない)
 
-[[ソース]](https://github.com/XRPLF/rippled/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L194 "ソース")
+[[ソース]](https://github.com/XRPLF/xrpld/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L194 "ソース")
 
 - [XRPの残高確認](#xrpの残高確認)
 
-[[ソース]](https://github.com/XRPLF/rippled/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L210 "ソース")
+[[ソース]](https://github.com/XRPLF/xrpld/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L210 "ソース")
 
 - [レジャーエントリ形式の一致](#レジャーエントリ形式の一致)
 
-[[ソース]](https://github.com/XRPLF/rippled/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L229 "ソース")
+[[ソース]](https://github.com/XRPLF/xrpld/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L229 "ソース")
 
 - [XRPのトラストラインはありません](#xrpのトラストラインはありません)
 
-[[ソース]](https://github.com/XRPLF/rippled/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L267 "ソース")
+[[ソース]](https://github.com/XRPLF/xrpld/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L267 "ソース")
 
 - [不正なオファーでない](#不正なオファーでない)
 
-[[ソース]](https://github.com/XRPLF/rippled/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L283 "ソース")
+[[ソース]](https://github.com/XRPLF/xrpld/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L283 "ソース")
 
 - [0のエスクローでない](#0のエスクローでない)
 
-[[ソース]](https://github.com/XRPLF/rippled/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L300 "ソース")
+[[ソース]](https://github.com/XRPLF/xrpld/blob/dcd2ff0b5f2019c40c3f38640e751426df97d3c8/include/xrpl/tx/invariants/InvariantCheck.h#L300 "ソース")
 
 - [有効な新規アカウントルート](#有効な新規アカウントルート)
 

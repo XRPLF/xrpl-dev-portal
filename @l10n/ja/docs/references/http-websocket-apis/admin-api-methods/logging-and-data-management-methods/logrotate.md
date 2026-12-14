@@ -13,7 +13,7 @@ labels:
 
 通常、Linuxシステムには、[`logrotate`](https://linux.die.net/man/8/logrotate)プログラムがプリインストールされていますが、このコマンドとは異なります。アプリケーション固有のログローテーションスクリプトは、`/etc/logrotate.d`に配置されています。
 
-次のスクリプトは、`/etc/logrotate.d/rippled`として作成できるサンプルです。
+次のスクリプトは、`/etc/logrotate.d/xrpld`として作成できるサンプルです。
 
 ```logrotate
 /var/log/xrpld/*.log {
@@ -35,7 +35,7 @@ labels:
 
 保持するログの量に応じて、`minsize`や`rotate`などのパラメーターを構成できます。`xrpld.cfg`ファイルの`log_level`設定を使用して、サーバのログの詳細度を設定します。このサンプルスクリプトは標準の`log_level`に基づいており、約2週間分のログを圧縮形式で保存します。
 
-`rippled` 1.3以降、スクリプト`/etc/logrotate.d/rippled`は、DEBおよびRPMパッケージによって自動的にインストールされます。この設定は、必要に応じて変更できます。パッケージのアップグレード時に変更内容が上書きされることはありません。
+`rippled` 1.3以降、スクリプト`/etc/logrotate.d/xrpld`は、DEBおよびRPMパッケージによって自動的にインストールされます。この設定は、必要に応じて変更できます。パッケージのアップグレード時に変更内容が上書きされることはありません。
 
 {% admonition type="info" name="注記" %}システムのlogrotateスクリプトは、アプリケーションごとに1つしか持てません。同じディレクトリを処理するログローテーションが他にないことを確認してください。{% /admonition %}
 

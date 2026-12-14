@@ -56,7 +56,7 @@ The request includes the following parameters:
 
 | `Field`        | Type                 | Required? | Description |
 |:---------------|:---------------------|:----------|-------------|
-| `account`      | String - [Address][] | Yes       | Look up currencies this account can send or receive. {% badge href="https://github.com/XRPLF/rippled/releases/tag/1.11.0" %}Updated in: rippled 1.11.0{% /badge %} |
+| `account`      | String - [Address][] | Yes       | Look up currencies this account can send or receive. {% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.11.0" %}Updated in: rippled 1.11.0{% /badge %} |
 | `ledger_hash`  | String               | No        | The unique hash of the ledger version to use. (See [Specifying Ledgers][]) |
 | `ledger_index` | Number or String     | No        | The [ledger index][] of the ledger to use, or a shortcut string to choose a ledger automatically. (See [Specifying Ledgers][]) |
 | `limit`        | Number               | No        | The maximum number of entries to examine in one response from the account's owner directory. This counts every entry the account owns, so a response can list anywhere from zero to `limit` currencies. Must be within the inclusive range 10 to 10,000, and the default is 10,000. Positive values outside this range are replaced with the closest valid option, except on admin connections where the range isn't enforced. {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}New in: xrpld 3.5.0{% /badge %} |

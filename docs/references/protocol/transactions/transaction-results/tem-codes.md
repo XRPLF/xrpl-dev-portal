@@ -42,7 +42,7 @@ These codes indicate that the transaction was malformed, and cannot succeed acco
 | `temINVALID_FLAG`             | The transaction includes a [Flag](../common-fields.md#flags-field) that does not exist, or includes a contradictory combination of flags. |
 | `temMALFORMED`                | Unspecified problem with the format of the transaction. |
 | `temREDUNDANT`                | The transaction would do nothing; for example, it is sending a payment directly to the sending account, or creating an offer to buy and sell the same currency from the same issuer. |
-| `temREDUNDANT_SEND_MAX`       | {% badge href="https://github.com/XRPLF/rippled/releases/tag/0.28.0" %}Removed in: rippled 0.28.0{% /badge %} |
+| `temREDUNDANT_SEND_MAX`       | {% badge href="https://github.com/XRPLF/xrpld/releases/tag/0.28.0" %}Removed in: rippled 0.28.0{% /badge %} |
 | `temRIPPLE_EMPTY`             | The [Payment transaction][] includes an empty `Paths` field, but paths are necessary to complete this payment. |
 | `temSEQ_AND_TICKET`           | The transaction contains both a `TicketSequence` field and a non-zero `Sequence` value. A transaction cannot include both. {% amendment-disclaimer name="TicketBatch" /%} |
 | `temBAD_WEIGHT`               | The [SignerListSet transaction][] includes a `SignerWeight` that is invalid, for example a zero or negative value. |

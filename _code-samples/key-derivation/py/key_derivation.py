@@ -276,7 +276,7 @@ def compress_secp256k1_public(point):
 def swap_byte_order(buf):
     """
     Swap the byte order of a bytes object.
-    The rippled implementation of RFC-1751 uses the reversed byte order as the
+    The xrpld implementation of RFC-1751 uses the reversed byte order as the
     examples included in the RFC-1751 spec (which doesn't mention byte order).
     """
     size = len(buf)
@@ -292,7 +292,7 @@ if __name__ == "__main__":
         "random seed.")
     p.add_argument("--unswap", "-u", default=False, action="store_true",
         help="If specified, preserve the byte order of RFC-1751 encoding"+
-        "/decoding. Not compatible with rippled's RFC-1751 implementation.")
+        "/decoding. Not compatible with xrpld's RFC-1751 implementation.")
     args = p.parse_args()
 
     seed = Seed(args.secret, correct_rfc1751=args.unswap)
@@ -302,7 +302,7 @@ if __name__ == "__main__":
     Seed (base58): {base58}
     Seed (hex): {hex}
     Seed (true RFC-1751): {rfc1751_true}
-    Seed (rippled RFC-1751): {rfc1751_rippled}
+    Seed (xrpld RFC-1751): {rfc1751_xrpld}
     Ed25519 Secret Key (hex): {ed25519_secret}
     Ed25519 Public Key (hex): {ed25519_public}
     Ed25519 Public Key (base58 - Account): {ed25519_pub_base58}
@@ -314,7 +314,7 @@ if __name__ == "__main__":
             base58=seed.encode_base58(),
             hex=seed.encode_hex(),
             rfc1751_true=seed.encode_rfc1751(correct_rfc1751=True),
-            rfc1751_rippled=seed.encode_rfc1751(correct_rfc1751=False),
+            rfc1751_xrpld=seed.encode_rfc1751(correct_rfc1751=False),
             ed25519_secret=seed.ed25519_secret_key.hex().upper(),
             ed25519_public=seed.ed25519_public_key.hex().upper(),
             secp256k1_secret=seed.secp256k1_secret_key.hex().upper(),

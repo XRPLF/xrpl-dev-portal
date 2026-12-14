@@ -7,7 +7,7 @@ labels:
 # ledger_cleaner
 {% source-link path="src/xrpld/rpc/handlers/admin/data/LedgerCleaner.cpp" /%}
 
-The `ledger_cleaner` command controls the {% source-link name="Ledger Cleaner" path="src/xrpld/app/ledger#the-ledger-cleaner" /%}, an asynchronous maintenance process that can find and repair corruption in `rippled`'s database of ledgers.
+The `ledger_cleaner` command controls the {% source-link name="Ledger Cleaner" path="src/xrpld/app/ledger#the-ledger-cleaner" /%}, an asynchronous maintenance process that can find and repair corruption in `xrpld`'s database of ledgers.
 
 _The `ledger_cleaner` method is an [admin method](../index.md) that cannot be run by unprivileged users._
 

@@ -293,7 +293,7 @@ Headers
 | `load_factor_server`             | 数値        | （省略される場合があります）サーバ、クラスター、ネットワークへの負荷に基づいてサーバが適用している負荷係数。[オープンレジャーコスト](../../../../concepts/transactions/transaction-cost.md#オープンレジャーコスト)は考慮されません。 |
 | `network_ledger`                 | 文字列      | （省略される場合があります）[`--net`パラメーターを指定してサーバを起動](../../../../infrastructure/commandline-usage.md)した場合、サーバがネットワークと同期している間、このフィールドには文字列`waiting`が入ります。それ以外の場合、このフィールドは省略されます。 |
 | `peers`                          | 数値        | このサーバが現在接続している他の`xrpld`サーバの数。 |
-| `ports`                          | 配列        | サーバがAPIコマンドを待ち受けているポートの一覧。配列の各エントリは[ポート記述子オブジェクト](#ポート記述子オブジェクト) となります。 {% badge href="https://github.com/XRPLF/rippled/releases/tag/1.12.0" %}新規: rippled 1.12.0{% /badge %} |
+| `ports`                          | 配列        | サーバがAPIコマンドを待ち受けているポートの一覧。配列の各エントリは[ポート記述子オブジェクト](#ポート記述子オブジェクト) となります。 {% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.12.0" %}新規: rippled 1.12.0{% /badge %} |
 | `pubkey_node`                    | 文字列      | ピアツーピア通信のためにこのサーバを検証する際に使用される公開鍵。サーバを初めて起動すると、サーバにより _ノードキーペア_ が自動的に生成されます。（キーペアが削除されている場合、サーバは新しいキーペアを作成できます。）`[node_seed]`構成オプションを使用して構成ファイルの永続値を設定できます。これは[クラスター化](../../../../concepts/networks-and-servers/clustering.md)で便利です。 |
 | `pubkey_validator`               | 文字列      | _（管理者専用）_ このノードがレジャー検証の署名に使用する公開鍵。_検証キーペア_ は、`[validator_token]`構成フィールドまたは`[validation_seed]`構成フィールドから生成されます。 |
 | `server_state`                   | 文字列      | サーバのネットワークへの参加度を示す文字列。詳細は、[考えられるサーバの状態](../../api-conventions/xrpld-server-states.md)を参照してください。 |

@@ -8,7 +8,7 @@ labels:
 ---
 # Transaction Censorship Detection
 
-{% badge href="https://github.com/XRPLF/rippled/releases/tag/1.2.0" %}New in: rippled 1.2.0{% /badge %}
+{% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.2.0" %}New in: rippled 1.2.0{% /badge %}
 
 The XRP Ledger is designed to be censorship resistant. In support of this design, the XRP Ledger provides an automated transaction censorship detector that is available on all `xrpld` servers, enabling all participants to see if censorship is affecting the network.
 

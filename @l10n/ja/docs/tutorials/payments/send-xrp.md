@@ -312,8 +312,8 @@ client = JsonRpcClient("https://xrplcluster.com")
 
 {% tab label="Java" %}
 ```java
-final HttpUrl rippledUrl = HttpUrl.get("https://xrplcluster.com");
-XrplClient xrplClient = new XrplClient(rippledUrl);
+final HttpUrl xrpldUrl = HttpUrl.get("https://xrplcluster.com");
+XrplClient xrplClient = new XrplClient(xrpldUrl);
 ```
 {% /tab %}
 

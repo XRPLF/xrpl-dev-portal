@@ -7,7 +7,7 @@ labels:
 # manifest
 {% source-link path="src/xrpld/rpc/handlers/server_info/Manifest.cpp" /%}
 
-The {% code-page-name /%} method reports the current "manifest" information for a given validator public key. The "manifest" is a block of data that authorizes an ephemeral signing key with a signature from the validator's master key pair. {% badge href="https://github.com/XRPLF/rippled/releases/tag/1.7.0" %}Updated in: rippled 1.7.0{% /badge %}
+The {% code-page-name /%} method reports the current "manifest" information for a given validator public key. The "manifest" is a block of data that authorizes an ephemeral signing key with a signature from the validator's master key pair. {% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.7.0" %}Updated in: rippled 1.7.0{% /badge %}
 
 
 ### Request Format
@@ -122,7 +122,7 @@ Connecting to 127.0.0.1:5005
 
 {% /tabs %}
 
-<!-- Note, the CLI response above is mocked up to compensate for https://github.com/XRPLF/rippled/issues/3317 -->
+<!-- Note, the CLI response above is mocked up to compensate for https://github.com/XRPLF/xrpld/issues/3317 -->
 
 The response follows the [standard format][], with a successful result containing the following fields:
 

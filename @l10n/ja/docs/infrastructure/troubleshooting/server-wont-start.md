@@ -44,7 +44,7 @@ limit the number of simultaneous connections.
     systemctl start xrpld
     ```
 
-4. それでも`rippled`が起動しない場合は、`/etc/sysctl.conf`を開き、以下のカーネルレベル設定を付加します。
+4. それでも`xrpld`が起動しない場合は、`/etc/sysctl.conf`を開き、以下のカーネルレベル設定を付加します。
 
     ```
     fs.file-max = 65536
@@ -57,18 +57,20 @@ limit the number of simultaneous connections.
 
 ```text
 Loading: "/etc/xrpld/xrpld.cfg"
-Failed to open '"/etc/xrpld/xrpld.cfg"'.
-Terminating thread rippled: main: unhandled St13runtime_error 'Can not create "/var/opt/ripple"'
+Failed to read '"/etc/xrpld/xrpld.cfg"'.2: No such file or directory
+2026-Dec-11 21:24:49.310896112 UTC JobQueue:NFO Using 4  threads
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  Missing [node_db] entry in configuration file
 Aborted (core dumped)
 ```
 
 考えられる解決策:
 
-- 構成ファイル（デフォルトのロケーションは`/etc/xrpld/xrpld.cfg`）が存在しており、`rippled`プロセスを実行するユーザ（通常は`rippled`）にこのファイルの読み取り権限があることを確認します。
+- 構成ファイル（デフォルトのロケーションは`/etc/xrpld/xrpld.cfg`）が存在しており、`xrpld`プロセスを実行するユーザ（通常は`xrpld`）にこのファイルの読み取り権限があることを確認します。
 
 - `xrpld`ユーザが読み取ることができる構成ファイルを`$HOME/.config/xrpld/xrpld.cfg`に作成します（`$HOME`は`xrpld`ユーザのホームディレクトリを指しています）。
 
-    {% admonition type="success" name="ヒント" %}`rippled`リポジトリには、パケージのインストール時にデフォルトの構成として提供される{% source-link name="xrpld.cfgサンプルファイル" path="cfg/xrpld-example.cfg" /%}が含まれています。このファイルがない場合は、上記のリンク先からコピーできます。{% /admonition %}
+    {% admonition type="success" name="ヒント" %}`xrpld`リポジトリには、パケージのインストール時にデフォルトの構成として提供される{% source-link name="xrpld.cfgサンプルファイル" path="cfg/xrpld-example.cfg" /%}が含まれています。このファイルがない場合は、上記のリンク先からコピーできます。{% /admonition %}
 
 - `--conf`[コマンドラインオプション](../commandline-usage.md)を使用して、使用する構成ファイルのパスを指定します。
 
@@ -77,8 +79,9 @@ Aborted (core dumped)
 `xrpld`が起動時にクラッシュし、以下のようなエラーが出力される場合は、`xrpld`はプライマリ構成ファイルを読み取ることはできても、この構成ファイルに指定されている別のバリデータ構成ファイル（通常は`validators.txt`）を読み取ることができません。
 
 ```text
-Loading: "/home/rippled/.config/xrpld/xrpld.cfg"
-Terminating thread rippled: main: unhandled St13runtime_error 'The file specified in [validators_file] does not exist: /home/rippled/.config/xrpld/validators.txt'
+Loading: "/home/xrpld/.config/xrpld/xrpld.cfg"
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  The file specified in [validators_file] does not exist: /home/xrpld/.config/xrpld/validators.txt
 Aborted (core dumped)
 ```
 
@@ -86,7 +89,7 @@ Aborted (core dumped)
 
 - `validators.txt`ファイルが存在し、`xrpld`ユーザにこのファイルの読み取り権限があることを確認します。
 
-    {% admonition type="success" name="ヒント" %}`rippled`リポジトリには、パケージのインストール時にデフォルトの構成として提供される{% source-link name="validators.txtサンプルファイル" path="cfg/validators-example.txt" /%}が含まれています。このファイルがない場合は、上記のリンク先からコピーできます。{% /admonition %}
+    {% admonition type="success" name="ヒント" %}`xrpld`リポジトリには、パケージのインストール時にデフォルトの構成として提供される{% source-link name="validators.txtサンプルファイル" path="cfg/validators-example.txt" /%}が含まれています。このファイルがない場合は、上記のリンク先からコピーできます。{% /admonition %}
 
 - `xrpld.cfg`ファイルを編集し、`[validators_file]`設定を変更して、`validators.txt`ファイル（またはこれに相当するファイル）の正しいパスを指定します。ファイル名の前後に余分な空白があるかどうかを確認します。
 
@@ -106,12 +109,13 @@ Aborted (core dumped)
 `xrpld`が起動時にクラッシュし、以下のようなエラーが出力される場合は、その構成ファイルの`[database_path]`への書き込み権限がサーバにありません。
 
 ```text
-Loading: "/home/rippled/.config/xrpld/xrpld.cfg"
-Terminating thread rippled: main: unhandled St13runtime_error 'Can not create "/var/lib/xrpld/db"'
+Loading: "/home/xrpld/.config/xrpld/xrpld.cfg"
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  Can not create /var/lib/xrpld/db
 Aborted (core dumped)
 ```
 
-構成ファイルのパス（`/home/rippled/.config/xrpld/xrpld.cfg`）とデータベースのパス（`/var/lib/xrpld/db`）は、システムによっては異なる可能性があります。
+構成ファイルのパス（`/home/xrpld/.config/xrpld/xrpld.cfg`）とデータベースのパス（`/var/lib/xrpld/db`）は、システムによっては異なる可能性があります。
 
 考えられる解決策:
 
@@ -127,13 +131,18 @@ Aborted (core dumped)
 `xrpld`サーバの状態データベースが破損している場合に、以下のエラーが発生する可能性があります。これは、予期しないシャットダウンが行われた場合、またはデータベースのタイプをRocksDBからNuDBに変更したが構成ファイルの`path`設定と`[database_path]`設定を変更しなかった場合に発生する可能性があります。
 
 ```text
-2018-Aug-21 23:06:38.675117810 SHAMapStore:ERR state db error:
+2026-Dec-11 21:23:25.864637182 UTC SHAMapStore:ERR state db error:
   writableDbExists false archiveDbExists false
-  writableDb '/var/lib/xrpld/db/rocksdb/rippledb.11a9' archiveDb '/var/lib/xrpld/db/rocksdb/rippledb.2d73'
+  writableDb '/var/lib/xrpld/db/nudb/rippledb.eeb1ccff9002cdc5' archiveDb '/var/lib/xrpld/db/nudb/rippledb.01ce8fa7635d9b0e
 
-To resume operation, make backups of and remove the files matching /var/lib/xrpld/db/state* and contents of the directory /var/lib/xrpld/db/rocksdb
-
-Terminating thread rippled: main: unhandled St13runtime_error 'state db error'
+The existing data is in a corrupted state.
+To resume operation, remove the files matching /var/lib/xrpld/db/state* and contents of the directory /var/lib/xrpld/db/nudb
+Optionally, you can move those files to another
+location if you wish to analyze or back up the data.
+However, there is no guarantee that the data in its
+existing form is usable.
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  state db error
 ```
 
 この問題を修正する最も簡単な方法は、データベース全体を削除することです。あるいは、データベースを任意の場所にバックアップすることもできます。例:
@@ -167,7 +176,8 @@ path=/var/lib/xrpld/custom_nudb_path
 以下のようなエラーメッセージが出力される場合、`xrpld.cfg`ファイルの`[ledger_history]`と`online_delete`に矛盾する値が指定されています。
 
 ```text
-Terminating thread rippled: main: unhandled St13runtime_error 'online_delete must not be less than ledger_history (currently 3000)
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  online_delete must not be less than ledger_history (currently 3000)
 ```
 
 `[ledger_history]`設定は、サーバが埋め戻す履歴のレジャー数を表します。`online_delete`フィールド（`[node_db]`スタンザ）は、古い履歴を削除するときに維持する履歴のレジャー数を示します。サーバがダウンロードしようとしている履歴レジャーを削除しないようにするため、`online_delete`の値は`[ledger_history]`以上でなければなりません。
@@ -180,7 +190,8 @@ Terminating thread rippled: main: unhandled St13runtime_error 'online_delete mus
 以下のようなエラーが出力される場合は、`xrpld.cfg`ファイルの`node_size`設定の値が誤っています。
 
 ```text
-Terminating thread rippled: main: unhandled N5beast14BadLexicalCastE 'std::bad_cast'
+terminate called after throwing an instance of 'beast::BadLexicalCast'
+  what():  std::bad_cast
 ```
 
 `node_size`フィールドの有効なパラメーターは`tiny`、`small`、`medium`、`large`、`huge`です。詳細は、[ノードサイズ](../installation/capacity-planning.md#ノードサイズ)をご覧ください。

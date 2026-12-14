@@ -8,7 +8,7 @@ labels:
 ---
 # Configure StatsD
 
-`rippled` can export health and behavioral information about itself in [StatsD](https://github.com/statsd/statsd) format. Those metrics can be consumed and visualized through [`rippledmon`](https://github.com/ripple/rippledmon) or any other collector that accepts StatsD formatted metrics.
+`xrpld` can export health and behavioral information about itself in [StatsD](https://github.com/statsd/statsd) format. Those metrics can be consumed and visualized through [`rippledmon`](https://github.com/ripple/rippledmon) or any other collector that accepts StatsD formatted metrics.
 
 ## Configuration Steps
 
@@ -30,7 +30,7 @@ To enable StatsD on your `xrpld` server, perform the following steps:
     [insight]
     server=statsd
     address=192.0.2.0:8125
-    prefix=my_rippled
+    prefix=my_xrpld
     ```
 
     - For the `address`, use the IP address and port where `rippledmon` is listening. By default, this port is 8125.

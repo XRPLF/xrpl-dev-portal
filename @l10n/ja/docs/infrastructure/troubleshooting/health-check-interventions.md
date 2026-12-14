@@ -58,7 +58,7 @@ labels:
 - `server_state`
 - `validated_ledger`
 
-`rippled`サービスのみを再起動するには、`systemctl`を使ってください：
+`xrpld`サービスのみを再起動するには、`systemctl`を使ってください：
 
 ```
 $ sudo systemctl restart xrpld.service

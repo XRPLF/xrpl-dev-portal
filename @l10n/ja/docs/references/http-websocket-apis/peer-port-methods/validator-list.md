@@ -9,7 +9,7 @@ labels:
 ---
 # バリデータリストメソッド
 
-バリデータリストメソッドは特別なAPIエンドポイントで、`rippled`サーバが現在使用している信頼できるバリデータリストを取得します。これは多くの場合、サーバが信頼するバリデータの正確なリストを表します。{% badge href="https://github.com/XRPLF/rippled/releases/tag/1.5.0" %}新規: rippled 1.5.0{% /badge %}.
+バリデータリストメソッドは特別なAPIエンドポイントで、`xrpld`サーバが現在使用している信頼できるバリデータリストを取得します。これは多くの場合、サーバが信頼するバリデータの正確なリストを表します。{% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.5.0" %}新規: rippled 1.5.0{% /badge %}.
 
 [ピアクローラ](peer-crawler.md)と同様に、バリデータリストメソッドはデフォルトで非root権限で[ピアプロトコル](../../../concepts/networks-and-servers/peer-protocol.md)ポートから利用できます。
 
@@ -42,10 +42,10 @@ JSONオブジェクトには以下のフィールドがあります。
 | `blob`           | 文字列 | バリデータリストを表すBase64エンコードされたJSONデータ。 |
 | `signature`      | 文字列 | 16進数で表した`blob`データの署名。 |
 | `version`        | 数値   | このオブジェクトが使用するバリデータリストプロトコルのバージョン。現在のバージョンは **1** です。それ以上のバージョン番号は、バリデータリストプロトコルの以前のバージョンとの下位互換性を表します。 |
-| `public_key`     | 文字列 | このバリデータリストのデータを検証するために使用する公開鍵。これは32バイトのEd25519公開鍵で、先頭に`0xED`というバイトが付きます。{% badge href="https://github.com/XRPLF/rippled/releases/tag/1.7.0" %}新規: rippled 1.7.0{% /badge %}. |
+| `public_key`     | 文字列 | このバリデータリストのデータを検証するために使用する公開鍵。これは32バイトのEd25519公開鍵で、先頭に`0xED`というバイトが付きます。{% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.7.0" %}新規: rippled 1.7.0{% /badge %}. |
 
 ### マニフェストデータ
-[[ソース]](https://github.com/XRPLF/rippled/blob/242ce3e9e4280aa7f9e6292062117c8ccd8861c8/src/libxrpl/server/Manifest.cpp#L60-L88 "ソース")
+[[ソース]](https://github.com/XRPLF/xrpld/blob/242ce3e9e4280aa7f9e6292062117c8ccd8861c8/src/libxrpl/server/Manifest.cpp#L60-L88 "ソース")
 
 "マニフェスト"には、コンセンサスプロセスに関与する個人または組織（***バリデータ**または**リスト発行者**）を一意に識別する情報が含まれます。バリデータのマニフェストには、その[バリデータのトークン](../../../infrastructure/configuration/server-modes/run-xrpld-as-a-validator.md#3-enable-validation-on-your-xrpld-server)の _公開_ 情報が含まれます。リスト発行者のマニフェストはリスト発行者に関する情報を提供します。どちらも通常、XRP Ledgerの標準的な[バイナリフォーマット](../../protocol/binary-format.md)でバイナリにエンコードされます。(マニフェストの標準的なJSON形式はありません)。
 

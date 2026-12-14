@@ -75,7 +75,7 @@ function lookup_tx_final(api, tx_id, max_ledger, min_ledger) {
           api.off("ledgerClosed", ledger_listener)
           // Transaction found, not validated, but we should have a final result
           // by now.
-          // Work around https://github.com/ripple/rippled/issues/3727
+          // Work around https://github.com/XRPLF/xrpld/issues/3727
           if (await server_has_ledger_range(min_ledger, max_ledger)) {
             // Transaction should have been validated by now.
             reject({
@@ -106,7 +106,7 @@ function lookup_tx_final(api, tx_id, max_ledger, min_ledger) {
               // Transaction may yet be confirmed. This would not be a bad time
               // to resubmit the transaction just in case.
             } else {
-              // Work around https://github.com/ripple/rippled/issues/3750
+              // Work around https://github.com/XRPLF/xrpld/issues/3750
               if (await server_has_ledger_range(min_ledger, max_ledger)) {
                 reject({
                   failure_final: true,

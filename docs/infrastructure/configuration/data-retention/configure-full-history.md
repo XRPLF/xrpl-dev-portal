@@ -24,7 +24,7 @@ You do not need a full history server to participate in the network, validate tr
 If you transfer a database dump via Amazon S3, keep in mind that S3 limits individual objects to about 5 TB. This can be smaller than a full-history `nudb.dat` file, so split the file into smaller pieces before uploading. For example:
 
 ```
-split -b 1000000000000 --numeric-suffixes=1 nudb.dat /rippled/tmp/nudb.dat
+split -b 1000000000000 --numeric-suffixes=1 nudb.dat /xrpld/tmp/nudb.dat
 ```
 
 A full dump consists of `ledger.db`, `transaction.db`, `nudb/nudb.key`, and the split `nudb/nudb.dat.*` pieces.

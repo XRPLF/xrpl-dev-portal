@@ -415,7 +415,7 @@ func main() {
 
 	fmt.Print("Setting up tutorial: 4/7\r")
 
-	// LendingProtocolV1_1 (rippled 3.4.0) requires new loan brokers to use
+	// LendingProtocolV1_1 (xrpld 3.4.0) requires new loan brokers to use
 	// closed-ended vaults. Deposits must precede SubscriptionDate, loans must
 	// follow it, and the final loan payment must precede RedemptionDate by 60s.
 	// Allow two minutes for deposits and 400 days for the 12-month tutorial loan.

@@ -487,7 +487,7 @@ Use these web-based tools to assist during all stages of development, from getti
 Faucets: XRP Faucet
 Get credentials and test-XRP for XRP Ledger Testnet or Devnet.: XRP Ledger TestnetまたはDevnetでアカウントとテスト用XRPを取得しましょう。
 WebSocket Tool: Websocketツール
-Send sample requests and get responses from the rippled API.: サンプルリクエストを送信し、rippled APIからレスポンスを取得しましょう。
+Send sample requests and get responses from the xrpld API.: サンプルリクエストを送信し、xrpld APIからレスポンスを取得しましょう。
 XRP Ledger Explorer: XRP Ledgerエクスプローラ
 View validations of new ledger versions in real-time, chart the location of servers in the XRP Ledger.: 新しいレジャーバージョンの検証結果をリアルタイムで表示したり、XRP Ledgerサーバの位置をチャートで表示します。
 Transaction Sender: トランザクション送信ツール
@@ -937,7 +937,7 @@ Download the PDF and Assets: PDFとアセットをダウンロード
 A community-driven resource for all things XRPL.org: XRPとXRP Ledgerのあらゆるものを提供する、コミュニティ主体のリソース
 Full documentation index: 全ドキュメントの目次
 See Everything: 全てを見る
-rippled API Reference: rippled APIリファレンス
+xrpld API Reference: xrpld APIリファレンス
 XRP Faucet: XRP Faucet
 Getting Started with Python: Pythonを使ってみよう
 Websocket API Tool: Websocket APIツール

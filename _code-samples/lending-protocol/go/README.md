@@ -6,7 +6,7 @@ This directory contains Go examples demonstrating how to create a loan broker, c
 
 All commands should be run from this `go/` directory.
 
-The setup targets Devnet with the `LendingProtocolV1_1` and `fixCleanup3_4_0` amendments enabled (rippled 3.4.0). It creates a closed-ended vault, deposits during its subscription period, and waits about two minutes for the investment period before creating loans. The redemption date is 400 days later to allow the 12-month loan tutorial to run.
+The setup targets Devnet with the `LendingProtocolV1_1` and `fixCleanup3_4_0` amendments enabled (xrpld 3.4.0). It creates a closed-ended vault, deposits during its subscription period, and waits about two minutes for the investment period before creating loans. The redemption date is 400 days later to allow the 12-month loan tutorial to run.
 
 If you have setup data from an earlier version, remove `lending-setup.json` and run `go run ./lending-setup` to create a new vault. An existing vault's kind cannot be changed.
 

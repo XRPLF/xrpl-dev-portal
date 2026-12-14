@@ -5,9 +5,9 @@ labels:
     - Core Server
 ---
 # Health Check
-[[Source]](https://github.com/XRPLF/rippled/blob/a830ab10efed8d3e59ef2fc15d66efdf9c6bb0d8/src/xrpld/overlay/detail/OverlayImpl.cpp#L963-L1064 "Source")
+[[Source]](https://github.com/XRPLF/xrpld/blob/a830ab10efed8d3e59ef2fc15d66efdf9c6bb0d8/src/xrpld/overlay/detail/OverlayImpl.cpp#L963-L1064 "Source")
 
-The Health Check is a special [peer port method](index.md) for reporting on the health of an individual `xrpld` server. This method is intended for use in automated monitoring to recognize outages and prompt automated or manual interventions such as restarting the server. {% badge href="https://github.com/XRPLF/rippled/releases/tag/1.6.0" %}New in: rippled 1.6.0{% /badge %}
+The Health Check is a special [peer port method](index.md) for reporting on the health of an individual `xrpld` server. This method is intended for use in automated monitoring to recognize outages and prompt automated or manual interventions such as restarting the server. {% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.6.0" %}New in: rippled 1.6.0{% /badge %}
 
 This method checks several metrics to see if they are in ranges generally considered healthy. If all metrics are in normal ranges, this method reports that the server is healthy. If any metric is outside normal ranges, this method reports that the server is unhealthy and reports the metric(s) that are unhealthy. Since some metrics may rapidly fluctuate into and out of unhealthy ranges, you should not raise alerts unless the health check fails multiple times in a row.
 

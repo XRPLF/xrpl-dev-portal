@@ -9,7 +9,7 @@ labels:
 # account_channels
 {% source-link path="src/xrpld/rpc/handlers/account/AccountChannels.cpp" /%}
 
-_（[PayChan Amendment][]が有効になっている必要があります。{% badge href="https://github.com/XRPLF/rippled/releases/tag/0.33.0" %}新規: rippled 0.33.0{% /badge %}）_
+_（[PayChan Amendment][]が有効になっている必要があります。{% badge href="https://github.com/XRPLF/xrpld/releases/tag/0.33.0" %}新規: rippled 0.33.0{% /badge %}）_
 
 `account_channels`メソッドは、アカウントのPayment Channelに関する情報を返します。指定されたアカウントがChannelの送金元であり、送金先ではないChannelのみが含まれます。（Channelの「送金元」と「所有者」は同一です。）取得された情報はすべて、特定バージョンのレジャーに関連付けられています。
 
@@ -164,9 +164,9 @@ xrpld account_channels rf1BiGeXwwQoi8Z2ueFYTEXSwuJYfV2Jpn ra5nK24KXen9AHvsdFTKHS
 |:-----------|:-------------------------------------------|:-------------------|
 | `account`  | 文字列                                     | Payment Channelの送金元/所有者のアドレス。これはリクエストの`account`フィールドに対応しています。 |
 | `channels` | channelオブジェクトの配列                   | この`account`が所有するPayment Channel。 |
-| `ledger_hash` | 文字列                                  | このレスポンスの生成に使用されたレジャーバージョンの識別用[ハッシュ][]。{% badge href="https://github.com/XRPLF/rippled/releases/tag/0.90.0" %}新規: rippled 0.90.0{% /badge %} |
-| `ledger_index` | 数値                                 | このレスポンスの生成に使用されたレジャーバージョンの[レジャーインデックス][]。{% badge href="https://github.com/XRPLF/rippled/releases/tag/0.90.0" %}新規: rippled 0.90.0{% /badge %} |
-| `validated` | ブール値                                   | _（省略される場合があります）_`true`の場合、このレスポンスの情報は検証済みレジャーバージョンから取り込まれます。trueでない場合、情報は変更されることがあります。{% badge href="https://github.com/XRPLF/rippled/releases/tag/0.90.0" %}新規: rippled 0.90.0{% /badge %} |
+| `ledger_hash` | 文字列                                  | このレスポンスの生成に使用されたレジャーバージョンの識別用[ハッシュ][]。{% badge href="https://github.com/XRPLF/xrpld/releases/tag/0.90.0" %}新規: rippled 0.90.0{% /badge %} |
+| `ledger_index` | 数値                                 | このレスポンスの生成に使用されたレジャーバージョンの[レジャーインデックス][]。{% badge href="https://github.com/XRPLF/xrpld/releases/tag/0.90.0" %}新規: rippled 0.90.0{% /badge %} |
+| `validated` | ブール値                                   | _（省略される場合があります）_`true`の場合、このレスポンスの情報は検証済みレジャーバージョンから取り込まれます。trueでない場合、情報は変更されることがあります。{% badge href="https://github.com/XRPLF/xrpld/releases/tag/0.90.0" %}新規: rippled 0.90.0{% /badge %} |
 | `limit`    | 数値                                     | _（省略される場合があります）_ このリクエストから実際に返されるchannelオブジェクトの数の制限。 |
 | `marker`   | [マーカー][] | _（省略される場合があります）_ ページネーションのサーバ定義の値。この値を次のコールに渡して、このコールで終わった箇所から結果の取得を再開します。この後に追加のページがない場合は省略されます。 |
 

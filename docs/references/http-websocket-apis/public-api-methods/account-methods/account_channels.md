@@ -160,7 +160,7 @@ The response follows the [standard format][], with a successful result containin
 | Field          | Type                     | Description                      |
 |:---------------|:-------------------------|:---------------------------------|
 | `account`      | String                   | The address of the source/owner of the payment channels. This corresponds to the `account` field of the request. |
-| `channels`     | Array of Channel Objects | Payment channels owned by this `account`. {% badge href="https://github.com/XRPLF/rippled/releases/tag/1.5.0" %}Updated in: rippled 1.5.0{% /badge %} |
+| `channels`     | Array of Channel Objects | Payment channels owned by this `account`. {% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.5.0" %}Updated in: rippled 1.5.0{% /badge %} |
 | `ledger_hash`  | String                   | _(May be omitted)_ The identifying [Hash][] of the ledger version used to generate this response. |
 | `ledger_index` | Number                   | The [Ledger Index][] of the ledger version used to generate this response. |
 | `validated`    | Boolean                  | _(May be omitted)_ If `true`, the information in this response comes from a validated ledger version. Otherwise, the information is subject to change. |

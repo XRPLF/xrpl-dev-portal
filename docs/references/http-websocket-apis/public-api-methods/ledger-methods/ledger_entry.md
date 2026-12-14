@@ -22,7 +22,7 @@ These fields are optional, but provide additional parameters when retrieving led
 
 | Field             | Type                       | Required? | Description           |
 |:------------------|:---------------------------|:---------|:----------------------|
-| `binary`          | Boolean                    | No       | If `true`, return the requested ledger entry's contents as a hex string in the XRP Ledger's [binary format](../../../protocol/binary-format.md). Otherwise, return data in JSON format. The default is `false`. {% badge href="https://github.com/XRPLF/rippled/releases/tag/1.2.0" %}Updated in: rippled 1.2.0{% /badge %} |
+| `binary`          | Boolean                    | No       | If `true`, return the requested ledger entry's contents as a hex string in the XRP Ledger's [binary format](../../../protocol/binary-format.md). Otherwise, return data in JSON format. The default is `false`. {% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.2.0" %}Updated in: rippled 1.2.0{% /badge %} |
 | `ledger_hash`     | String                     | No       | The unique hash of the ledger version to use. (See [Specifying Ledgers][]) |
 | `ledger_index`    | String or Unsigned Integer | No       | The [ledger index][] of the ledger to use, or a shortcut string (e.g. "validated" or "closed" or "current") to choose a ledger automatically. (See [Specifying Ledgers][]) |
 | `include_deleted` | Boolean                    | No       | _(Clio servers only)_ If set to _true_ and the queried object has been deleted, return its complete data as it was prior to its deletion. If set to _false_ or not provided, and the queried object has been deleted, return `objectNotFound` (current behavior). |
@@ -1854,7 +1854,7 @@ An example of a successful response:
 * `entryNotFound` - The requested ledger entry does not exist in the ledger.
 * `invalidParams` [API v2][]
   - The fields provided in the request did not match any of the expected request formats.
-  - The request specified more than one ledger entry. {% badge href="https://github.com/XRPLF/rippled/releases/tag/3.0.0" %}New in: rippled 3.0.0{% /badge %}
+  - The request specified more than one ledger entry. {% badge href="https://github.com/XRPLF/xrpld/releases/tag/3.0.0" %}New in: rippled 3.0.0{% /badge %}
 * `lgrNotFound` - The ledger specified by the `ledger_hash` or `ledger_index` does not exist, or it does exist but the server does not have it.
 * `malformedAddress` - The request improperly specified an [Address][] field.
 * `malformedCurrency` - The request improperly specified a [Currency Code][] field.

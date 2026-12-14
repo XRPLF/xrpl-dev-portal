@@ -114,7 +114,7 @@ const REPRESENTATIVE_PAGES = [
   '/docs/agents/agentic-transactions',
   '/docs/tutorials/get-started/get-started-javascript',
   '/docs/tutorials/tokens/fungible-tokens/issue-a-fungible-token',
-  '/docs/infrastructure/configuration/connect-your-rippled-to-the-xrp-test-net',
+  '/docs/infrastructure/configuration/connect-your-xrpld-to-the-xrp-test-net',
 
   // Docs: references
   '/docs/references',

@@ -5,7 +5,7 @@ labels:
   - Multi-purpose Tokens, MPTs, Tokens
 ---
 # MPTokenIssuance
-[[Source]](https://github.com/XRPLF/rippled/blob/release/3.3.x/include/xrpl/protocol/detail/ledger_entries.macro#L391-L412 "Source")
+[[Source]](https://github.com/XRPLF/xrpld/blob/release/3.3.x/include/xrpl/protocol/detail/ledger_entries.macro#L391-L412 "Source")
 
 An `MPTokenIssuance` entry represents a single [MPT](../../../../concepts/tokens/fungible-tokens/multi-purpose-tokens.md) issuance and holds data associated with the issuance itself. You can create an `MPTokenIssuance` using an [MPTokenIssuanceCreate transaction][], and can delete it with an [MPTokenIssuanceDestroy transaction][].
 

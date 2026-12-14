@@ -10,7 +10,7 @@ labels:
 # gateway_balances
 {% source-link path="src/xrpld/rpc/handlers/account/GatewayBalances.cpp" /%}
 
-`gateway_balances`コマンドは、特定のアカウントから発行された残高の合計を計算します。オプションで、[運用アドレス](../../../../concepts/accounts/account-types.md)が保有する額を除外できます。{% badge href="https://github.com/XRPLF/rippled/releases/tag/0.28.2" %}新規: rippled 0.28.2{% /badge %}
+`gateway_balances`コマンドは、特定のアカウントから発行された残高の合計を計算します。オプションで、[運用アドレス](../../../../concepts/accounts/account-types.md)が保有する額を除外できます。{% badge href="https://github.com/XRPLF/xrpld/releases/tag/0.28.2" %}新規: rippled 0.28.2{% /badge %}
 
 ## リクエストのフォーマット
 リクエストのフォーマットの例:

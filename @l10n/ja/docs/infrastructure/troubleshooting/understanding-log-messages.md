@@ -21,7 +21,7 @@ Throw<std::runtime_error>
 ```
 
 ```
-Terminating thread rippled: main: unhandled St13runtime_error
+terminate called after throwing an instance of 'std::runtime_error'
 ```
 
 サーバが起動時に常にクラッシュする場合は、[サーバが起動しない](server-wont-start.md)で考えられる原因をご覧ください。

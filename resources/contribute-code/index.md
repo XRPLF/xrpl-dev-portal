@@ -16,16 +16,16 @@ The software that powers the XRP Ledger is open-source, so anyone can download, 
 
 | XRP Ledger Source Code |                                                     |
 |:-----------------------|:----------------------------------------------------|
-| Repository             | <https://github.com/XRPLF/rippled>                |
+| Repository             | <https://github.com/XRPLF/xrpld>                |
 | License                | {% source-link name="Multiple; ISC (permissive)" path="LICENSE.md" /%} |
 | Programming Language   | C++                                                 |
 
-If you're not sure where to start, Dev Null Productions provides a detailed and thorough [**Source Code Guide**](https://xrpintel.com/source) that describes the structure and functions of the core XRP Ledger server (`rippled`) implementation.
+If you're not sure where to start, Dev Null Productions provides a detailed and thorough [**Source Code Guide**](https://xrpintel.com/source) that describes the structure and functions of the core XRP Ledger server (`xrpld`) implementation.
 
 
 ## XRP Ledger Standards
 
-Changes to `rippled` are tracked by an XRP Ledger Standard (XLS), a document that identifies and details the specifications of a change. Before committing to development, you must start a discussion in the [XRPL-Standards repo](https://github.com/XRPLF/XRPL-Standards/discussions). This provides the community a chance to discuss and provide feedback about your change.
+Changes to `xrpld` are tracked by an XRP Ledger Standard (XLS), a document that identifies and details the specifications of a change. Before committing to development, you must start a discussion in the [XRPL-Standards repo](https://github.com/XRPLF/XRPL-Standards/discussions). This provides the community a chance to discuss and provide feedback about your change.
 
 {% admonition type="info" name="Note" %}Bug fixes don't require an XLS, but may require an amendment.{% /admonition %}
 
@@ -78,9 +78,9 @@ Implementing code as an amendment requires you to add the amendment to these fil
 
 The general development path breaks down as follows:
 
-1. Create a fork or branch in the [`rippled` repository](https://github.com/XRPLF/rippled) to develop your code.
+1. Create a fork or branch in the [`xrpld` repository](https://github.com/XRPLF/xrpld) to develop your code.
 
-    {% admonition type="success" name="Tip" %}If you're not sure where to start, _Dev Null Productions_ provides a detailed and thorough [`rippled` Source Code Guide](https://xrpintel.com/source).{% /admonition %}
+    {% admonition type="success" name="Tip" %}If you're not sure where to start, _Dev Null Productions_ provides a detailed and thorough [`xrpld` Source Code Guide](https://xrpintel.com/source).{% /admonition %}
 
 2. Run unit and integration tests. Running a server in _stand-alone mode_ is useful for testing your changes in an isolated environment, but you may want to stand up a private network for extensive changes.
 

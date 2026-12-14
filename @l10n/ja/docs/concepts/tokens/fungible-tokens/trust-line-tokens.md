@@ -80,7 +80,7 @@ XRPやMPTとは異なり、トラストライントークンは常に _トラス
 **Authorized** 設定は一度オンにすると解除できないため、トラストラインがデフォルト状態かどうかの判定には含まれません。
 
 ### 無料のトラストライン
-[[ソース]](https://github.com/XRPLF/rippled/blob/3c43f4614f87965298773279ff5b85d4c56c637b/src/libxrpl/tx/transactors/token/TrustSet.cpp#L347-L367)
+[[ソース]](https://github.com/XRPLF/xrpld/blob/3c43f4614f87965298773279ff5b85d4c56c637b/src/libxrpl/tx/transactors/token/TrustSet.cpp#L347-L367)
 
 XRP Ledgerにおいてトラストラインは重要な機能であるため、アカウントが最初に作成する2本を「無料」にする特別な仕組みがあります。
 

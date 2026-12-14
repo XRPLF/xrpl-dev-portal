@@ -117,7 +117,7 @@ Clioをインストールする前に、以下の条件を満たしている必�
 
 
 
-    1. Clioサーバの設定ファイルを編集して`rippled`サーバの接続情報を変更します。パッケージはこのファイルを`/opt/clio/etc/config.json`にインストールします。
+    1. Clioサーバの設定ファイルを編集して`xrpld`サーバの接続情報を変更します。パッケージはこのファイルを`/opt/clio/etc/config.json`にインストールします。
 
         ```
         "etl_sources":
@@ -138,9 +138,9 @@ Clioをインストールする前に、以下の条件を満たしている必�
 
         {% admonition type="info" name="注記" %}`etl_sources`セクションに項目を追加することで、複数の`xrpld`サーバをデータソースとして使用することができます。そうすると、Clioはリスト内のすべてのサーバでリクエストを負荷分散し、少なくとも`xrpld`サーバの一つが同期している限り、ネットワークに追いつくことができます。{% /admonition %}
 
-        [設定ファイル例](https://github.com/XRPLF/clio/blob/develop/docs/examples/config/example-config.json)は、ローカルのループバックネットワーク(127.0.0.1)上で動作している`rippled`サーバに、ポート6006のWebSocket(WS)とポート50051のgRPCでアクセスします。
+        [設定ファイル例](https://github.com/XRPLF/clio/blob/develop/docs/examples/config/example-config.json)は、ローカルのループバックネットワーク(127.0.0.1)上で動作している`xrpld`サーバに、ポート6006のWebSocket(WS)とポート50051のgRPCでアクセスします。
 
-    2. Clioサーバが接続できるように`rippled`サーバの設定ファイルを更新します。パッケージはこのファイルを`/etc/xrpld/xrpld.cfg`にインストールします。
+    2. Clioサーバが接続できるように`xrpld`サーバの設定ファイルを更新します。パッケージはこのファイルを`/etc/xrpld/xrpld.cfg`にインストールします。
 
         * 暗号化されていないWebSocket接続を受け付けるポートを開きます。
 

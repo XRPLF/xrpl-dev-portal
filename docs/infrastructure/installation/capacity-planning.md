@@ -17,7 +17,7 @@ You should consider these factors to ensure that your server has the capacity to
 
 The default configuration file contains settings for a broad range of common use cases. You can get better performance by customizing the settings for your specific hardware and intended usage pattern.
 
-The settings in this section are parameters in the `xrpld.cfg` file. You can access an example config file, `xrpld-example.cfg`, in the {% source-link name="cfg directory" path="cfg/xrpld-example.cfg" /%} in the `rippled` GitHub repo. The settings in the example config file match the default config installed alongside the server.
+The settings in this section are parameters in the `xrpld.cfg` file. You can access an example config file, `xrpld-example.cfg`, in the {% source-link name="cfg directory" path="cfg/xrpld-example.cfg" /%} in the `xrpld` GitHub repo. The settings in the example config file match the default config installed alongside the server.
 
 ### Node Size
 
@@ -185,7 +185,7 @@ The `[database_path]` configures separate bookkeeping databases: these include t
 
 As a general rule, you can safely delete the database files (both the ledger store and the bookkeeping databases) for an `xrpld` server when it isn't running; this clears any stored ledger history the server has, but it can re-acquire that data from the network. However, if you delete the `wallet.db` file in the `[database_path]`, you must manually reapply runtime configuration changes such as [amendment votes](../configuration/configure-amendment-voting.md) and [peer reservations](../configuration/peering/use-a-peer-reservation.md).
 
-If your config file has a `[shard_db]` stanza, you can safely remove it. This section is obsolete and has no effect. {% badge href="https://github.com/XRPLF/rippled/releases/tag/2.3.0" %}Removed in: rippled 2.3.0{% /badge %}
+If your config file has a `[shard_db]` stanza, you can safely remove it. This section is obsolete and has no effect. {% badge href="https://github.com/XRPLF/xrpld/releases/tag/2.3.0" %}Removed in: rippled 2.3.0{% /badge %}
 
 
 ##### Amazon Web Services

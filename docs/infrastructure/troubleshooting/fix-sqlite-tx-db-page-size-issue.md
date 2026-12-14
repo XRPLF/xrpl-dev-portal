@@ -38,7 +38,7 @@ In both cases, detection of the problem requires access to `xrpld`'s server logs
 To detect the SQLite page size problem proactively, you must be running **`xrpld` 1.1.0 or later**. The `xrpld` server writes a message such as the following in its debug log periodically, at least once every 2 minutes. (The exact numeric values from the log entry and the path to your transaction database depend on your environment.)
 
 ```text
-Transaction DB pathname: /opt/rippled/transaction.db; SQLite page size: 1024
+Transaction DB pathname: /opt/xrpld/transaction.db; SQLite page size: 1024
   bytes; Free pages: 247483646; Free space: 253423253504 bytes; Note that this
   does not take into account available disk space.
 ```
@@ -105,13 +105,13 @@ To migrate your transaction database to a larger page size, perform the followin
 2. Create a folder to store temporary files during the migration process.
 
     ```
-    mkdir /tmp/rippled_txdb_migration
+    mkdir /tmp/xrpld_txdb_migration
     ```
 
 3. Grant the `xrpld` user ownership of the temporary folder so it can write files there. (This is not necessary if your temporary folder is somewhere the `xrpld` user already has write access to.)
 
     ```
-    chown rippled /tmp/rippled_txdb_migration
+    chown xrpld /tmp/xrpld_txdb_migration
     ```
 
 4. Confirm that your temporary folder has enough free space to store a copy of the transaction database.
@@ -119,7 +119,7 @@ To migrate your transaction database to a larger page size, perform the followin
     For example, compare the `Avail` output from the `df` command to the [size of your `transaction.db` file](#prerequisites).
 
     ```
-    df -h /tmp/rippled_txdb_migration
+    df -h /tmp/xrpld_txdb_migration
 
     Filesystem      Size  Used Avail Use% Mounted on
     /dev/sda2       5.4T  2.6T  2.6T  50% /tmp
@@ -146,7 +146,7 @@ To migrate your transaction database to a larger page size, perform the followin
 8. Run `xrpld` executable directly, providing the `--vacuum` command with the path to the temporary directory:
 
     ```
-    /usr/bin/xrpld -q --vacuum /tmp/rippled_txdb_migration
+    /usr/bin/xrpld -q --vacuum /tmp/xrpld_txdb_migration
     ```
 
     The `xrpld` executable immediately displays the following message:
@@ -204,7 +204,7 @@ To migrate your transaction database to a larger page size, perform the followin
 13. Optionally, you may now remove the temporary folder you created for the migration process.
 
     ```
-    rm -r /tmp/rippled_txdb_migration
+    rm -r /tmp/xrpld_txdb_migration
     ```
 
     If you mounted additional storage to hold the temporary copy of the transaction database, you can unmount and remove it now.

@@ -81,7 +81,7 @@ func main() {
 	fmt.Printf("Payment Due Date: %s\n", paymentDue.Local().Format(time.DateTime))
 
 	// Countdown until the loan can be impaired ----------------------
-	// fixCleanup3_4_0 (rippled 3.4.0) requires the payment to be late before
+	// fixCleanup3_4_0 (xrpld 3.4.0) requires the payment to be late before
 	// impairment. Both impairment and default use ledger time, not local time.
 	waitForLedgerTime := func(target int64) {
 		deadline := time.Now().Add(5 * time.Minute)

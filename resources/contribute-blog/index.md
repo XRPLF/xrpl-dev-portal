@@ -59,10 +59,10 @@ We have streamlined the release notes process with the assistance of **Claude** 
 
     | Arguments  | Description |
     |:-----------|:------------|
-    | `--from`   | (required) Base ref. Must match the exact [tag or branch](https://github.com/XRPLF/rippled/branches) the current version of `rippled` is building from. |
-    | `--to`     | (required) Target ref. Must match the exact [tag or branch](https://github.com/XRPLF/rippled/branches) the upcoming version of `rippled` will be built from. |
+    | `--from`   | (required) Base ref. Must match the exact [tag or branch](https://github.com/XRPLF/xrpld/branches) the current version of `xrpld` is building from. |
+    | `--to`     | (required) Target ref. Must match the exact [tag or branch](https://github.com/XRPLF/xrpld/branches) the upcoming version of `xrpld` will be built from. |
     | `--date`   | (optional) Release date in `YYYY-MM-DD` format. Defaults to current date. |
-    | `--output` | (optional) Output file path. Defaults to `blog/<year>/rippled-<version>.md`. |
+    | `--output` | (optional) Output file path. Defaults to `blog/<year>/xrpld-<version>.md`. |
 
 3. The AI executes these steps:
     - Runs a Python script that fetches all commits and PR details between the two refs and outputs a draft blog post.

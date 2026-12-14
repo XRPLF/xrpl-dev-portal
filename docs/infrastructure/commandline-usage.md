@@ -61,7 +61,7 @@ Daemon mode is the default mode of operation for `xrpld`. In addition to the [Ge
 | `--nodeid {VALUE}`  | Specify a node identity. `{VALUE}` can also be a parameter associated with the container or hardware running the server, such as `$HOSTNAME`. |
 | `--quorum {QUORUM}` | This option is intended for starting [test networks](../concepts/networks-and-servers/parallel-networks.md). Override the minimum quorum for validation by requiring an agreement of `{QUORUM}` trusted validators. By default, the quorum for validation is automatically set to a safe number of trusted validators based on how many there are. If some validators are not online, this option can allow progress with a lower than normal quorum. {% admonition type="danger" name="Warning" %}If you set the quorum manually, it may be too low to prevent your server from diverging from the rest of the network. Only use this option if you have a deep understanding of consensus and have a need to use a non-standard configuration.{% /admonition %} |
 
-The following options have been removed: `--validateShards` {% badge href="https://github.com/XRPLF/rippled/releases/tag/1.7.0" %}Removed in: rippled 1.7.0{% /badge %} and `--nodetoshard` {% badge href="https://github.com/XRPLF/rippled/releases/tag/2.3.0" %}Removed in: rippled 2.3.0{% /badge %}.
+The following options have been removed: `--validateShards` {% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.7.0" %}Removed in: rippled 1.7.0{% /badge %} and `--nodetoshard` {% badge href="https://github.com/XRPLF/xrpld/releases/tag/2.3.0" %}Removed in: rippled 2.3.0{% /badge %}.
 
 ## Stand-Alone Mode Options
 

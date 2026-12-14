@@ -465,8 +465,8 @@ client = JsonRpcClient("https://xrplcluster.com")
 
 {% tab label="Java" %}
 ```java
-final HttpUrl rippledUrl = HttpUrl.get("https://xrplcluster.com");
-XrplClient xrplClient = new XrplClient(rippledUrl);
+final HttpUrl xrpldUrl = HttpUrl.get("https://xrplcluster.com");
+XrplClient xrplClient = new XrplClient(xrpldUrl);
 ```
 {% /tab %}
 
@@ -515,8 +515,8 @@ client = JsonRpcClient("http://localhost:5005")
 
 {% tab label="Java" %}
 ```java
-final HttpUrl rippledUrl = HttpUrl.get("http://localhost:5005");
-XrplClient xrplClient = new XrplClient(rippledUrl);
+final HttpUrl xrpldUrl = HttpUrl.get("http://localhost:5005");
+XrplClient xrplClient = new XrplClient(xrpldUrl);
 ```
 {% /tab %}
 

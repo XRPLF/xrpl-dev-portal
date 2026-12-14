@@ -61,7 +61,7 @@ xrpld --start --conf /etc/xrpld/xrpld.cfg
 
 Once the network is producing ledgers, subsequent restarts don't require `--start`.
 
-{% admonition type="info" name="Note" %}There is an [open issue](https://github.com/XRPLF/rippled/issues/4386) to make new genesis ledgers always start with amendments enabled, removing the need for `--start`.{% /admonition %}
+{% admonition type="info" name="Note" %}There is an [open issue](https://github.com/XRPLF/xrpld/issues/4386) to make new genesis ledgers always start with amendments enabled, removing the need for `--start`.{% /admonition %}
 
 To verify that amendments are active, query the `Amendments` ledger entry with the [ledger_entry method][], or run `xrpld feature` and check each amendment's `enabled` field. See the [feature method][] for more information about the response.
 

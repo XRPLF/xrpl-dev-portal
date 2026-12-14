@@ -14,7 +14,7 @@ labels:
 {% partial file="/@l10n/ja/docs/_snippets/public-signing-note.md" /%}
 
 
-このコマンドを使用するには、[MultiSign Amendment][]が有効になっている必要があります。{% badge href="https://github.com/XRPLF/rippled/releases/tag/0.31.0" %}新規: rippled 0.31.0{% /badge %}
+このコマンドを使用するには、[MultiSign Amendment][]が有効になっている必要があります。{% badge href="https://github.com/XRPLF/xrpld/releases/tag/0.31.0" %}新規: rippled 0.31.0{% /badge %}
 
 ## リクエストのフォーマット
 リクエストのフォーマットの例:

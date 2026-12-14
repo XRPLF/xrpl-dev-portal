@@ -14,7 +14,7 @@ labels:
 
 このページで説明する`feature`はパブリックメソッドです。[管理メソッド版の`feature`](../../admin-api-methods/status-and-debugging-methods/feature.md)と同じフォーマットに従いますが、機密情報が含まれる可能性のあるデータは表示されません。
 
-{% badge href="https://github.com/XRPLF/rippled/releases/tag/2.2.0" %}新規: rippled 2.2.0{% /badge %}
+{% badge href="https://github.com/XRPLF/xrpld/releases/tag/2.2.0" %}新規: rippled 2.2.0{% /badge %}
 
 ## リクエストのフォーマット
 

@@ -40,7 +40,7 @@ labels:
 | `temINVALID_FLAG`             | トランザクションに指定されている[フラグ](../common-fields.md#flagsフィールド)が存在していないか、または矛盾するフラグの組み合わせが指定されています。 |
 | `temMALFORMED`                 | トランザクションのフォーマットで不明な問題が発生しました。 |
 | `temREDUNDANT`                 | トランザクションは処理を行いません。例えば、送信側アカウントに支払いを直接送金する場合や、同一イシュアーの同一通貨を売買するオファーを作成する場合などです。 |
-| `temREDUNDANT_SEND_MAX`      | {% badge href="https://github.com/XRPLF/rippled/releases/tag/0.28.0" %}削除: rippled 0.28.0{% /badge %} |
+| `temREDUNDANT_SEND_MAX`      | {% badge href="https://github.com/XRPLF/xrpld/releases/tag/0.28.0" %}削除: rippled 0.28.0{% /badge %} |
 | `temRIPPLE_EMPTY`             | [Paymentトランザクション][]に指定されている`Paths`フィールドが空ですが、この支払いを完了するにはパスが必要です。 |
 | `temSEQ_AND_TICKET`           | トランザクションに`TicketSequence`フィールドと0以外の`Sequence`値の両方が含まれています。トランザクションに両方を含めることはできません。 {% amendment-disclaimer name="TicketBatch" /%} |
 | `temBAD_WEIGHT`                | [SignerListSetトランザクション][]に無効な`SignerWeight`が指定されています。例えば、0やマイナス値など。 |

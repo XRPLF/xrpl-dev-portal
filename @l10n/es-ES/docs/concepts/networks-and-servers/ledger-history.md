@@ -37,7 +37,7 @@ El XRP Ledger identifica datos (en varios niveles diferentes) mediante un hash �
 
 <a id="with-advisory-deletion"></a><!-- old anchor to this area -->
 ### Rellenar
-{% badge href="https://github.com/XRPLF/rippled/releases/tag/1.6.0" %}Actualizado en: rippled 1.6.0{% /badge %}
+{% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.6.0" %}Actualizado en: rippled 1.6.0{% /badge %}
 
 La cantidad de histórico que un servidor intenta descargar depende de su configuración. El servidor automáticamente intenta rellenar los huecos descargando el histórico hasta **el ledger más antiguo que está actualmente disponible**. Pues utilizar el campo `[ledger_history]` para hacer al servidor rellenar el histórico más allá de ese punto. Sin embargo, el servidor nunca descarga ledgers que estuviesen programados para su [eliminación](../../infrastructure/configuration/data-retention/online-deletion.md).
 

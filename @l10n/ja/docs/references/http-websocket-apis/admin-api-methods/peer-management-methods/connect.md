@@ -56,7 +56,7 @@ xrpld connect 192.170.145.88 51235
 | `Field` | 型   | 説明                                               |
 |:--------|:-------|:----------------------------------------------------------|
 | `ip`    | 文字列 | 接続するサーバのIPアドレス。                    |
-| `port`  | 数値 | _（省略可）_ 接続時に使用するポート番号。デフォルトでは**2459**です。 {% badge href="https://github.com/XRPLF/rippled/releases/tag/1.6.0" %}新規: rippled 1.6.0{% /badge %} |
+| `port`  | 数値 | _（省略可）_ 接続時に使用するポート番号。デフォルトでは**2459**です。 {% badge href="https://github.com/XRPLF/xrpld/releases/tag/1.6.0" %}新規: rippled 1.6.0{% /badge %} |
 
 ### レスポンスのフォーマット
 
