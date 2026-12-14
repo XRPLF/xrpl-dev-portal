@@ -71,7 +71,6 @@
           "TransferFee": 0,
           "TxnSignature": "5AF52245E36602331D17FF45C54DED916BCCD712F45A89DA5156984A7ECBFD11A6551802AA9557105AA23A50F2673FDBDD9CE6D028B00375234DF0B155168702",
           "ledger_index": 99539466,
-          "ctid": "C5EEDA0A002D0000",
           "date": 813853970
         },
         "ledger_index": 99539466,
@@ -89,7 +88,7 @@
   "warnings": [
     {
       "id": 2001,
-      "message": "This is a clio server. clio only serves validated data. If you want to talk to rippled, include 'ledger_index':'current' in your request"
+      "message": "This is a clio server. clio only serves validated data. If you want to talk to xrpld, include 'ledger_index':'current' in your request"
     }
   ]
 }

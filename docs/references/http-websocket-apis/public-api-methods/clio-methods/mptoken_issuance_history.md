@@ -66,7 +66,7 @@ The request contains the following parameters:
 | `ledger_index_min` | Integer                    | No        | The earliest ledger to include transactions from. A value of `-1` instructs the server to use the earliest validated ledger version available. |
 | `ledger_index_max` | Integer                    | No        | The most recent ledger to include transactions from. A value of `-1` instructs the server to use the most recent validated ledger version available. |
 | `ledger_hash`      | String                     | No        | Look for transactions from a single ledger only, identified by its 32-byte hex hash. See [Specifying Ledgers][]. |
-| `ledger_index`     | String or Unsigned Integer | No        | Look for transactions from a single ledger only, identified by its [ledger index][] or a shortcut string. Do not specify `closed` or `current`; doing so forwards the request to the `xrpld` server, which does not provide this method. |
+| `ledger_index`     | String or Unsigned Integer | No        | Look for transactions from a single ledger only, identified by its [ledger index][] or a shortcut string. Do not specify `closed` or `current`. |
 | `binary`           | Boolean                    | No        | Defaults to `false`. If `true`, returns transactions as hex strings instead of JSON. |
 | `forward`          | Boolean                    | No        | Defaults to `false`. If `true`, returns values indexed with the oldest ledger first. Otherwise, the results are indexed with the newest ledger first. (Each page of results might not be internally ordered, but the pages are ordered overall.) |
 | `limit`            | Number (positive integer)  | No        | Limit the number of transactions to retrieve, from 1 to 100. Defaults to 50. Values above 100 are reduced to 100. |
@@ -86,7 +86,7 @@ The response follows the [standard format][], with a successful result containin
 | `ledger_index_min` | Integer - [Ledger Index][] | The ledger index of the earliest ledger actually searched for transactions. |
 | `ledger_index_max` | Integer - [Ledger Index][] | The ledger index of the most recent ledger actually searched for transactions. |
 | `transactions`     | Array                      | Array of transactions matching the request's criteria. See [Transaction Object](#transaction-object). |
-| `limit`            | Number                     | _(May be omitted)_ The `limit` value used in the request. This can differ from the limit the server actually enforced. |
+| `limit`            | Number                     | _(May be omitted)_ The `limit` value used in the request. This can differ from the limit the server actually enforced, because the server clamps the limit to a value from 1 to 100. |
 | `marker`           | [Marker][]                 | _(May be omitted)_ Use this value in a follow-up request to resume where the response left off. Omitted if there are no more transactions to return. |
 | `validated`        | Boolean                    | If `true`, the transactions come from validated ledger versions. In Clio, this is always `true` because Clio only serves validated data. |
 
