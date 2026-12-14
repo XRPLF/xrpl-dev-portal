@@ -1523,7 +1523,6 @@ const events = [
     image: require("../static/img/events/xrp-sidekick-ny.png"),
     end_date: "October 26, 2026",
   },
-
 ];
 
 
@@ -1596,35 +1595,29 @@ export default function Events() {
         <div className="event-hero card-grid card-grid-2xN">
           <div className="pe-2 col">
             <img
-              alt="Swell 2026 in NYC"
-              src={require("../static/img/events/swell-2026-nyc.jpg")}
+              alt="XRP 2027"
+              src={require("../static/img/events/xrp_2027.png")}
               className="w-100"
             />
           </div>
           <div className="pt-5 pe-2 col">
-            <div className="d-flex flex-column-reverse">
-              <h2 className="mb-8 h4 h2-sm">
-                {translate("Swell 2026 in NYC")}
-              </h2>
-              <h6 className="mb-3 eyebrow">{translate("Hosted")}</h6>
-            </div>
+            <h2 className="mb-8 h4 h2-sm">
+              {translate("XRP Australia 2027")}
+            </h2>
             <p className="mb-4">
               {translate(
-                "Ripple's annual flagship conference returns to New York City. Connect with leaders shaping the future of payments, custody, tokenization, and digital asset infrastructure. For the first time, it combines the Swell and Apex conferences into one unified experience across multiple programming tracks."
+                "Wave of Innovation presents XRP Australia, the country's flagship XRP event of 2027. Australia's money is moving onto new rails, and its institutions are already on them. XRP Australia is an XRP festival built on the foundation the Aussie community has laid. It puts holders, builders and institutions in the same room on Sydney Harbour as Australia's financial markets move on chain."
               )}
             </p>
             <div className=" my-3 event-small-gray">
-              {translate("Location: New York City")}
-            </div>
-            <div className="py-2 my-3 event-small-gray">
-              {translate("Oct 27-29, 2026")}
+              {translate("18–19 March 2027 • Crown Sydney")}
             </div>
             <div className="d-lg-block">
               <Button
                 intention="neutral"
                 emphasis="strong"
                 target="_blank"
-                href="https://swell.ripple.com/?utm_source=xrpl.org&utm_medium=cta&utm_campaign=swell2026-regular&utm_content=Register"
+                href="https://luma.com/xrp-australia-2027?utm_source=xrpl.org&utm_medium=cta&utm_campaign=xrp-australia-2027&utm_content=Register"
                 iconEnd={<XrplArrowExternalLinkIcon />}
               >
                 {translate("Register Now")}
