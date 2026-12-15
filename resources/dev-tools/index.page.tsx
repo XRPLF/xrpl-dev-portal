@@ -119,6 +119,14 @@ const other = [
     href: "https://xrplmeta.org/",
     img: require("../../static/img/dev-tools/token-metadata.png"),
   },
+  {
+    id: "allswap-address-validator",
+    title: "Address & Destination Tag Validator",
+    description:
+      "Validate XRP Ledger r-addresses (XRPL Base58Check) and Destination Tag requirements across XRPL and 46+ blockchains.",
+    href: "https://allswap.io/tools/address-validator",
+    img: require("../../static/img/dev-tools/allswap-validator.png"),
+  },
 ];
 
 export default function DevTools() {
