@@ -48,13 +48,11 @@ On supported platforms, see the [instructions on installing or updating Clio](..
 
 For other platforms, please [build from source](https://github.com/XRPLF/clio/blob/2.9.0/docs/build-clio.md). The most recent commit in the git log should be:
 
-<!-- TODO: replace with the final release commit. At 2.9.0-rc4 it is: -->
-
 ```text
-Author: Alex Kremer <akremer@ripple.com>
-Date:   Wed Dec 09 16:45:59 2026 +0000
+Author: Ayaz Salikhov <mathbunnyru@users.noreply.github.com>
+Date:   Tue Dec 15 13:19:27 2026 +0000
 
-    fix: Correct migrator name for MPT history (#3330)
+    chore: Update infrastructure files (#3337)
 ```
 
 
@@ -73,7 +71,7 @@ See the [full list of commits on GitHub](https://github.com/XRPLF/clio/compare/2
 - Added the [`mptoken_issuance_history`](../../docs/references/http-websocket-apis/public-api-methods/clio-methods/mptoken_issuance_history.md) method, which returns the transactions that affected an MPT issuance, optionally filtered by account and transaction type. The method was added and then reverted in 2.8.0. It requires the `MPTTransactionHistoryMigrator` backfill before it serves requests. ([#3188](https://github.com/XRPLF/clio/pull/3188), [#3211](https://github.com/XRPLF/clio/pull/3211), [#3330](https://github.com/XRPLF/clio/pull/3330))
 - Added an `accounts` filter to [`mpt_holders`](../../docs/references/http-websocket-apis/public-api-methods/clio-methods/mpt_holders.md), which looks up the `MPToken` entries of up to 100 specific accounts instead of paging through all holders. It can't be combined with `limit` or `marker`. ([#3180](https://github.com/XRPLF/clio/pull/3180))
 - Added a `delegate` filter to [`account_tx`](../../docs/references/http-websocket-apis/public-api-methods/account-methods/account_tx.md) to return transactions signed on behalf of the account, or signed by the account on behalf of others. ([#2827](https://github.com/XRPLF/clio/pull/2827))
-- Added support for `mpt_issuance_id` in the `taker_gets` and `taker_pays` fields of [`book_offers`](../../docs/references/http-websocket-apis/public-api-methods/path-and-order-book-methods/book_offers.md), for order books that trade MPTs. ([#3190](https://github.com/XRPLF/clio/pull/3190))
+- Added support for `mpt_issuance_id` in the `taker_gets` and `taker_pays` fields of `book_offers`, for order books that trade MPTs. MPTs can trade on the decentralized exchange only after the **MPTokensV2** amendment is enabled. ([#3190](https://github.com/XRPLF/clio/pull/3190))
 - Added the `mpt_issuances` field to [`subscribe`](../../docs/references/http-websocket-apis/public-api-methods/subscription-methods/subscribe.md) and `unsubscribe`, to receive transactions that affect specific MPT issuances. ([#3253](https://github.com/XRPLF/clio/pull/3253))
 - Added a `clio_build_info` Prometheus metric that reports the running Clio version, so operators can verify each instance during rolling upgrades. ([#3306](https://github.com/XRPLF/clio/pull/3306))
 
@@ -104,6 +102,8 @@ These changes can affect existing clients.
 - Fixed an issue where `account_objects` traversed `NFTokenPage` entries even when the `type` filter excluded them. ([#3231](https://github.com/XRPLF/clio/pull/3231))
 - Fixed an issue where `server_info` used more than one timestamp. ([#3234](https://github.com/XRPLF/clio/pull/3234))
 - Fixed an issue where a plain-text error was returned as an `internal` error when it coincided with the DOS guard limit. ([#3177](https://github.com/XRPLF/clio/pull/3177))
+- Fixed an issue where `deposit_authorized` failed an internal assertion if the `credentials` array contained entries that were duplicates apart from the case of the credential type. It now returns a `badCredentials` error. ([#3336](https://github.com/XRPLF/clio/pull/3336))
+- Fixed an issue where the snapshot command could still run when a valid mode was followed by an unknown flag. It now returns an error for the unknown flag. ([#3334](https://github.com/XRPLF/clio/pull/3334))
 
 
 ### Refactors
@@ -115,6 +115,7 @@ These changes can affect existing clients.
 - Simplified the `account` and `ident` checks via `rpc-spec`. ([#3278](https://github.com/XRPLF/clio/pull/3278))
 - Separated the handler registry. ([#3169](https://github.com/XRPLF/clio/pull/3169))
 - Removed the `clio_etl` dependency from `clio_migration`. ([#3325](https://github.com/XRPLF/clio/pull/3325))
+- Renamed `rippled` to `xrpld` in the product name, documentation, log and help text, and config descriptions. No config key, metric name, database name, or response field changes. ([#3331](https://github.com/XRPLF/clio/pull/3331))
 
 
 ### Testing
@@ -141,7 +142,7 @@ These changes can affect existing clients.
 - Reused the `xrpld` Nix setup and added a Nix dev shell. ([#3247](https://github.com/XRPLF/clio/pull/3247), [#3287](https://github.com/XRPLF/clio/pull/3287))
 - Stopped trusting eMudhra certificates in the build images, and made the Debian package and Docker image install `ca-certificates`. ([#3285](https://github.com/XRPLF/clio/pull/3285))
 - Unified more CMake, Nix, and Conan files with `xrpld`. ([#3246](https://github.com/XRPLF/clio/pull/3246), [#3273](https://github.com/XRPLF/clio/pull/3273), [#3277](https://github.com/XRPLF/clio/pull/3277))
-- Updated `XRPLF/actions`, Docker images, pre-commit, and LLVM 23. ([#3191](https://github.com/XRPLF/clio/pull/3191), [#3204](https://github.com/XRPLF/clio/pull/3204), [#3248](https://github.com/XRPLF/clio/pull/3248), [#3259](https://github.com/XRPLF/clio/pull/3259), [#3317](https://github.com/XRPLF/clio/pull/3317), [#3318](https://github.com/XRPLF/clio/pull/3318))
+- Updated `XRPLF/actions`, Docker images, pre-commit, and LLVM 23. ([#3191](https://github.com/XRPLF/clio/pull/3191), [#3204](https://github.com/XRPLF/clio/pull/3204), [#3248](https://github.com/XRPLF/clio/pull/3248), [#3259](https://github.com/XRPLF/clio/pull/3259), [#3317](https://github.com/XRPLF/clio/pull/3317), [#3318](https://github.com/XRPLF/clio/pull/3318), [#3337](https://github.com/XRPLF/clio/pull/3337))
 - Ported the `clang-tidy` typedef style from `xrpld`, removed its exclude list, and fixed most `clang-tidy` checks enabled in `xrpld`. ([#3237](https://github.com/XRPLF/clio/pull/3237), [#3239](https://github.com/XRPLF/clio/pull/3239), [#3271](https://github.com/XRPLF/clio/pull/3271), [#3272](https://github.com/XRPLF/clio/pull/3272))
 - Fixed `readability-trailing-comma`, `misc-const-correctness`, and `readability-redundant-lambda-parameter-list`. ([#3265](https://github.com/XRPLF/clio/pull/3265), [#3266](https://github.com/XRPLF/clio/pull/3266), [#3269](https://github.com/XRPLF/clio/pull/3269))
 - Fixed running pre-commit after `clang-tidy`. ([#3275](https://github.com/XRPLF/clio/pull/3275))
@@ -157,6 +158,7 @@ These changes can affect existing clients.
 - Bumped docker/build-push-action from 7.3.0 to 7.4.0 in /.github/actions/build-docker-image. ([#3221](https://github.com/XRPLF/clio/pull/3221))
 - Bumped docker/login-action from 4.6.0 to 4.8.0 in /.github/actions/build-docker-image. ([#3284](https://github.com/XRPLF/clio/pull/3284), [#3299](https://github.com/XRPLF/clio/pull/3299))
 - Bumped peter-evans/create-pull-request from 8.1.1 to 8.1.3. ([#3307](https://github.com/XRPLF/clio/pull/3307))
+- Bumped crazy-max/ghaction-import-gpg from 7.0.0 to 7.1.0. ([#3335](https://github.com/XRPLF/clio/pull/3335))
 - Bumped the github-actions group across 2 directories with 2 updates. ([#3264](https://github.com/XRPLF/clio/pull/3264))
 
 
@@ -170,6 +172,7 @@ The following RippleX teams and GitHub users contributed to this release:
 - [@GautamBytes](https://github.com/GautamBytes)
 - [@hehuanlu](https://github.com/hehuanlu)
 - [@hmalinski](https://github.com/hmalinski)
+- [@hongtaizhuang](https://github.com/hongtaizhuang)
 
 ## Feedback
 
