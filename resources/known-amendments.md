@@ -934,7 +934,7 @@ This amendment is a collection of fixes for Single Asset Vaults, the Lending Pro
 - Adds `CredentialIDs` support to `VaultWithdraw`.
 - Changes loan lateness, impairment, and default checks to require the due date to have strictly passed.
 - Exempts a loan default from freeze, deep freeze, and MPT lock on the broker-to-vault transfer.
-- Skips the issuer's `DefaultRipple` check for `LoanSet`, `LoanBrokerCoverWithdraw`, and `VaultWithdraw` when the recipient already holds the asset.
+- Skips the issuer's `DefaultRipple` check for `LoanSet`, `LoanBrokerCoverWithdraw`, and `VaultWithdraw` when the recipient already holds the asset. If the recipient doesn't hold the asset and the issuer hasn't enabled `DefaultRipple`, these transactions fail with `terNO_RIPPLE`.
 - Prevents `AMMBid` from acquiring the auction slot at a zero or dust price on a zero-fee pool.
 - Changes `AMMClawback` to fully withdraw when the LP-token amount matches the holder's balance, so the last holder can be clawed back completely.
 - Changes `AMMClawback` to reject amounts that round to zero, bypass the reserve check, and override freeze and deep freeze on AMM trust lines.
@@ -943,11 +943,10 @@ This amendment is a collection of fixes for Single Asset Vaults, the Lending Pro
 - Rejects an all-zero credential ID with `temMALFORMED`.
 - Changes the `ValidPermissionedDEX` invariant to ignore deleted domains and require an offer to match its domain book.
 - Changes authorized trust lines to implicitly authorize a pseudo-account counterparty.
-- Changes creating a trust line that already exists to return `tecDUPLICATE` as a no-op.
 - Extends `asfDisallowIncomingTrustline` to also block `OfferCreate`.
 - Rejects NFT offers that use the currency code `XRP` for a non-XRP amount with `temBAD_CURRENCY`.
 - Exempts an IOU issuer from their own global freeze on NFT offers in their own currency.
-- Changes unauthorizing a locked MPToken to always return `tecNO_PERMISSION`.
+- Changes unauthorizing a locked MPToken to return `tecNO_PERMISSION` even if the `SingleAssetVault` amendment is not enabled, unless the MPT issuance has been destroyed.
 - Changes `EscrowCancel` and `EscrowFinish` to release the escrow's owner reserve before the returned or delivered amount can re-create a holding.
 - Changes ending a sponsorship to check that the sponsee can carry the reserve on its own afterward.
 - Adds distinct signing prefixes for `SponsorSignature` and `CounterpartySignature`, so a signature can no longer be moved from one role to another.
