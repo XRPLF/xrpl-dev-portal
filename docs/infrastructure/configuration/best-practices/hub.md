@@ -1,6 +1,6 @@
 ---
 seo:
-    description: Operate a public XRP Ledger hub day to day - health signals, restarts, updates, and peer reservations.
+    description: Operate a public XRP Ledger hub day to day, from health signals and restarts to updates and peer reservations.
 labels:
   - Core Server
 ---
@@ -24,7 +24,7 @@ Alert on both directions of peer movement, not just the total. During one networ
 
 Restarting a hub drops every peer it holds. The service itself returns in minutes, but the peer population doesn't:
 
-- Peers that list the hub in their own `[ips_fixed]` come back on their own within seconds if the hub is already up: a peer retries a dropped fixed connection on its next one-second pass. If that attempt fails, each further failure lengthens the wait (1, 2, 3, 5, 8, 13, 21, 34 minutes, then 55), so a long restart delays even your fixed peers. A [reservation](#peer-reservations) guarantees them a slot while the hub refills.
+- Peers that list the hub in their own `[ips_fixed]` come back on their own within seconds if the hub is already up, because a peer retries a dropped fixed connection on its next pass. If that attempt fails, the wait before each further attempt grows along the sequence 1, 2, 3, 5, 8, 13, 21, 34, and then 55 minutes, so a long restart delays even your fixed peers. A [reservation](#peer-reservations) guarantees them a slot while the hub refills.
 - In one measured fleet, about 40% of peers return within 20 minutes and roughly 95% within about 5 hours.
 - A hub relying purely on organic discovery can take days to regrow its population; one bootstrap hub measured almost two weeks back to its plateau after a restart.
 

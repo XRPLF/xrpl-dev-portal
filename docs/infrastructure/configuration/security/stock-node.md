@@ -1,6 +1,6 @@
 ---
 seo:
-    description: Secure a stock XRP Ledger server - exposed API surface, admin isolation, and the shared-infrastructure hazards.
+    description: Secure a stock XRP Ledger server by limiting its API surface, isolating admin access, and avoiding shared-infrastructure hazards.
 labels:
   - Core Server
 ---
@@ -17,7 +17,7 @@ A stock `xrpld` server's security posture depends entirely on who can reach its 
 ## Admin isolation
 
 - **Admin RPC and WebSocket on loopback only.** `ip = 127.0.0.1`, `admin = 127.0.0.1`. Keep admin on its own port: the `admin` list matches the address a connection comes from, so a proxy on the same host that forwards client traffic to a port with `admin = 127.0.0.1` makes every client an admin. Admin connections bypass the server's per-client limits and can run privileged commands; treat the admin port like a root shell.
-- **Most monitoring doesn't need a remote admin port.** Public `server_info` and `server_state` cover ledger age and state. The inbound and outbound peer split (`peers`), `get_counts`, `node_size`, and the unsupported-amendment warning are admin only, so read those on the host over loopback, or push metrics out with `[insight]` (StatsD) so nothing connects in. If tooling must read server state remotely, give it a **separate non-admin port** on a private interface - a pattern home and professional operators both run - rather than widening admin.
+- **Most monitoring doesn't need a remote admin port.** Public `server_info` and `server_state` cover ledger age, state, the `amendment_blocked` flag, and the `warnings` array. The inbound and outbound peer split from the `peers` command, `get_counts`, `node_size`, and the warning that an unsupported amendment has reached majority are admin only, so read those on the host over loopback, or push metrics out with `[insight]` (StatsD) so nothing connects in. If tooling must read server state remotely, give it a **separate non-admin port** on a private interface, a pattern home and professional operators both run, rather than widening admin.
 - gRPC, if enabled, follows the same rule: loopback, or a private interface that only your Clio hosts can reach, never bare on a public interface. `secure_gateway` doesn't restrict who can connect to this port; it only lifts the rate limit for the addresses you list (and only when the request carries a user), so the bind address and the firewall do the restricting.
 
 ## The host

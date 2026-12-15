@@ -1,6 +1,6 @@
 ---
 seo:
-    description: Operate a client-serving XRP Ledger stock server - port limits, health checks that prove freshness, and update patterns.
+    description: Operate a client-serving XRP Ledger stock server with port limits, health checks that prove freshness, and safe update patterns.
 labels:
   - Core Server
 ---

@@ -1,6 +1,6 @@
 ---
 seo:
-    description: Secure an XRP Ledger pathfinding server - a cheap service-degradation vector that must sit behind a proxy and away from everything else.
+    description: Secure an XRP Ledger pathfinding server by keeping it behind a proxy and away from everything else.
 labels:
   - Core Server
   - Security
@@ -16,7 +16,7 @@ A handful of concurrent path requests is enough to make a server's path response
 The consequences for exposure:
 
 - **Never expose `path_find` from a server that does anything else.** A public RPC node, a hub, or a submission node that also answers path requests hands strangers a way to degrade its real job. Set `[path_search_max]` to `0` on every server that serves strangers or whose applications don't call pathfinding; see [Pathfinding](../server-modes/pathing.md#who-should-carry-pathfinding).
-- **Serve it only behind a proxy that limits concurrency**, per client and in total, and that can shed both `path_find` and `ripple_path_find` without touching anything else. The server's `tooBusy` response is a symptom, not a defense: the path-specific gate covers only `ripple_path_find` calls that name a ledger, open `path_find` subscriptions have no gate of their own, and the general busy response fires only when hundreds of client jobs are queued.
+- **Serve it only behind a proxy that limits concurrency**, per client and in total, and that can shed both `path_find` and `ripple_path_find` without touching anything else. The server's `tooBusy` response is a symptom, not a defense. The path-specific gate covers only `ripple_path_find` calls that don't name a ledger, open `path_find` subscriptions have no gate of their own, and the general busy response fires only when hundreds of client jobs are queued.
 - **Treat the pathfinding server as disposable.** It holds no identity and no history worth keeping, so if it is saturated, restart or replace it. It is a full `xrpld` server with its own ledger state, though, not a calculator in front of one: a replacement must sync and be ready to answer path requests before the proxy sends it client traffic.
 
 ## What does not help

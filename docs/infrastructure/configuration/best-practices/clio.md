@@ -1,6 +1,6 @@
 ---
 seo:
-    description: Operate Clio day to day - writer lag, the alert set, what unhealthy looks like before failure, recovery, upgrades, and the backup question.
+    description: Operate Clio day to day, from writer lag and alerts to recovery, upgrades, and the backup question.
 labels:
   - Core Server
 ---
@@ -15,7 +15,7 @@ This page covers operating Clio after it is running: what healthy looks like, wh
 | Writer lag | The writer's validated ledger is 1 to 2 ledger intervals behind the network, a few seconds | `server_info` on the writer (`validated_ledger.age`) |
 | Reader freshness | Readers report the same latest ledger as the writer, within seconds | `server_info` on each reader |
 | Cache | `is_full` true, `is_enabled` true | `server_info` (`cache` object) |
-| Historical query time | Stable and close to the database's own read latency; the production reference is a historical `ledger_data` in about 1.5 s with readers beside the database | Your gateway metrics |
+| Historical query time | Stable and close to the database's own read latency. The production reference is a historical `ledger_data` in about 1.5 seconds with readers beside the database. | Your gateway metrics |
 | Database read p99 | Under about 200 ms on the Clio keyspace | Database metrics |
 | Rejections | No "too busy" responses, no DoS guard rejections for legitimate clients | Clio metrics, gateway logs |
 
@@ -27,18 +27,18 @@ The first published Clio alert set, from a deployment that runs Prometheus, Graf
 
 | Alert | Condition | Must persist |
 |:------|:----------|:-------------|
-| Reader ledger stale | Validated ledger age over 30 s | 2 min |
-| Subscription source stale | No message from the feeding server for 30 s | 2 min |
-| Writer publication inactivity | No new ledger published for 60 s | 5 min |
-| Ingestion stalled | Keyspace write rate zero over 10 min while the network advances | A further 10 min |
-| Database read timeouts | Read timeout rate above zero | 2 min |
-| Database write timeouts | Write timeout rate above zero | 2 min |
-| Pending compactions | More than 100 per database instance | 10 min |
-| Failed compactions | Any in the last 10 min | Immediate |
-| Keyspace read p99 | Over 200 ms | 10 min |
-| Gateway backend latency | Average over 2 s | 5 min |
-| Host CPU or memory | Over 90% | 10 min |
-| Filesystem | Over 90% full | 15 min |
+| Reader ledger stale | Validated ledger age over 30 seconds | 2 minutes |
+| Subscription source stale | No message from the feeding server for 30 seconds | 2 minutes |
+| Writer publication inactivity | No new ledger published for 60 seconds | 5 minutes |
+| Ingestion stalled | Keyspace write rate zero over 10 minutes while the network advances | A further 10 minutes |
+| Database read timeouts | Read timeout rate above zero | 2 minutes |
+| Database write timeouts | Write timeout rate above zero | 2 minutes |
+| Pending compactions | More than 100 per database instance | 10 minutes |
+| Failed compactions | Any in the last 10 minutes | Immediate |
+| Keyspace read p99 | Over 200 ms | 10 minutes |
+| Gateway backend latency | Average over 2 seconds | 5 minutes |
+| Host CPU or memory | Over 90% | 10 minutes |
+| Filesystem | Over 90% full | 15 minutes |
 
 Two of those rows need adapting before you copy them. ScyllaDB claims all free memory on its hosts by design, so a memory-percent rule fires constantly there: alert on `MemAvailable` on the Clio hosts and on the database's own metrics on the database hosts, as [Monitoring](../../prerequisites/monitoring.md) says. And ScyllaDB's guidance is to keep 20% to 50% of disk free for compaction, so a filesystem alert at 90% full arrives after compactions are already at risk; 30% free is the safer line.
 

@@ -1,6 +1,6 @@
 ---
 seo:
-    description: Use public XRP Ledger hubs for reliable peering - the built-in bootstrap hubs, the ips stanza, and peer reservations.
+    description: Use public XRP Ledger hubs for reliable peering, from the built-in bootstrap hubs to peer reservations.
 labels:
   - Core Server
 ---

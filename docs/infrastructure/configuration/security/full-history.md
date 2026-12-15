@@ -1,6 +1,6 @@
 ---
 seo:
-    description: Secure an XRP Ledger full history server - private peering, gated admin, front-end-only exposure, and what actually needs protecting.
+    description: Secure an XRP Ledger full history server with private peering, gated admin access, and front-end-only exposure.
 labels:
   - Core Server
 ---

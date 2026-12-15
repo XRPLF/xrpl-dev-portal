@@ -178,7 +178,7 @@ Before you install Clio, you must meet the following requirements.
     sudo systemctl start clio
     ```
 
-    Start `xrpld` first and wait until its WebSocket port answers before starting Clio: Clio exits at startup if it can't reach any `etl_sources` entry. If you are starting with a fresh database, Clio needs to download the full ledger. This can take some time. If you are starting both servers for the first time, it can take even longer because, once connected, Clio waits for `xrpld` to sync before extracting ledgers.
+    Start `xrpld` first and wait until its WebSocket port answers before starting Clio: Clio exits at startup if it can't reach any `etl_sources` entry, unless `allow_no_etl` is set. If you are starting with a fresh database, Clio needs to download the full ledger. This can take some time. If you are starting both servers for the first time, it can take even longer because, once connected, Clio waits for `xrpld` to sync before extracting ledgers.
 
 
 

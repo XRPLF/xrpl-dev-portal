@@ -1,6 +1,6 @@
 ---
 seo:
-    description: Secure a public XRP Ledger hub - exposure, observed abuse, and hardening that has worked in production.
+    description: Secure a public XRP Ledger hub against the abuse that reaches it, with hardening that has worked in production.
 labels:
   - Core Server
 ---

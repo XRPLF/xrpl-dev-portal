@@ -55,7 +55,7 @@ If you are building a server that will hold deep history, set the page size in t
 page_size=32768
 ```
 
-The value must be a power of two between 512 and 65536. The setting applies when the database is first created (server versions 2.3.0 and later; databases created by older versions are 4096 regardless of config). On an existing database this setting alone does nothing - only a rebuild applies it.
+The value must be a power of two between 512 and 65536. The setting applies when the database is first created (server versions 3.2.0 and later; databases created by older versions are 4096 regardless of config). On an existing database this setting alone does nothing - only a rebuild applies it.
 
 ## Fix: rebuild with `--vacuum`
 

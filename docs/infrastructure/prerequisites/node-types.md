@@ -1,6 +1,6 @@
 ---
 seo:
-    description: Choose the right XRP Ledger server role - stock, validator, full history, hub, pathfinding, or Clio.
+    description: Choose the right XRP Ledger server role, from stock node and validator to full history, hub, pathfinding, and Clio.
 labels:
   - Core Server
 ---

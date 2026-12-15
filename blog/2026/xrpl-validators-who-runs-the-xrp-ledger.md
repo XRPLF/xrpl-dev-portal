@@ -96,7 +96,7 @@ Every server applies the same rules to every transaction. Each operator secures 
 ## Get involved
 
 * [Learn how the UNL works](/docs/concepts/consensus-protocol/unl)
-* [Run xrpld as a Validator](/docs/infrastructure/configuration/server-modes/validator)
+* [Validator](/docs/infrastructure/configuration/server-modes/validator)
 * [Validator list on XRPScan](https://xrpscan.com/validators)
 * [Read the XRP Ledger Foundation's criteria for UNL Validators](https://github.com/XRPLF/unl/blob/main/docs/UNL-application-guide.md)
 * [Learn how Consensus works](/docs/concepts/consensus-protocol)

@@ -206,7 +206,7 @@ Test networks are much smaller than Mainnet, and monitoring tuned for Mainnet mi
     - [Parallel Networks](../../concepts/networks-and-servers/parallel-networks.md)
     - [Consensus](../../concepts/consensus-protocol/index.md)
 - **Tutorials:**
-    - [Run xrpld as a Validator](server-modes/validator.md)
+    - [Validator](server-modes/validator.md)
     - [Test `xrpld` Offline in Stand-Alone Mode](../testing-and-auditing/index.md)
     - [Troubleshooting `xrpld`](../troubleshooting/index.md)
 - **References:**

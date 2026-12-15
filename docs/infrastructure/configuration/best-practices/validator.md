@@ -18,7 +18,7 @@ Compare your validator against these reference values, measured on production va
 | Signal | Healthy | Where to read it |
 |:-------|:--------|:-----------------|
 | `server_state` | `proposing`, continuously | [server_info method][] over an **admin** connection; non-admin connections report `full` even while proposing |
-| Ledger close time | About 3.9 s average; converge time about 3 s | [server_info method][] (`last_close`) or [consensus_info method][] |
+| Ledger close time | About 3.9 seconds average, converge time about 3 seconds | [server_info method][] (`last_close`) or [consensus_info method][] |
 | Agreement | 100% over 24 hours; 99.95% or better over a month, with the misses in a few clusters you can explain (a restart costs about 15 missed validations a minute) | Your own monitoring from the validation stream. Explorer-derived agreement is a reconstruction and has shown network-wide false readings; use it as a cross-check |
 | `load_factor` | 1, with brief spikes into the thousands during network events while agreement holds | [server_info method][] |
 | Peers | Stable, near the count you configured; brief dips are normal, a sustained drop or one direction collapsing isn't | [peers method][] |
@@ -96,7 +96,7 @@ Rebooting for a kernel update is the same procedure, and it is safe if you check
 
 The server can't trust the ledgers on disk until it has synced with the network, so `complete_ledgers` reports `empty` after a restart even when the store is intact. On restart it finds peers, collects validations until it knows the current validated ledger, downloads that ledger (taking nodes from the local store where it can), switches to `full` or `proposing`, and then back-fills history from the local store as one of its lowest-priority tasks. Two backend directories under the NuDB path are also normal; one is the archive that online deletion keeps until the next rotation.
 
-Don't delete the ledger store because the range is empty. A missing rotating backend makes the server stop at startup on purpose, so a server that is running and `connected` still has its store. Delete and resync only if the server crash-loops at startup or the log names a missing backend.
+Don't delete the ledger store because the range is empty. A server that is running and `connected` still has its store: if the state database named a store directory that was gone, the server would have stopped at startup with `state db error` instead. (A directory that exists but is empty is opened as a new, empty store, which then resyncs.) Delete and resync only if the server crash-loops at startup or the log names a missing backend.
 
 More than about 15 minutes in `connected` after a restart isn't normal. Keep the store and the logs, check for a crash loop, and check your peers before you change anything. In XRPLF/rippled [#8518](https://github.com/XRPLF/rippled/issues/8518) an operator deleted a store that was probably intact after reading the empty range as corruption, and the long `connected` phase coincided with `ledgerData` reads taking about 4 seconds each on a virtual server; that slow-sync case is still open with the maintainers.
 
@@ -132,7 +132,7 @@ Voting is an active responsibility, not a default. Operators' philosophies range
 A validator needs only recent ledgers, but the smallest settings aren't free:
 
 - Online deletion runs a rotation each time the retained window fills. Rotation copies every still-referenced object forward into the new store, so its cost is the same whether you keep 256 ledgers or 30,000; a smaller window just runs it far more often. (Mechanism described by the core developers in XRPLF/rippled [#6202](https://github.com/XRPLF/rippled/issues/6202).) One operator's measurements on a client-serving server: raising `online_delete` from 3,000 to 25,000 changed rotation from eight ten-minute storms a day to one 23-minute rotation a day.
-- Dedicated validators tolerate small windows better than servers that serve clients, because nothing competes with the rotation. The package ships `online_delete=512` with `advisory_delete=0`, the minimum is 256, and production validators run everything from 256 to about 100,000. Day-scale values (about 25,000 to 32,000 ledgers) are the most common choice: rotations become rare, and the disk cost is modest. See [Disk](../../prerequisites/system-requirements/validator.md#disk) for the sizing rule.
+- Dedicated validators tolerate small windows better than servers that serve clients, because nothing competes with the rotation. The package ships `online_delete=512` with `advisory_delete=0`, the minimum is 256, and production validators run everything from 256 to about 100,000. Day-scale values, about 22,000 to 25,000 ledgers, are the most common choice: rotations become rare, and the disk cost is modest. See [Disk](../../prerequisites/system-requirements/validator.md#disk) for the sizing rule.
 - Leave `ledger_history` at its default of 256 on a validator, so a restart doesn't backfill a day of history it has no use for. It must never exceed `online_delete`.
 - Leave `advisory_delete` at `0` on a validator, unless you schedule `can_delete` yourself and alert when it stops running. Advisory deletion is for servers that need to control exactly when rotation happens (one operator triggers it daily at a quiet hour so restarts can be planned around rotations, which stretches each generation to about 48 hours), and a rotation that never gets triggered grows the store until the disk is full.
 
@@ -143,7 +143,7 @@ For the settings, see [Configure Online Deletion](../data-retention/configure-on
 The server rejects some invalid values at startup (an unrecognized `node_size` name, `online_delete` below `ledger_history`, both a seed and a token), but it accepts almost anything else you put in `xrpld.cfg` without complaint:
 
 - Stanzas and keys it doesn't recognize are ignored. Configuration written by generators and AI assistants has shipped with keys that don't exist, so the caps the operator thought were set were not.
-- If a `key = value` line appears twice in a stanza, the last one wins, silently. A single-value stanza that appears twice (two `[path_search_max]` sections, say) is ignored entirely, with only a warning in the log.
+- If a `key = value` line appears twice in a stanza, the last one wins, silently. A single-value stanza that appears twice, such as two `[path_search_max]` sections, is ignored entirely, and nothing is logged, because the config loader's log sink is disabled.
 - Without `[node_seed]`, the node identity lives in `wallet.db`. It is created once and reused, so this is fine until you rebuild the host or lose that file: then the server gets a new identity, which `[cluster_nodes]` on its peers no longer recognizes, with no error. Pin `[node_seed]` on clustered servers.
 - Lines in `[rpc_startup]` run at every start and override runtime changes.
 

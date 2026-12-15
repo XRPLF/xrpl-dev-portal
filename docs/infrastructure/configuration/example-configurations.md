@@ -6,12 +6,12 @@ labels:
 ---
 # Example Configurations
 
-These are configuration files from servers that run in production today, contributed by the operators who informed these guides. Identifying values are removed or replaced, and the files are lightly edited for readability, but every setting that matters is the operator's own. They are the companion to [Minimal Configurations](minimal-configurations.md): that page gives you the smallest file that does the job, this page shows what the file looks like after years of operation, and why.
+These are configuration files from servers that run in production today, contributed by the operators who informed these guides. Identifying values are removed or replaced, and the files are lightly edited for readability, but every setting that matters is the operator's own. They are the companion to [Minimal Configurations](minimal-configurations.md). That page gives you the smallest file that does the job, and this page shows what the file looks like after years of operation, and why.
 
 Read these for the reasoning, not to copy them. Several settings are specific to the host or the fleet they came from, and each one says so. Where an operator's file carried a line that the current server no longer reads, it is noted rather than silently kept.
 
 {% admonition type="info" name="Which version" %}
-Settings and defaults were checked against `xrpld` 3.4.1. The packaged example configuration is the reference for anything not covered here.
+Settings and defaults were checked against `xrpld` 3.5.0. The packaged example configuration is the reference for anything not covered here.
 {% /admonition %}
 
 ## Stock server behind an application
@@ -105,7 +105,7 @@ What the operator chose, and why:
 - **`node_size` is `large`, not `huge`.** The host has the memory for `huge`, but the operator sized the cache to the workload rather than to the machine. On a server that isn't a validator, the difference shows up as RAM, not as correctness.
 - **Public listeners on `0.0.0.0` with nothing in front.** This file predates a front end. A server that is reachable from the internet should carry `limit`, `send_queue_limit`, and `secure_gateway` on its public ports, as the [stock node best practices](best-practices/stock-node.md) describe, or sit behind a gateway that enforces the same.
 - **gRPC on loopback.** Nothing on this host needs it; it stays enabled and private so a local Clio or tool can use it later without a restart.
-- **`peers_max` of 50.** More than the default 21, because the server is a bridge for an application and the operator wants peering headroom; well under hub scale, because this isn't a hub.
+- **`peers_max` of 50.** More than the default 21, because the server is a bridge for an application and the operator wants peering headroom, and well under hub scale, because this isn't a hub.
 - **A `[sntp_servers]` stanza was in the original and is omitted here.** The current server doesn't read it; keep the host's own NTP service running instead. The original also carried `nudb_block_size=4096`, which is the default and has no effect.
 
 ## Validator behind its own proxies
@@ -185,7 +185,7 @@ THIS_SERVER_VALIDATOR_TOKEN
 1
 ```
 
-Each proxy differs in four places: `[peer_private]` is absent (the default, 0, so the proxy accepts inbound peers), `[ips_fixed]` lists the validator and the public hubs, `[cluster_nodes]` lists the validator and the sibling proxy, and retention is `online_delete=1024` with `ledger_history` 512, so the validator can refill from a proxy after a restart without going to the network.
+Each proxy differs in four places. `[peer_private]` is absent, so the default of 0 applies and the proxy accepts inbound peers. `[ips_fixed]` lists the validator and the public hubs. `[cluster_nodes]` lists the validator and the sibling proxy. Retention is `online_delete=1024` with `ledger_history` 512, so the validator can refill from a proxy after a restart without going to the network.
 
 What to notice:
 
@@ -193,11 +193,11 @@ What to notice:
 - **`[cluster_nodes]` on both sides.** A server accepts cluster reports only from peers it lists, and learns the rest of the cluster from those reports, so a one-sided entry fails at the first link; every member lists every other member so the cluster survives any one server being down. The `[node_seed]` pins each server's node identity so the cluster survives a rebuilt database. See [Cluster xrpld Servers](peering/cluster-xrpld-servers.md).
 - **Small retention on the validator, double it on the proxies.** A validator needs only enough history to stay in consensus; the proxies keep twice as much so they can always serve the validator's first fetch after a restart.
 - **The custom `validators_file` name** is the operator's convention for keeping Mainnet and test network validator lists side by side. The file format is unchanged.
-- **One stanza from the original is omitted here**: a public RPC and WebSocket listener on the validator, which the operator confirmed was a template artifact protected at the network layer, not an intended exposure. A validator should have no public API listener at all; see [Validator Security](security/validator.md).
+- **One stanza from the original is omitted here.** A public RPC and WebSocket listener on the validator, which the operator confirmed was a template artifact protected at the network layer, not an intended exposure. A validator should have no public API listener at all. See [Validator Security](security/validator.md).
 
 ### Outbound-only variant
 
-One long-standing trusted validator runs without any inbound peer port: `[server]` has no `port_peer` entry, `[ips]` lists the hubs it dials out to, and `peers_max` is 12. Every command-line call prints `Warning: No peer protocol configured`, which is expected in this shape and harmless. Retention is `online_delete` and `ledger_history` both at 10,000, with `fetch_depth` 500 because nothing fetches from it. This is the most private topology possible and it costs the operator the ability to accept a proxy's connection; it is right for a validator that will never serve anyone else.
+One long-standing trusted validator runs without any inbound peer port. `[server]` has no `port_peer` entry, `[ips]` lists the hubs it dials out to, and `peers_max` is 12. Every command-line call prints `Warning: No peer protocol configured`, which is expected in this shape and harmless. Retention is `online_delete` and `ledger_history` both at 10,000, with `fetch_depth` 500 because nothing fetches from it. This is the most private topology possible, and it costs the operator the ability to accept a proxy's connection. It is right for a validator that will never serve anyone else.
 
 ## Public hub
 
@@ -277,8 +277,8 @@ validators.txt
 
 What the operator chose, and why:
 
-- **Peer port 51235.** These hubs ship in the server's built-in bootstrap list on that port, so they keep it; a new hub would use the registered default 2459. See [Hub](server-modes/hub.md).
-- **`peers_max` of 300 on the primary hubs, about 100 on the failover pair.** The requirements page says to start around 100 and raise it after measuring; this fleet measured for years. The failover hubs run lighter so that reserved peers always have somewhere to land.
+- **Peer port 51235.** These hubs ship in the server's built-in bootstrap list on that port, so they keep it. A new hub would use the registered default 2459. See [Hub](server-modes/hub.md).
+- **`peers_max` of 300 on the primary hubs, about 100 on the failover pair.** The requirements page says to start around 100 and raise it after measuring, and this fleet measured for years. The failover hubs run lighter so that reserved peers always have somewhere to land.
 - **`[relay_proposals]` and `[relay_validations]` set to `trusted`.** The hub still processes untrusted proposals and validations but relays only the trusted ones, which is the bulk of the bandwidth saving. The defaults differ per setting: `trusted` for proposals, `all` for validations. The third value, `drop_untrusted`, also stops processing them locally.
 - **`[crawl]` enabled for overlay, server, and UNL, with `counts` off.** A public hub is a reference point for the network, so the operator deliberately publishes its topology view while withholding the internal object counts.
 - **`[fetch_depth]` of 10,000 against 100,000 retained.** Peers may pull only the most recent 10,000 ledgers from the hub, which bounds the disk reads a peer can impose while keeping enough history for any peer's first sync. The setting is its own section; a `fetch_depth` key inside `[node_db]` is ignored, which is how the source file served all 100,000.
@@ -405,18 +405,18 @@ validators.txt
 What the operator chose, and why:
 
 - **No `online_delete` and `ledger_history` set to `full`.** That pair is what makes it a full history server. The store on this fleet is tens of terabytes on NVMe; see [Full History System Requirements](../prerequisites/system-requirements/full-history.md).
-- **A private peer behind its own hubs.** `[peer_private]` with `[ips_fixed]` pointing at the operator's own hubs: the server isn't a peering resource, it is a data resource, and its peer connections exist only to stay synced. The `peers_max` of 10 is a statement of intent; behind `[peer_private]` the server dials only its fixed peers, and fixed peers don't count against the limit. Its hubs do the public peering.
-- **Public API ports with `secure_gateway`, `limit`, and `send_queue_limit`.** Client traffic arrives only through the front ends named in `secure_gateway`, which forward the real client address; the firewall is what stops anything else reaching ports 8080 and 8081. The two settings do different jobs: `secure_gateway` trusts, the firewall restricts. See [Full History Security](security/full-history.md).
+- **A private peer behind its own hubs.** `[peer_private]` with `[ips_fixed]` pointing at the operator's own hubs. The server isn't a peering resource, it is a data resource, and its peer connections exist only to stay synced. The `peers_max` of 10 is a statement of intent, because behind `[peer_private]` the server dials only its fixed peers, and fixed peers don't count against the limit. Its hubs do the public peering.
+- **Public API ports with `secure_gateway`, `limit`, and `send_queue_limit`.** Client traffic arrives only through the front ends named in `secure_gateway`, which forward the real client address. The firewall is what stops anything else reaching ports 8080 and 8081. The two settings do different jobs. `secure_gateway` trusts, the firewall restricts. See [Full History Security](security/full-history.md).
 - **The admin RPC port binds `0.0.0.0` but grants admin only to `127.0.0.1`.** Fleet tooling reaches it over the private network; privilege is gated by the `admin` list and the port is firewalled. If you can't firewall it, bind it to loopback.
 - **gRPC open on all interfaces, without `secure_gateway`.** A Clio or indexer on the private network can extract from it. Restrict the port at the firewall; add the extracting host's address to `secure_gateway` so its extraction isn't rate limited.
 - **`cache_size` and `cache_age` set.** The node store's object cache always exists; unset, the server sizes it from `node_size`, which at `huge` means 8,388,608 objects kept for up to 900 minutes. This operator raised the count slightly to 9,000,000 and shortened the age to 600 minutes on a host with hundreds of gigabytes of RAM. `fast_load=0` is the default.
-- **Thread pools sized to the host.** `[workers]`, `[io_workers]`, and `[prefetch_workers]` were tuned for that machine's core count during a dry run. Unset, `workers` is derived from the core count and `node_size` and never exceeds 14, while `io_workers` is 6 on any host with more than two cores and `prefetch_workers` is 4; set them only after measuring on your own host.
-- **Pathfinding off.** `[path_search_max]` 0 disables path search; `[path_search]` and `[path_search_fast]` have no effect once the maximum is zero, and `[path_search_old]` is used only when a client asks `sign` or `submit` to build paths, which a public server shouldn't offer. A public full history server never offers pathfinding; see [Pathfinding](server-modes/pathing.md).
+- **Thread pools sized to the host.** `[workers]`, `[io_workers]`, and `[prefetch_workers]` were tuned for that machine's core count during a dry run. Unset, `workers` is derived from the core count and `node_size` and never exceeds 14, while `io_workers` is 6 on any host with more than two cores and `prefetch_workers` is 4. Set them only after measuring on your own host.
+- **Pathfinding off.** `[path_search_max]` 0 disables path search. `[path_search]` and `[path_search_fast]` have no effect once the maximum is zero, and `[path_search_old]` is used only when a client asks `sign` or `submit` to build paths, which a public server shouldn't offer. A public full history server never offers pathfinding. See [Pathfinding](server-modes/pathing.md).
 - **Log level `error`.** Lower than the usual `warning`, chosen after years of knowing which warnings matter on this fleet. Start at `warning`.
 
 ## Pathfinding
 
-No operator in this program runs pathfinding on a stock `xrpld` in production; the one production pathfinding service runs a separate path engine in front of a cluster of stock servers, which is outside these guides. The `xrpld` block for a dedicated pathfinding server is therefore the one on [Minimal Configurations](minimal-configurations.md#pathfinding-server), and the stock servers behind that service look like this:
+No operator in this program runs pathfinding on a stock `xrpld` in production. The one production pathfinding service runs a separate path engine in front of a cluster of stock servers, which is outside these guides. The `xrpld` block for a dedicated pathfinding server is therefore the one on [Minimal Configurations](minimal-configurations.md#pathfinding-server), and the stock servers behind that service look like this:
 
 ```
 [server]
@@ -473,11 +473,11 @@ What to notice:
 - **The admin WebSocket port is open to a private LAN range.** The path engine on another host on that network talks to the server over WebSocket as an admin client. The `admin` list is what grants the privilege; the port must never be reachable from outside that LAN.
 - **Three clustered siblings.** Clustering here is sync insurance: a restarted member re-enters the network through peers that already trust it. It doesn't share client load between the servers.
 - **Minimum retention.** `online_delete=256` because the path engine works on the current ledger state and never asks for history.
-- **The original uses an in-memory node store from a custom build.** It is replaced with NuDB here because that is what the packaged server supports.
+- **The original uses an in-memory node store.** It is replaced with NuDB here, because the Memory backend loses the entire store on every restart and isn't a production backend.
 
 ## Clio writer and its feeding server
 
-The ingestion side of a Clio deployment: a writer-capable Clio process and the `xrpld` server that feeds it. The Clio fragment is the writer's; a reader uses the same database and source list with `"read_only": true`. See [Robust Clio setup](clio/robust-setup.md) for the whole deployment.
+The ingestion side of a Clio deployment: a writer-capable Clio process and the `xrpld` server that feeds it. The Clio fragment is the writer's. A reader uses the same database and source list with `"read_only": true`. See [Clio Robust Setup](clio/robust-setup.md) for the whole deployment.
 
 Clio, the writer (fragment, not a complete file):
 
@@ -500,7 +500,7 @@ Clio, the writer (fragment, not a complete file):
 }
 ```
 
-The feeding `xrpld`, the stanzas that matter (`port_ws_clio` must also be listed in `[server]`, or the server never reads the stanza):
+The feeding `xrpld`, the stanzas that matter. `port_ws_clio` must also be listed in `[server]`, or the server never reads the stanza:
 
 ```
 [port_ws_clio]
@@ -518,7 +518,7 @@ secure_gateway = CLIO_WRITER_IP, CLIO_READER_A_IP, CLIO_READER_B_IP
 What to notice:
 
 - **Every Clio process lists the same two sources.** Clio load-balances extraction across them and keeps going while one is synced. A reader needs the sources too, for forwarded requests and subscriptions, even though it never writes.
-- **`secure_gateway` on both feeder listeners names the Clio hosts.** Without it extraction still works but is rate limited, and Clio logs a warning containing `is_unlimited is false`. The address must be the one the feeder actually sees: behind Docker or NAT that is the bridge or gateway address, and this operator traced exactly that warning to it. `secure_gateway` lifts the rate limit only; the firewall is what keeps the ports private.
+- **`secure_gateway` on both feeder listeners names the Clio hosts.** Without it extraction still works but is rate limited, and Clio logs a warning containing `is_unlimited is false`. The address must be the one the feeder actually sees. Behind Docker or NAT that is the bridge or gateway address, and this operator traced exactly that warning to it. `secure_gateway` lifts the rate limit only, and the firewall is what keeps the ports private.
 - **Replication factor 3 on a three-host cluster.** Clio reads and writes at quorum, so the cluster tolerates one replica of a row being unavailable. See [Clio System Requirements](../prerequisites/system-requirements/clio.md).
 
 ## See Also

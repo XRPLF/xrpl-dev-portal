@@ -1,6 +1,6 @@
 ---
 seo:
-    description: An operator's introduction to the XRP Ledger network - what the server roles are, why they differ, how they connect, and what to read before you run one.
+    description: An operator's introduction to the XRP Ledger network, its server roles, and what to read before you run one.
 labels:
   - Core Server
 ---

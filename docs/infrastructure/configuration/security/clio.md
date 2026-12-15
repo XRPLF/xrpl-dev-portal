@@ -1,6 +1,6 @@
 ---
 seo:
-    description: Secure a Clio deployment - Clio is the public face, the xrpld behind it is not, and the database is never reachable from the internet.
+    description: Secure a Clio deployment, where Clio is the public face and the database is never reachable from the internet.
 labels:
   - Core Server
 ---

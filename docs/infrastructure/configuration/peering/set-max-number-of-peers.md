@@ -10,7 +10,7 @@ labels:
 
 The `xrpld` server has a configurable soft maximum number of [peers](../../../concepts/networks-and-servers/peer-protocol.md) to connect to. The default maximum number of peers is **21**.
 
-{% admonition type="info" name="Note" %}Internally, the server generates approximate quotas of incoming and outgoing peers. You can go over the soft maximum with [fixed peers](../../../concepts/networks-and-servers/peer-protocol.md#fixed-peers-and-peer-reservations), cluster members, and inbound peers that hold a [peer reservation](../../../concepts/networks-and-servers/peer-protocol.md#fixed-peers-and-peer-reservations) on your server. A manual [connect method][] call to any other address takes an ordinary outbound slot and fails with `Outbound Full` when those slots are taken.{% /admonition %}
+{% admonition type="info" name="Note" %}Internally, the server generates approximate quotas of incoming and outgoing peers. You can go over the soft maximum with [fixed peers](../../../concepts/networks-and-servers/peer-protocol.md#fixed-peers-and-peer-reservations), cluster members, and inbound peers that hold a [peer reservation](../../../concepts/networks-and-servers/peer-protocol.md#fixed-peers-and-peer-reservations) on your server. A manual [connect method][] call to any other address takes an ordinary outbound slot, and when those slots are taken the connection is dropped at the handshake, with an `Outbound slots full` entry in the log only at `debug` level.{% /admonition %}
 
 To change the maximum number of peers your server allows, complete the following steps:
 

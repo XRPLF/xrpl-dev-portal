@@ -1,6 +1,6 @@
 ---
 seo:
-    description: Operate XRP Ledger full history servers - redundancy as backup, rebuilding nodes, upgrades, and the storage ceilings to watch.
+    description: Operate XRP Ledger full history servers, with fleet redundancy as the backup and the storage ceilings to watch.
 labels:
   - Core Server
 ---

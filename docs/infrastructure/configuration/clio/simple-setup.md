@@ -1,6 +1,6 @@
 ---
 seo:
-    description: The smallest Clio deployment - one process that both writes and reads, one database node, and one feeding xrpld - for learning, development, and private experiments.
+    description: The smallest Clio deployment, with one process that writes and reads, one database node, and one feeding xrpld.
 labels:
   - Core Server
 ---
@@ -12,31 +12,31 @@ Choose this setup if you are learning [Clio](index.md), building an application 
 
 ## Shape of the deployment
 
-One Clio process does both jobs: ingesting ledgers and serving API requests. There is no separate reader pool and no load balancer.
+One Clio process does both jobs, ingesting ledgers and serving API requests. There is no separate reader pool and no load balancer.
 
 [{% inline-svg file="/docs/img/clio-simple.svg" /%}](/docs/img/clio-simple.svg "Diagram: one synced xrpld source feeds one Clio process that is both writer and reader; a local application queries it; it stores history in one Cassandra node; nothing is redundant")
 
-Clio and the database can share a Linux host for a private exercise if the host has the resources. Keep them on the same host or the same local network, because a historical query is a chain of database round trips and distance multiplies into response time (see [Clio System Requirements](../../prerequisites/system-requirements/clio.md#locality-is-a-requirement-not-a-tuning)). The feeding `xrpld` can be on another trusted host. "One node" here means one Clio process, not a standalone Clio binary with no dependencies: the database and a synced `xrpld` are still required.
+Clio and the database can share a Linux host for a private exercise if the host has the resources. Keep them on the same host or the same local network, because a historical query is a chain of database round trips and distance multiplies into response time. See [Clio System Requirements](../../prerequisites/system-requirements/clio.md#locality-is-a-requirement-not-a-tuning). The feeding `xrpld` can be on another trusted host. One node here means one Clio process, not a standalone Clio binary with no dependencies. The database and a synced `xrpld` are still required.
 
-**How requests flow.** The `xrpld` supplies validated ledgers over WebSocket and gRPC; Clio stores them in Cassandra. Your application sends requests to that same Clio process, which answers from the stored data or forwards a fixed set of methods, such as transaction submission and requests for the current ledger, to the `xrpld`. Start the Clio process after the `xrpld` WebSocket port answers: Clio exits at startup if it can't reach any `etl_sources` entry.
+**How requests flow.** The `xrpld` supplies validated ledgers over WebSocket and gRPC, and Clio stores them in Cassandra. Your application sends requests to that same Clio process, which answers from the stored data or forwards a fixed set of methods, such as transaction submission and requests for the current ledger, to the `xrpld`. Start the Clio process after the `xrpld` WebSocket port answers, because Clio exits at startup if it can't reach any `etl_sources` entry, unless `allow_no_etl` is set.
 
 The components and the settings this guide assumes for each:
 
 | Component | Purpose | Default for this guide |
 |:----------|:--------|:-----------------------|
-| Clio | Ingest data and answer queries | `read_only: false` (the default), API bound to localhost or a private address |
+| Clio | Ingest data and answer queries | `read_only: false`, the default, with the API bound to localhost or a private address |
 | Cassandra | Store ledger history | One persistent node, `database.cassandra.replication_factor` of 1 |
 | `xrpld` | Supply validated ledgers | One synced, trusted source on the network you want, with Clio's address in its `secure_gateway` settings |
 
-This guide uses Cassandra for a straightforward first setup; ScyllaDB is an alternative, not an additional database. The installation steps are on [Install Clio on Ubuntu](../../installation/install-clio-on-ubuntu.md); the feeder settings are on [Clio Security](../security/clio.md#the-feeding-servers-are-not-public).
+This guide uses Cassandra for a straightforward first setup. ScyllaDB is an alternative, not an additional database. The installation steps are on [Install Clio on Ubuntu](../../installation/install-clio-on-ubuntu.md), and the feeder settings are on [Clio Security](../security/clio.md#the-feeding-servers-are-not-public).
 
 ## Before the first ledger
 
-Decide the start ledger first. Clio fills forward from `start_sequence` (or from the feeder's current ledger if you set none) and never backwards, so a store that begins at a recent ledger can only ever answer from that ledger on; see [Choose the start ledger before you fill anything](index.md#choose-the-start-ledger-before-you-fill-anything). Choosing a recent start does **not** create a rolling retention window: Clio has no online deletion, so the store grows for as long as it runs. Monitor free disk space and ledger freshness from day one.
+Decide the start ledger first. Clio fills forward from `start_sequence`, or from the feeder's current ledger if you set none, and never backwards, so a store that begins at a recent ledger can only ever answer from that ledger on. See [Choose the start ledger before you fill anything](index.md#choose-the-start-ledger-before-you-fill-anything). Choosing a recent start does **not** create a rolling retention window. Clio has no online deletion, so the store grows for as long as it runs. Monitor free disk space and ledger freshness from day one.
 
 ## What comes next
 
-When an application or a client needs service through host failures or maintenance, move to the [robust setup](robust-setup.md). That move is a new cluster and a reviewed migration or a fresh store, not a change of `replication_factor` in Clio's configuration: the replication factor is a property of the keyspace, applied when the keyspace is created.
+When an application or a client needs service through host failures or maintenance, move to the [robust setup](robust-setup.md). That move is a new cluster and a reviewed migration or a fresh store, not a change of `replication_factor` in Clio's configuration, because the replication factor is a property of the keyspace, applied when the keyspace is created.
 
 ## See also
 
