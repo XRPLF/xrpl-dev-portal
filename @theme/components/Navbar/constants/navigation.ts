@@ -16,6 +16,15 @@ export const navItems: NavItem[] = [
   { label: "Network", labelTranslationKey: "navbar.network", href: "/resources", hasSubmenu: true },
 ];
 
+// Top-level nav button that copies the XRPL MCP server endpoint
+export const mcpEndpoint = {
+  label: "MCP Server",
+  labelTranslationKey: "navbar.mcp-server",
+  tooltip: "Give your agents up-to-date knowledge on the XRPL protocol and SDKs.",
+  tooltipTranslationKey: "navbar.mcp-server.tooltip",
+  value: "https://mcp.xrpledger.ai",
+};
+
 // Develop submenu data structure
 export const developSubmenuData: {
   left: SubmenuItemBase[];

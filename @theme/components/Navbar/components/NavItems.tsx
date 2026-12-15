@@ -2,6 +2,7 @@ import * as React from "react";
 import { useThemeHooks } from "@redocly/theme/core/hooks";
 import { Link } from "../../../../shared/components/Link/Link";
 import { navItems } from "../constants/navigation";
+import { CopyEndpointButton } from "./CopyEndpointButton";
 
 interface NavItemsProps {
   activeSubmenu: string | null;
@@ -116,6 +117,7 @@ export function NavItems({ activeSubmenu, onSubmenuEnter, onSubmenuClose }: NavI
           </Link>
         )
       ))}
+      <CopyEndpointButton className="label-r bds-navbar__item" onMouseEnter={onSubmenuClose} />
     </nav>
   );
 }
