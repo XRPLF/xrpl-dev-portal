@@ -34,7 +34,7 @@ Some transactions have different transaction costs:
 | [AMMCreate Transaction](../tokens/decentralized-exchange/automated-market-makers.md) | 200,000 drops |
 | [Batch Transaction](../transactions/batch-transactions.md) | {% $env.PUBLIC_BASE_FEE %} x (2 + Number of Signatures Provided) + (Sum of Inner Transactions Fees) |
 | [LoanSet Transaction](../../references/protocol/transactions/types/loanset.md) {% amendment-disclaimer name="LendingProtocol" /%} | {% $env.PUBLIC_BASE_FEE %} × (1 + Number of Counterparty Signatures) |
-| [LoanPay Transaction](../../references/protocol/transactions/types/loanpay.md) {% amendment-disclaimer name="LendingProtocol" /%} | {% $env.PUBLIC_BASE_FEE %} × (Number of Payments Covered by `Amount` ÷ 5, rounded up; minimum 1, maximum 20) |
+| [LoanPay Transaction](../../references/protocol/transactions/types/loanpay.md) {% amendment-disclaimer name="LendingProtocol" /%} | {% $env.PUBLIC_BASE_FEE %} × (Number of Regular Payments Covered by `Amount` ÷ 5, rounded up; minimum 1, maximum 20) |
 | [Confidential MPT Transaction](../tokens/fungible-tokens/confidential-transfers.md) (single-signed) {% amendment-disclaimer name="ConfidentialTransfer" /%} | 100 drops |
 | [Confidential MPT Transaction](../tokens/fungible-tokens/confidential-transfers.md) (multi-signed) {% amendment-disclaimer name="ConfidentialTransfer" /%} | 10 drops × (10 + Number of Signatures Provided) |
 

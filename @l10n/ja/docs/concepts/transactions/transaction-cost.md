@@ -32,7 +32,7 @@ XRP LedgerをスパムやDoS攻撃から守るため、各トランザクショ�
 | [フルフィルメントを伴うEscrowFinishトランザクション](../../references/protocol/transactions/types/escrowfinish.md)| 10 drop × （33 + （バイト単位のフルフィルメントサイズ ÷ 16）） |
 | [AccountDeleteトランザクション](../accounts/deleting-accounts.md)| 2,000,000 drop |
 | [LoanSetトランザクション](../../references/protocol/transactions/types/loanset.md) {% amendment-disclaimer name="LendingProtocol" /%} | 10 drop × （1 + カウンターパーティの署名の数） |
-| [LoanPayトランザクション](../../references/protocol/transactions/types/loanpay.md) {% amendment-disclaimer name="LendingProtocol" /%} | 10 drop × （`Amount`でまかなえる支払い回数 ÷ 5を切り上げた値。最小1、最大20） |
+| [LoanPayトランザクション](../../references/protocol/transactions/types/loanpay.md) {% amendment-disclaimer name="LendingProtocol" /%} | 10 drop × （`Amount`でまかなえる通常の支払いの回数 ÷ 5を切り上げた値。最小1、最大20） |
 
 
 ## トランザクションコストの受取人
