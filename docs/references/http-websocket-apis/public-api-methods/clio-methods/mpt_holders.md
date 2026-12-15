@@ -55,8 +55,9 @@ The request contains the following parameters:
 | `mpt_issuance_id` | String                     | Yes       | The `MPTokenIssuance` to query. |
 | `ledger_index`    | [Ledger Index][] | No  | The [Ledger Index][] of the max ledger to use, or a shortcut string to choose a ledger automatically. You must specify either `ledger_index` or `ledger_hash`. See [Specifying Ledgers][].|
 | `ledger_hash`     | String                     | No        | A 32-byte hex string for the ledger version to use. You must specify either `ledger_index` or ledger_hash. See [Specifying Ledgers][]. |
-| `marker`          | [Marker][]                 | No        | Used to continue your query where it left off in paginating. |
-| `limit`           | Number (positive integer)  | No        | Specify a limit to the number of MPTs returned. |
+| `marker`          | [Marker][]                 | No        | Used to continue your query where it left off in paginating. Can't be combined with `accounts`. |
+| `limit`           | Number (positive integer)  | No        | Specify a limit to the number of MPTs returned. Can't be combined with `accounts`. |
+| `accounts`        | Array                      | No        | Return only the `MPToken` entries of these holders, as an array of 1 to 100 [addresses][Address]. Accounts that don't hold the MPT are omitted from the response, and duplicate addresses are looked up once. The response has no `marker` or `limit`. {% badge href="https://github.com/XRPLF/clio/releases/tag/2.9.0" %}New in: Clio v2.9.0{% /badge %} |
 
 ## Response Format
 
@@ -131,8 +132,8 @@ The response follows the [standard format][], with the result containing the fol
 |:-----------------------|:-----------------|:------------------------------------------|
 | `mpt_issuance_id`      | String           | The `MPTokenIssuance` queried.            |
 | `mptokens`             | Array            | An array of [MPTokens](#mptoken). Includes all relevant fields in the underlying `MPToken` object. |
-| `marker`               | [Marker][]       | Used to continue querying where we left off when paginating. Omitted if there are no more entries after this result. |
-| `limit`                | Number           | The limit, as specified in the request. |
+| `marker`               | [Marker][]       | Used to continue querying where we left off when paginating. Omitted if there are no more entries after this result, or if the request used `accounts`. |
+| `limit`                | Number           | The limit, as specified in the request. Omitted if the request used `accounts`. |
 | `ledger_index`         | [Ledger Index][] | The index of the ledger used.  |
 | `validated`            | Boolean          | If `true`, the ledger has been validated by the consensus process and is immutable. Otherwise, the contents of the ledger are not final and may change. In Clio, this is _always_ true as Clio stores and returns validated ledger data. |
 
@@ -150,6 +151,6 @@ An `MPToken` object has the following parameters:
 ## Possible Errors
 
 - Any of the [universal error types][].
-- `invalidParams` - One or more fields are specified incorrectly, or one or more required fields are missing.
+- `invalidParams` - One or more fields are specified incorrectly, or one or more required fields are missing. This includes an `accounts` value that is empty, has more than 100 entries, or is combined with `limit` or `marker`.
 
 {% raw-partial file="/docs/_snippets/common-links.md" /%}
