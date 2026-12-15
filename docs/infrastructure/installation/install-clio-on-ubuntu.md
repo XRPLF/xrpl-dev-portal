@@ -102,7 +102,7 @@ Before you install Clio, you must meet the following requirements.
     - `deb-rc` - Release candidates
     - `deb-beta` - Beta builds
 
-    {% admonition type="danger" name="Warning" %}Channels other than `stable` may be broken at any time. Do not use these builds for production servers.{% /admonition %}
+    {% admonition type="danger" name="Warning" %}Channels other than `deb-stable` may be broken at any time. Do not use these builds for production servers.{% /admonition %}
 
 6. Fetch the XRP Ledger Foundation repository.
 
@@ -116,7 +116,16 @@ Before you install Clio, you must meet the following requirements.
     sudo apt -y install clio
     ```
 
-8. Modify your config files so that Clio can connect to your `xrpld` server(s).
+8. Optionally, if you switched from Ripple's package repository, remove the old repository and its signing key so `apt` stops checking it:
+
+    ```
+    sudo sed -i '/repos.ripple.com/d' /etc/apt/sources.list.d/ripple.list
+    sudo rm /usr/local/share/keyrings/ripple-key.gpg
+    ```
+
+    If you also installed `xrpld` from the same Ripple repository, skip this step until you've switched `xrpld` too.
+
+9. Modify your config files so that Clio can connect to your `xrpld` server(s).
 
     1. Edit the Clio server's config file to modify the connection information for the `xrpld` server. The package installs this file at `/opt/clio/etc/config.json`.
 
@@ -173,13 +182,13 @@ Before you install Clio, you must meet the following requirements.
             If you are not running Clio on the same machine as `xrpld`, change the `secure_gateway` in the example stanza to use the IP address of the Clio server.
             {% /admonition %}
 
-9. Enable and start the Clio systemd service.
+10. Enable and start the Clio systemd service.
 
     ```
     sudo systemctl enable clio
     ```
 
-10. Start the `xrpld` and Clio servers.
+11. Start the `xrpld` and Clio servers.
 
     ```
     sudo systemctl start xrpld
