@@ -68,7 +68,7 @@ See the [full list of commits on GitHub](https://github.com/XRPLF/clio/compare/2
 
 ### Features
 
-- Added the [`mptoken_issuance_history`](../../docs/references/http-websocket-apis/public-api-methods/clio-methods/mptoken_issuance_history.md) method, which returns the transactions that affected an MPT issuance, optionally filtered by account and transaction type. The method was added and then reverted in 2.8.0. It requires the `MPTTransactionHistoryMigrator` backfill before it serves requests. ([#3188](https://github.com/XRPLF/clio/pull/3188), [#3211](https://github.com/XRPLF/clio/pull/3211), [#3330](https://github.com/XRPLF/clio/pull/3330))
+- Added the [`mptoken_issuance_history`](../../docs/references/http-websocket-apis/public-api-methods/clio-methods/mptoken_issuance_history.md) method, which returns the transactions that affected an MPT issuance, optionally filtered by account and transaction type. The method was reverted before the 2.8.0 release and is restored in 2.9.0. It requires the `MPTTransactionHistoryMigrator` backfill before it serves requests. ([#3188](https://github.com/XRPLF/clio/pull/3188), [#3211](https://github.com/XRPLF/clio/pull/3211), [#3330](https://github.com/XRPLF/clio/pull/3330))
 - Added an `accounts` filter to [`mpt_holders`](../../docs/references/http-websocket-apis/public-api-methods/clio-methods/mpt_holders.md), which looks up the `MPToken` entries of up to 100 specific accounts instead of paging through all holders. It can't be combined with `limit` or `marker`. ([#3180](https://github.com/XRPLF/clio/pull/3180))
 - Added a `delegate` filter to [`account_tx`](../../docs/references/http-websocket-apis/public-api-methods/account-methods/account_tx.md) to return transactions signed on behalf of the account, or signed by the account on behalf of others. ([#2827](https://github.com/XRPLF/clio/pull/2827))
 - Added support for `mpt_issuance_id` in the `taker_gets` and `taker_pays` fields of `book_offers`, for order books that trade MPTs. MPTs can trade on the decentralized exchange only after the **MPTokensV2** amendment is enabled. ([#3190](https://github.com/XRPLF/clio/pull/3190))
@@ -94,7 +94,7 @@ These changes can affect existing clients.
 - Fixed an issue where `ws_max_sending_queue_size` was not applied correctly on the `ng` web server. ([#3181](https://github.com/XRPLF/clio/pull/3181))
 - Fixed a segfault in the retry logic during cache load. ([#3187](https://github.com/XRPLF/clio/pull/3187))
 - Fixed an issue where the ETL publisher was not stopped on shutdown and where the writer role was given up before ongoing operations finished. Clio now also exits with an assertion failure after waiting five minutes for the database to advance. ([#3295](https://github.com/XRPLF/clio/pull/3295))
-- Raised the ETL database stall timeout from 10 to 30 seconds, so a slow ledger no longer puts a cluster into fallback mode while the writer is healthy. ([#3319](https://github.com/XRPLF/clio/pull/3319))
+- Raised the ETL database stall timeout from 10 to 30 seconds, so a slow ledger is less likely to put a cluster into fallback mode while the writer is healthy. ([#3319](https://github.com/XRPLF/clio/pull/3319))
 - Fixed an issue where `gateway_balances` returned an `internal` error if the account had an escrow holding an MPT. MPT escrows are now excluded from the `locked` totals, matching `xrpld`. ([#3296](https://github.com/XRPLF/clio/pull/3296))
 - Fixed an issue where `account_info` returned an `internal` error for a pseudo-account. ([#3196](https://github.com/XRPLF/clio/pull/3196))
 - Fixed an issue where `get_aggregate_price` returned `oracleMalformed` instead of `invalidParams` for an invalid `oracle_document_id`. ([#3242](https://github.com/XRPLF/clio/pull/3242))
@@ -102,7 +102,7 @@ These changes can affect existing clients.
 - Fixed an issue where `account_objects` traversed `NFTokenPage` entries even when the `type` filter excluded them. ([#3231](https://github.com/XRPLF/clio/pull/3231))
 - Fixed an issue where `server_info` used more than one timestamp. ([#3234](https://github.com/XRPLF/clio/pull/3234))
 - Fixed an issue where a plain-text error was returned as an `internal` error when it coincided with the DOS guard limit. ([#3177](https://github.com/XRPLF/clio/pull/3177))
-- Fixed an issue where `deposit_authorized` failed an internal assertion if the `credentials` array contained entries that were duplicates apart from the case of the credential type. It now returns a `badCredentials` error. ([#3336](https://github.com/XRPLF/clio/pull/3336))
+- Fixed an issue where `deposit_authorized` failed an internal assertion if the `credentials` array contained the same credential ID more than once, differing only in letter case. It now returns a `badCredentials` error. ([#3336](https://github.com/XRPLF/clio/pull/3336))
 - Fixed an issue where the snapshot command could still run when a valid mode was followed by an unknown flag. It now returns an error for the unknown flag. ([#3334](https://github.com/XRPLF/clio/pull/3334))
 
 
@@ -143,7 +143,7 @@ These changes can affect existing clients.
 - Stopped trusting eMudhra certificates in the build images, and made the Debian package and Docker image install `ca-certificates`. ([#3285](https://github.com/XRPLF/clio/pull/3285))
 - Unified more CMake, Nix, and Conan files with `xrpld`. ([#3246](https://github.com/XRPLF/clio/pull/3246), [#3273](https://github.com/XRPLF/clio/pull/3273), [#3277](https://github.com/XRPLF/clio/pull/3277))
 - Updated `XRPLF/actions`, Docker images, pre-commit, and LLVM 23. ([#3191](https://github.com/XRPLF/clio/pull/3191), [#3204](https://github.com/XRPLF/clio/pull/3204), [#3248](https://github.com/XRPLF/clio/pull/3248), [#3259](https://github.com/XRPLF/clio/pull/3259), [#3317](https://github.com/XRPLF/clio/pull/3317), [#3318](https://github.com/XRPLF/clio/pull/3318), [#3337](https://github.com/XRPLF/clio/pull/3337))
-- Ported the `clang-tidy` typedef style from `xrpld`, removed its exclude list, and fixed most `clang-tidy` checks enabled in `xrpld`. ([#3237](https://github.com/XRPLF/clio/pull/3237), [#3239](https://github.com/XRPLF/clio/pull/3239), [#3271](https://github.com/XRPLF/clio/pull/3271), [#3272](https://github.com/XRPLF/clio/pull/3272))
+- Ported the `clang-tidy` typedef style from `xrpld`, removed its exclude list, and fixed most `clang-tidy` checks enabled in `xrpld`. ([#3237](https://github.com/XRPLF/clio/pull/3237), [#3271](https://github.com/XRPLF/clio/pull/3271), [#3272](https://github.com/XRPLF/clio/pull/3272))
 - Fixed `readability-trailing-comma`, `misc-const-correctness`, and `readability-redundant-lambda-parameter-list`. ([#3265](https://github.com/XRPLF/clio/pull/3265), [#3266](https://github.com/XRPLF/clio/pull/3266), [#3269](https://github.com/XRPLF/clio/pull/3269))
 - Fixed running pre-commit after `clang-tidy`. ([#3275](https://github.com/XRPLF/clio/pull/3275))
 - Used `node: lts` in pre-commit and updated hooks. ([#3197](https://github.com/XRPLF/clio/pull/3197), [#3236](https://github.com/XRPLF/clio/pull/3236), [#3294](https://github.com/XRPLF/clio/pull/3294), [#3315](https://github.com/XRPLF/clio/pull/3315))
