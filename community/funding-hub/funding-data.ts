@@ -264,7 +264,7 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
     summary:
       "A free two-day training program for developers who want to start building on the XRP Ledger.",
     personas: ["developer", "student"],
-    stage: "learn",
+    stage: "build",
     location: "Online and in person",
     url: "https://www.xrpl-commons.org/build",
   },
@@ -286,23 +286,11 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
     organizationId: "xrpl-commons",
     type: "Hackathon",
     summary:
-      "In-person hackathons run by XRPL Commons, where teams build projects on the XRP Ledger.",
+      "In-person hackathons and buildathons run by XRPL Commons, where teams build projects on the XRP Ledger.",
     personas: ["developer", "student", "founder"],
     stage: "build",
     location: "In person",
     url: "https://hackathons.xrpl-commons.org/",
-  },
-  {
-    id: "glow",
-    name: "Glow",
-    organizationId: "xrpl-commons",
-    type: "Retroactive rewards",
-    summary:
-      "Rewards for completed open-source XRPL work such as tooling, documentation, standards, and protocol contributions.",
-    personas: ["developer"],
-    stage: "build",
-    location: "Online",
-    url: "https://glow.xrpl-commons.org/",
   },
   {
     id: "the-aquarium",
@@ -312,7 +300,7 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
     summary:
       "An incubator for pre-seed and seed teams with an MVP on XRPL; graduates can apply for milestone-based grants.",
     personas: ["founder"],
-    stage: "launch",
+    stage: "grow",
     location: "Online",
     url: "https://www.xrpl-commons.org/accelerate/aquarium-incubator",
   },
@@ -323,10 +311,10 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
     organizationId: "xrpl-commons",
     type: "Grants",
     summary:
-      "Funding across three tracks: Early stage direct grants, Glow, and Make Waves, a Buildathon.",
+      "Funding across early stage direct grants and Make Waves, a Buildathon.",
     personas: ["founder", "developer"],
-    stage: "launch",
-    url: "https://www.xrpl-commons.org/newsroom/introducing-the-xrpl-commons-grants-program",
+    stage: "grow",
+    url: "https://xrpl-commons.org/accelerate/funding-support",
     ctaLabel: "Read the Announcement",
   },
   {
@@ -382,6 +370,6 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
       "Accelerators, integration support, and milestone-based incentive funding for FinTech start-ups building on the XRPL. Currently available by invitation only.",
     personas: ["founder", "business"],
     stage: "launch",
-    url: "https://submit.xrplgrants.org/submit",
+    url: "http://xrplgrants.org/",
   },
 ];
