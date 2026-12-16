@@ -324,7 +324,7 @@ The response follows the [standard format][], with a successful result containin
 * Any of the [universal error types][].
 * `alreadyMultisig` - The `tx_json` already has a `Signers` array, so the server can't add a single signature. (Sign-and-Submit mode only)
 * `amendmentBlocked` - The transaction cannot be submitted to the network because the `xrpld` server is [amendment blocked](../../../../concepts/networks-and-servers/amendments.md#amendment-blocked-servers).
-* `highFee` - The `fee_mult_max` parameter was specified, but the server's current fee multiplier exceeds the specified one. (Sign-and-Submit mode only)
+* `highFee` - The auto-filled `Fee` value would exceed the limit set by `fee_mult_max` and `fee_div_max`, because of load scaling or [Open Ledger Cost](../../../../concepts/transactions/transaction-cost.md#open-ledger-cost) escalation. To avoid this on a test network, see [Disable Fee Escalation on a Test Network](../../../../concepts/transactions/transaction-cost.md#disable-fee-escalation-on-a-test-network). (Sign-and-Submit mode only)
 * `internalJson` - An internal error occurred when serializing the transaction to JSON. This could be caused by many aspects of the transaction, including a bad signature or some fields being malformed.
 * `internalSubmit` - An internal error occurred when submitting the transaction. This could be caused by many aspects of the transaction, including a bad signature or some fields being malformed.
 * `internalTransaction` - An internal error occurred when processing the transaction. This could be caused by many aspects of the transaction, including a bad signature or some fields being malformed.

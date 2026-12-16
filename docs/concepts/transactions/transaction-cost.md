@@ -13,7 +13,6 @@ To protect the XRP Ledger from being disrupted by spam and denial-of-service att
 
 Every transaction must [specify how much XRP to destroy](#specifying-the-transaction-cost) to pay the transaction cost.
 
-
 ## Current Transaction Cost
 
 The current minimum transaction cost required by the network for a standard transaction is {% $env.PUBLIC_BASE_FEE %}. It sometimes increases due to higher than usual load.
@@ -54,7 +53,6 @@ This divides transactions into roughly three categories:
 * Transactions that specify a transaction cost so low that they get rejected by the load-based transaction cost.
 * Transactions that specify a transaction cost high enough to be included in the current open ledger.
 * Transactions in between, which get [queued for a later ledger version](#queued-transactions).
-
 
 ## Local Load Cost
 
@@ -107,14 +105,11 @@ The [server_info method][] reports the unscaled minimum XRP cost, as of the prev
 
 **Current Transaction Cost in XRP = `base_fee_xrp` × `load_factor`**
 
-
 ### server_state
 
 The [server_state method][] returns a direct representation of `xrpld`'s internal load calculations. In this case, the effective load rate is the ratio of the current `load_factor` to the `load_base`. The `validated_ledger.base_fee` parameter reports the minimum transaction cost in [drops of XRP](../../references/protocol/data-types/basic-data-types.md#specifying-currency-amounts). This design enables `xrpld` to calculate the transaction cost using only integer math, while still allowing a reasonable amount of fine-tuning for server load. The actual calculation of the transaction cost is as follows:
 
 **Current Transaction Cost in Drops = (`base_fee` × `load_factor`) ÷ `load_base`**
-
-
 
 ## Specifying the Transaction Cost
 
@@ -123,7 +118,6 @@ Every signed transaction must include the transaction cost in the [`Fee` field](
 As a rule, the XRP Ledger executes transactions _exactly_ as they are signed. (To do anything else would be difficult to coordinate across a decentralized consensus network, at the least.) As a consequence of this, every transaction destroys the exact amount of XRP specified by the `Fee` field, even if the specified amount is much more than the current minimum transaction cost for any part of the network. The transaction cost can even destroy XRP that would otherwise be set aside for an account's [reserve requirement](../accounts/reserves.md).
 
 Before signing a transaction, we recommend [looking up the current load-based transaction cost](#querying-the-transaction-cost). If the transaction cost is high due to load scaling, you may want to wait for it to decrease. If you do not plan on submitting the transaction immediately, we recommend specifying a slightly higher transaction cost to account for future load-based fluctuations in the transaction cost.
-
 
 ### Automatically Specifying the Transaction Cost
 
@@ -135,7 +129,6 @@ The `Fee` field is one of the things that can be [auto-filled](../../references/
     - If you are using `xrpld`, you can also use the `fee_mult_max` and `fee_div_max` parameters of the [sign method][] to set a limit to the load scaling you are willing to sign.
     - Some client libraries (like [xrpl.js](https://js.xrpl.org/) and [xrpl-py](https://xrpl-py.readthedocs.io/)) have configurable maximum `Fee` values, and raise an error instead of signing a transaction whose `Fee` value is higher than the maximum.
 - You cannot auto-fill from an offline machine nor when [multi-signing](../accounts/multi-signing.md).
-
 
 ## Transaction Costs and Failed Transactions
 
@@ -151,7 +144,6 @@ When an `xrpld` server initially evaluates a transaction, it rejects the transac
 
 When a transaction has already been distributed to the network, but the account does not have enough XRP to pay the transaction cost, the result code `tecINSUFF_FEE` occurs instead. In this case, the account pays all the XRP it can, ending with 0 XRP. This can occur because `xrpld` decides whether to relay the transaction to the network based on its in-progress ledger, but transactions may be dropped or reordered when building the consensus ledger.
 
-
 ## Key Reset Transaction
 
 As a special case, an account can send a [SetRegularKey](../../references/protocol/transactions/types/setregularkey.md) transaction with a transaction cost of `0`, as long as the account's [`lsfPasswordSpent` flag](../../references/protocol/ledger-data/ledger-entry-types/accountroot.md) is disabled. This transaction must be signed by the account's _master key pair_. Sending this transaction enables the `lsfPasswordSpent` flag.
@@ -162,11 +154,35 @@ The [`lsfPasswordSpent` flag](../../references/protocol/ledger-data/ledger-entry
 
 `xrpld` prioritizes key reset transactions above other transactions even though the nominal transaction cost of a key reset transaction is zero.
 
-
 ## Changing the Transaction Cost
 
 The XRP Ledger has a mechanism for changing the minimum transaction cost to account for long-term changes in the value of XRP. Any changes have to be approved by the consensus process. See [Fee Voting](../consensus-protocol/fee-voting.md) for more information.
 
+## Disable Fee Escalation on a Test Network
+
+The transaction cost starts to escalate once the open ledger holds more transactions than the server's soft limit. The soft limit is at least 32 transactions for a server in a network and at least 1,000 for a server in [stand-alone mode](../networks-and-servers/xrpld-server-modes.md#stand-alone-mode). It rises as ledgers get larger. On a test network, you can turn escalation off by raising that minimum high enough that the open ledger never reaches the soft limit.
+
+To turn off escalation, add a `[transaction_queue]` stanza to the config file of **every** server in your test network, set `minimum_txn_in_ledger` to its maximum value, and restart each server.
+
+{% admonition type="warning" name="Caution" %}Only add this setting on a test network that you control, not on a server connected to the production XRP Ledger.{% /admonition %}
+
+```
+[transaction_queue]
+minimum_txn_in_ledger = 4294967295
+```
+
+In stand-alone mode, use `minimum_txn_in_ledger_standalone` instead:
+
+```
+[transaction_queue]
+minimum_txn_in_ledger_standalone = 4294967295
+```
+
+To verify that the change took effect, call the [fee method][]. The `expected_ledger_size` is `4294967295`, and the `open_ledger_fee` stays at the minimum transaction cost no matter how many transactions are in the open ledger.
+
+Every server in your test network needs this stanza because each one applies its own escalation settings to every transaction it receives, including transactions that its peers relay. If you submit a burst to a server with escalation turned off, but one of your validators still has it turned on, that validator holds back the transactions beyond its soft limit for later ledgers. The burst then takes several ledgers to confirm, even though the server you submitted to accepted all of it.
+
+No other `[transaction_queue]` setting turns escalation off. Setting `minimum_queue_size` and `ledgers_in_queue` to zero stops the server from queueing transactions, but fees still escalate, and the server rejects the transactions over the soft limit instead of queueing them.
 
 ## See Also
 

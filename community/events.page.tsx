@@ -1598,6 +1598,7 @@ export default function Events() {
               alt="XRP 2027"
               src={require("../static/img/events/xrp_2027.png")}
               className="w-100"
+              style={{ maxWidth: "85%" }}
             />
           </div>
           <div className="pt-5 pe-2 col">
@@ -1606,7 +1607,12 @@ export default function Events() {
             </h2>
             <p className="mb-4">
               {translate(
-                "Wave of Innovation presents XRP Australia, the country's flagship XRP event of 2027. Australia's money is moving onto new rails, and its institutions are already on them. XRP Australia is an XRP festival built on the foundation the Aussie community has laid. It puts holders, builders and institutions in the same room on Sydney Harbour as Australia's financial markets move on chain."
+                "Wave of Innovation presents XRP Australia, the country's flagship XRP event of 2027."
+              )}
+            </p>
+            <p className="mb-4 event-hero-body">
+              {translate(
+                "Australia's money is moving onto new rails, and its institutions are already on them. XRP Australia is an XRP festival built on the foundation the Aussie community has laid. It puts holders, builders and institutions in the same room on Sydney Harbour as Australia's financial markets move on chain."
               )}
             </p>
             <div className=" my-3 event-small-gray">
