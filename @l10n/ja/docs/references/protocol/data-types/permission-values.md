@@ -48,7 +48,6 @@ JSONで権限の値を指定する場合は、数値と文字列のどちらで�
 | [ConfidentialMPTConvert][ConfidentialMPTConvertトランザクション] {% amendment-disclaimer name="ConfidentialTransfer" /%} | `86` |
 | [DelegateSet][]     | `65` |
 | [EnableAmendment][] | `101` |
-| [LedgerStateFix][]  | `54` |
 | [LoanBrokerCoverClawback](../transactions/types/loanbrokercoverclawback.md) {% amendment-disclaimer name="LendingProtocol" /%} | `79` |
 | [LoanBrokerCoverDeposit](../transactions/types/loanbrokercoverdeposit.md) {% amendment-disclaimer name="LendingProtocol" /%} | `77` |
 | [LoanBrokerCoverWithdraw](../transactions/types/loanbrokercoverwithdraw.md) {% amendment-disclaimer name="LendingProtocol" /%} | `78` |
