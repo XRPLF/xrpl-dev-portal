@@ -270,7 +270,7 @@ export const FUNDING_ORGANIZATIONS: readonly FundingOrganization[] = [
           { programId: "commons-developer-training",
             label: "Building on the XRP Ledger",
           },
-          { programId: "commons-hackathon",
+          { programId: "commons-hackathons",
             label: "Hackathons and Buildathons",
           },         
         ],
