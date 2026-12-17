@@ -47,6 +47,18 @@
       ]
     },
     {
+      "path": "/docs/tutorials/best-practices/key-management/offline-account-setup/",
+      "title": "Offline Account Setup Tutorial",
+      "description": "Set up an XRP Ledger account using an air-gapped, offline machine to store its cryptographic keys.",
+      "lastModified": "2026-11-27T09:24:49.000Z",
+      "category": "best-practices",
+      "labels": [
+        "Accounts",
+        "Security"
+      ],
+      "languages": []
+    },
+    {
       "path": "/docs/tutorials/defi/dex/add-assets-to-amm-in-javascript/",
       "title": "Add Assets to an AMM in JavaScript",
       "description": "Deposit assets into an existing Automated Market Maker (AMM), vote on its trading fee, and redeem LP tokens using JavaScript.",
@@ -753,18 +765,6 @@
       ]
     },
     {
-      "path": "/docs/tutorials/best-practices/key-management/offline-account-setup/",
-      "title": "Offline Account Setup Tutorial",
-      "description": "Set up an XRP Ledger account using an air-gapped, offline machine to store its cryptographic keys.",
-      "lastModified": "2026-06-12T21:25:06.000Z",
-      "category": "best-practices",
-      "labels": [
-        "Accounts",
-        "Security"
-      ],
-      "languages": []
-    },
-    {
       "path": "/docs/tutorials/sample-apps/build-a-desktop-wallet-in-javascript/",
       "title": "Build a Desktop Wallet in JavaScript",
       "description": "Build a graphical desktop wallet for the XRPL using JavaScript.",
@@ -1208,13 +1208,13 @@
         "title": "Payment Channelの使用",
         "description": "Payment Channelは、少額の単位に分割可能な「非同期」のXRPペイメントを送信し、後日決済する高度な機能です。このチュートリアルでは、全体的なPayment Channelの使用方法を、ローカルのxrpldサーバのJSON-RPC APIを使用する例を使って説明します。"
       },
-      "/docs/tutorials/advanced-developer-topics/client-library-development/monitor-incoming-payments-with-websocket/": {
-        "title": "WebSocketを使用した着信ペイメントの監視",
-        "description": "WebSocket APIを使用して、新しいXRPペイメントなどを積極的に監視します。"
-      },
       "/docs/tutorials/best-practices/key-management/offline-account-setup/": {
         "title": "オフラインでのアカウント設定のチュートリアル",
         "description": "物理的に隔離されたオフラインのマシンを使用して暗号鍵を保管するXRP Ledgerアカウントを設定します。"
+      },
+      "/docs/tutorials/advanced-developer-topics/client-library-development/monitor-incoming-payments-with-websocket/": {
+        "title": "WebSocketを使用した着信ペイメントの監視",
+        "description": "WebSocket APIを使用して、新しいXRPペイメントなどを積極的に監視します。"
       }
     }
   }

@@ -194,7 +194,7 @@ export const FUNDING_ORGANIZATIONS: readonly FundingOrganization[] = [
       "Ripple's programs for fintech teams building on XRPL: grants, accelerators with venture partners, hackathons, security bounties, and the FinTech Builder Program.",
     // Ripple has announced a dedicated XRPL funding hub. When it launches,
     // update this url and the RippleX program urls below.
-    url: "https://ripple.com/",
+    url: "https://xrplgrants.org/",
     image: require("../../static/img/bds-2026/community-developer-funding-carousel-1.jpg"),
     // Ripple publishes no RippleX logo for light backgrounds; this is the
     // Ripple logo exactly as the ripple.com header shows it (2026-10-02).
@@ -226,6 +226,17 @@ export const FUNDING_ORGANIZATIONS: readonly FundingOrganization[] = [
           },
         ],
       },
+      {
+        heading: "Accelerator Program Partners",
+        links: [
+          { programId: "program-partner-hfip",
+            label: "Hong Kong Financial Innovation Program (HFIP)",
+          },
+          { programId: "program-partner-fenasbac",
+            label: "FENASBAC Next",
+          },
+        ],
+      },
     ],
   },
   {
@@ -233,12 +244,54 @@ export const FUNDING_ORGANIZATIONS: readonly FundingOrganization[] = [
     name: "XRPL Commons",
     description:
       "The builder hub for XRPL: education, acceleration, and funding to launch and grow.",
-    url: "https://www.xrpl-commons.org/",
+    url: "https://xrpl-commons.org/",
     image: require("../../static/img/bds-2026/community-developer-funding-carousel-3.jpg"),
     // XRPL Commons publishes its current logo in white only (site header and
     // footer, 2026-10-02), so it sits on their navy rather than being recolored.
     logo: require("../../static/img/logos/xrpl-commons-white.svg"),
     logoBackground: "#000637",
+    programGroups: [
+      {
+        heading: "Learn",
+        links: [
+          {
+            programId: "xrpl-academy",
+            label: "XRPL Academy",
+          },
+          {
+            programId: "core-dev-online-bootcamp",
+            label: "Core Dev Online Bootcamp",
+          },
+        ],
+      },
+      {
+        heading: "Build",
+        links: [
+          { programId: "commons-developer-training",
+            label: "Building on the XRP Ledger",
+          },
+          { programId: "commons-hackathon",
+            label: "Hackathons and Buildathons",
+          },         
+        ],
+      },
+      {
+        heading: "Grow",
+        links: [
+          { programId: "the-aquarium",
+            label: "The Aquarium Startup Program",
+          },
+        ],
+      },
+      {
+        heading: "Strategic Support",
+        links: [
+          { programId: "commons-grants-program",
+            label: "Grants and Partnerships",
+          },
+        ],
+      },
+    ],
   },
 ];
 
@@ -266,7 +319,7 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
     personas: ["developer", "student"],
     stage: "build",
     location: "Online and in person",
-    url: "https://www.xrpl-commons.org/build",
+    url: "https://xrpl-commons.org/build",
   },
   {
     id: "core-dev-online-bootcamp",
@@ -278,7 +331,7 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
     personas: ["developer"],
     stage: "learn",
     location: "Online, self-paced",
-    url: "https://www.xrpl-commons.org/build",
+    url: "https://xrpl-commons.org/build",
   },
   {
     id: "commons-hackathons",
@@ -302,7 +355,7 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
     personas: ["founder"],
     stage: "grow",
     location: "Online",
-    url: "https://www.xrpl-commons.org/accelerate/aquarium-incubator",
+    url: "https://xrpl-commons.org/accelerate/aquarium-incubator",
   },
   {
     // No dedicated grants page yet; the announcement describes the tracks.
@@ -370,6 +423,28 @@ export const FUNDING_PROGRAMS: readonly FundingProgram[] = [
       "Accelerators, integration support, and milestone-based incentive funding for FinTech start-ups building on the XRPL. Currently available by invitation only.",
     personas: ["founder", "business"],
     stage: "launch",
-    url: "http://xrplgrants.org/",
+    url: "https://xrplgrants.org/",
+  },
+  {
+    id: "program-partner-hfip",
+    name: "Hong Kong Financial Innovation Program (HFIP)",
+    organizationId: "ripplex",
+    type: "Accelerator",
+    summary:
+      "A program supporting FinTech start-ups in Hong Kong, providing incentives and support for projects building on the XRPL.",
+    personas: ["founder", "business"],
+    stage: "launch",
+    url: "https://brinc.io/xrpl-program",
+  },
+  {
+    id: "program-partner-fenasbac",
+    name: "Fenasbac Accelerator",
+    organizationId: "ripplex",
+    type: "Accelerator",
+    summary:
+      "A program supporting FinTech start-ups in Brazil, providing incentives and support for projects building on the XRPL.",
+    personas: ["founder", "business"],
+    stage: "launch",
+    url: "https://next.fenasbac.io/",
   },
 ];
