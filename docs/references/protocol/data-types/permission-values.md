@@ -48,7 +48,6 @@ The following permissions cannot be delegated:
 | [ConfidentialMPTConvert][ConfidentialMPTConvert transaction] {% amendment-disclaimer name="ConfidentialTransfer" /%} | `86` |
 | [DelegateSet][]     | `65` |
 | [EnableAmendment][] | `101` |
-| [LedgerStateFix][]  | `54` |
 | [LoanBrokerCoverClawback][LoanBrokerCoverClawback transaction] {% amendment-disclaimer name="LendingProtocol" /%} | `79` |
 | [LoanBrokerCoverDeposit][LoanBrokerCoverDeposit transaction] {% amendment-disclaimer name="LendingProtocol" /%} | `77` |
 | [LoanBrokerCoverWithdraw][LoanBrokerCoverWithdraw transaction] {% amendment-disclaimer name="LendingProtocol" /%} | `78` |
