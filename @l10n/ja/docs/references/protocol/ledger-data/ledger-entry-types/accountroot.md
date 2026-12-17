@@ -31,7 +31,7 @@ labels:
 }
 ```
 
-## {% $frontmatter.seo.title %}フィールド
+## {% $frontmatter.seo.title %}フィールド {% #accountroot-fields %}
 
 [共通フィールド](../common-fields.md)に加えて、{% code-page-name /%}エントリには次のフィールドがあります。
 
@@ -52,7 +52,7 @@ labels:
 | `PreviousTxnID`               | 文字列    | UInt256           | はい   | 最後にこのオブジェクトを変更したトランザクションの識別用ハッシュ。 |
 | `PreviousTxnLgrSeq`           | 数値      | UInt32            | はい   | 最後にこのオブジェクトを変更したトランザクションが含まれる[レジャーのインデックス][レジャーインデックス]。 |
 | `RegularKey`                  | 文字列    | AccountID         | いいえ | このアカウントのトランザクションに署名するときに、マスターキーの代わりに使用できる[キーペア](../../../../concepts/accounts/cryptographic-keys.md)のアドレス。この値を変更するには[SetRegularKeyトランザクション][]を使用してください。 |
-| `Sequence`                    | 数値      | UInt32            | はい   | このアカウントの次の有効なトランザクションの[シーケンス番号](../../data-types/basic-data-types.md#アカウントシーケンス)。 |
+| `Sequence`                    | 数値      | UInt32            | はい   | このアカウントの次の有効なトランザクションの[シーケンス番号](../../data-types/basic-data-types.md#account-sequence)。 |
 | `Sponsor`                     | 文字列    | AccountID         | いいえ | このアカウントのアカウント準備金を支払うスポンサー。{% amendment-disclaimer name="Sponsor" /%} |
 | `SponsoredOwnerCount`         | 数値      | UInt32            | いいえ | このアカウントが所有するオブジェクトのうち、別のアカウントがスポンサーになっているオブジェクトの数。{% amendment-disclaimer name="Sponsor" /%} |
 | `SponsoringAccountCount`      | 数値      | UInt32            | いいえ | このアカウントがアカウント準備金のスポンサーになっているアカウントの数。{% amendment-disclaimer name="Sponsor" /%} |

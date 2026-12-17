@@ -14,7 +14,7 @@ XRP Ledgerには、XRP、[トークン](../../../concepts/tokens/index.md)、[Mu
 
 {% amendment-disclaimer name="MPTokensV1" /%}
 
-## 比較
+## 比較 {% #comparison %}
 
 以下の表は、XRP LedgerにおけるXRP、トークン、MPTの違いの一部をまとめたものです。
 

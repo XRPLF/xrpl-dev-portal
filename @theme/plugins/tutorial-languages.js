@@ -1,95 +1,134 @@
 // @ts-check
+// Detect the programming languages a tutorial has code for. Used by the
+// per-tutorial loader in plugin.js for the language icons and filter on the
+// tutorials landing page.
+//
+// Detection methods (in priority order):
+// 1. Tab labels in the markdown (for multi-language tutorials)
+// 2. Filename patterns like "-js.md", "-py.md" (for single-language tutorials)
+// 3. Title containing language name (for single-language tutorials)
+
+import { isNode, visit } from './markdoc-text.js'
 
 /**
- * Detect the programming languages a tutorial has code for. Used by the
- * tutorial-metadata plugin for the language icons and filter on the
- * tutorials landing page.
- *
- * Detection, in priority order:
- * 1. Code tabs, code snippets and fenced code blocks in the page (multi-language tutorials)
- * 2. Filename suffixes such as "-js.md" or "-in-python.md" (single-language tutorials)
- * 3. A language name in the title (single-language tutorials)
- *
- * @param {import('@markdoc/markdoc').Node} ast Markdoc AST of the tutorial
- * @param {string} relativePath Content-relative path of the tutorial file
- * @param {string} title Title of the tutorial
- * @returns {string[]} Language keys such as "javascript" or "python", empty when none was detected
+ * Extract language names from tab labels in the markdown AST
  */
-export function detectTutorialLanguages(ast, relativePath, title) {
-  const fromCode = languagesFromCode(ast)
-  if (fromCode.length > 0) return fromCode
-
-  const fallback = languageFromPath(relativePath) || languageFromTitle(title)
-  return fallback ? [fallback] : []
-}
-
-/** Languages named by code tabs, code-snippet tags and fenced code blocks */
-function languagesFromCode(ast) {
+export function extractLanguagesFromAst(ast) {
   const languages = new Set()
 
   visit(ast, (node) => {
-    let label = null
-    if (node.type === 'tag' && node.tag === 'tab') label = node.attributes?.label
-    if (node.type === 'tag' && node.tag === 'code-snippet') label = node.attributes?.language
-    if (node.type === 'fence') label = node.attributes?.language
+    if (!isNode(node)) return
 
-    const language = label && normalizeLanguage(label)
-    if (language) languages.add(language)
+    // Detect languages from tab labels
+    if (node.type === 'tag' && node.tag === 'tab') {
+      const label = node.attributes?.label
+      if (label) {
+        const normalized = normalizeLanguage(label)
+        if (normalized) languages.add(normalized)
+      }
+    }
+
+    // Detect languages from code-snippet language attributes
+    if (node.type === 'tag' && node.tag === 'code-snippet') {
+      const lang = node.attributes?.language
+      if (lang) {
+        const normalized = normalizeLanguage(lang)
+        if (normalized) languages.add(normalized)
+      }
+    }
+
+    // Detect languages from fenced code blocks (```js, ```python, etc.)
+    if (node.type === 'fence' && node.attributes?.language) {
+      const normalized = normalizeLanguage(node.attributes.language)
+      if (normalized) languages.add(normalized)
+    }
   })
 
   return Array.from(languages)
 }
 
-/** Map a tab label or code-block language such as "JavaScript" or "py" to a language key */
+/**
+ * Convert tab labels like "JavaScript", "Python", etc. to lowercase keys
+ * used for displaying the correct language icons on tutorial cards.
+ */
 function normalizeLanguage(label) {
-  const lower = label.toLowerCase()
+  const labelLower = label.toLowerCase()
 
-  // Labels are language names, so substring matches are enough; order matters where one name contains another
-  if (lower.includes('typescript') || lower === 'ts') return 'typescript'
-  if (lower.includes('javascript') || lower === 'js') return 'javascript'
-  if (lower.includes('python') || lower === 'py') return 'python'
-  if (lower.includes('java')) return 'java'
-  if (lower.includes('php')) return 'php'
-  if (lower.includes('go')) return 'go'
-  if (lower.includes('http') || lower.includes('websocket')) return 'http'
-
-  return null
-}
-
-/** Language from filename suffixes such as "-js.md", "-python.md" or "-in-go.md" */
-function languageFromPath(relativePath) {
-  const name = relativePath.toLowerCase().replace(/\.md$/, '')
-
-  if (/-(ts|typescript|in-typescript)$/.test(name)) return 'typescript'
-  if (/-(js|javascript|in-javascript)$/.test(name)) return 'javascript'
-  if (/-(py|python|in-python)$/.test(name)) return 'python'
-  if (/-(java|in-java)$/.test(name)) return 'java'
-  if (/-(go|golang|in-go)$/.test(name)) return 'go'
-  if (/-(php|in-php)$/.test(name)) return 'php'
-
-  return null
-}
-
-/** Language named in the title, such as "Build a Desktop Wallet in Python" */
-function languageFromTitle(title) {
-  const lower = ` ${(title || '').toLowerCase()} `
-
-  // Same substring rule and ordering as normalizeLanguage; the title is padded
-  // with spaces so " js " also matches at the start or end
-  if (lower.includes('typescript') || lower.includes(' ts ')) return 'typescript'
-  if (lower.includes('javascript') || lower.includes(' js ')) return 'javascript'
-  if (lower.includes('python')) return 'python'
-  if (lower.includes('java')) return 'java'
-  if (lower.includes('golang') || lower.includes(' go ')) return 'go'
-  if (lower.includes('php')) return 'php'
-  if (lower.includes('http') || lower.includes('websocket')) return 'http'
+  if (labelLower.includes('typescript') || labelLower === 'ts') {
+    return 'typescript'
+  }
+  if (labelLower.includes('javascript') || labelLower === 'js') {
+    return 'javascript'
+  }
+  if (labelLower.includes('python') || labelLower === 'py') {
+    return 'python'
+  }
+  if (labelLower.includes('java') && !labelLower.includes('javascript')) {
+    return 'java'
+  }
+  if (labelLower.includes('php')) {
+    return 'php'
+  }
+  if (labelLower.includes('go') || labelLower === 'golang') {
+    return 'go'
+  }
+  if (labelLower.includes('http') || labelLower.includes('websocket')) {
+    return 'http'
+  }
 
   return null
 }
 
-/** Call visitor on every Markdoc node in the tree, depth first */
-function visit(node, visitor) {
-  if (node?.$$mdtype !== 'Node') return
-  visitor(node)
-  for (const child of node.children ?? []) visit(child, visitor)
+/**
+ * Detect language from file path and title for single-language tutorials.
+ * This is a fallback when no tab labels are found in the markdown.
+ */
+export function detectLanguageFromPathAndTitle(relativePath, title) {
+  const pathLower = relativePath.toLowerCase()
+  const titleLower = (title || '').toLowerCase()
+
+  // Check filename suffixes like "-js.md", "-py.md"
+  if (pathLower.endsWith('-ts.md') || pathLower.includes('-typescript.md') || pathLower.includes('-in-typescript.md')) {
+    return 'typescript'
+  }
+  if (pathLower.endsWith('-js.md') || pathLower.includes('-javascript.md') || pathLower.includes('-in-javascript.md')) {
+    return 'javascript'
+  }
+  if (pathLower.endsWith('-py.md') || pathLower.includes('-python.md') || pathLower.includes('-in-python.md')) {
+    return 'python'
+  }
+  if (pathLower.endsWith('-java.md') || pathLower.includes('-in-java.md')) {
+    return 'java'
+  }
+  if (pathLower.endsWith('-go.md') || pathLower.includes('-in-go.md') || pathLower.includes('-golang.md')) {
+    return 'go'
+  }
+  if (pathLower.endsWith('-php.md') || pathLower.includes('-in-php.md')) {
+    return 'php'
+  }
+
+  // Check title for language indicators
+  if (titleLower.includes('typescript') || titleLower.includes(' ts ') || titleLower.endsWith(' ts')) {
+    return 'typescript'
+  }
+  if (titleLower.includes('javascript') || titleLower.includes(' js ') || titleLower.endsWith(' js')) {
+    return 'javascript'
+  }
+  if (titleLower.includes('python')) {
+    return 'python'
+  }
+  if (titleLower.includes('java') && !titleLower.includes('javascript')) {
+    return 'java'
+  }
+  if (titleLower.includes('golang') || (titleLower.includes(' go ') || titleLower.endsWith(' go') || titleLower.includes('using go'))) {
+    return 'go'
+  }
+  if (titleLower.includes('php')) {
+    return 'php'
+  }
+  if (titleLower.includes('http') || titleLower.includes('websocket')) {
+    return 'http'
+  }
+
+  return null
 }
