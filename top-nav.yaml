@@ -136,9 +136,9 @@
     - group: Funding
       groupTranslationKey: topnav.community.funding
       items:
-        - page: ./community/developer-funding.page.tsx
+        - page: ./community/funding.page.tsx
           label: Developer Funding
-          labelTranslationKey: topnav.community.developer-funding
+          labelTranslationKey: topnav.community.funding
     - group: Contribute
       groupTranslationKey: topnav.community.contribute
       items:
