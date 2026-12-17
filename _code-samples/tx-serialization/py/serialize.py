@@ -274,12 +274,15 @@ def issue_to_bytes(issue):
     """
     if type(issue) != dict:
         raise ValueError("Issue field must be provided as dictionary")
-    if len(issue.keys()) == 1 and issue.get("currency") != "XRP":
-        raise ValueError("Issue field must provide currency and issuer unless currency is XRP")
-    elif sorted(issue.keys()) != ["currency", "issuer"]:
+    keys = sorted(issue.keys())
+    if keys == ["currency"] and issue["currency"] in ("XRP", "0" * 40):
+        return bytes(20)
+    if keys != ["currency", "issuer"]:
         raise ValueError("Issue field must provide currency and issuer unless currency is XRP")
     
     currency_code = currency_code_to_bytes(issue["currency"])
+    if currency_code == bytes(20):
+        raise ValueError("issued currency can't be XRP")
     address = decode_address(issue["issuer"])
     return currency_code + address
 
