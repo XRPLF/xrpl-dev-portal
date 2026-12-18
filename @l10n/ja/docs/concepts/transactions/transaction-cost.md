@@ -30,7 +30,14 @@ XRP LedgerをスパムやDoS攻撃から守るため、各トランザクショ�
 | [Key Resetトランザクション](#key-resetトランザクション)| 0 |
 | [マルチシグトランザクション](../accounts/multi-signing.md)| 10 drop × （1 + 署名の数） |
 | [フルフィルメントを伴うEscrowFinishトランザクション](../../references/protocol/transactions/types/escrowfinish.md)| 10 drop × （33 + （バイト単位のフルフィルメントサイズ ÷ 16）） |
-| [AccountDeleteトランザクション](../accounts/deleting-accounts.md)| 2,000,000 drop |
+| [AccountDeleteトランザクション](../accounts/deleting-accounts.md)| 200,000 drop |
+| [AMMCreateトランザクション](../tokens/decentralized-exchange/automated-market-makers.md) | 200,000 drop |
+| [LedgerStateFixトランザクション](../../references/protocol/transactions/types/ledgerstatefix.md#特別なトランザクションコスト) | 200,000 drop |
+| [Batchトランザクション](../transactions/batch-transactions.md) | 10 drop × （2 + 署名の数） + （内部トランザクションの手数料の合計） |
+| [Confidential MPTトランザクション](../tokens/fungible-tokens/confidential-transfers.md)（シングル署名） {% amendment-disclaimer name="ConfidentialTransfer" /%} | 100 drop |
+| [Confidential MPTトランザクション](../tokens/fungible-tokens/confidential-transfers.md)（マルチシグ） {% amendment-disclaimer name="ConfidentialTransfer" /%} | 10 drop × （10 + 署名の数） |
+
+<!-- RESERVES_REMINDER: update cost in drops if reserves change -->
 
 
 ## トランザクションコストの受取人
