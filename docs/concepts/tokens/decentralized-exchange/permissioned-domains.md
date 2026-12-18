@@ -4,7 +4,6 @@ seo:
 labels:
     - Compliance
     - Permissioned Domains
-status: not_enabled
 ---
 # Permissioned Domains
 

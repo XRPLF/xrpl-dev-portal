@@ -5,7 +5,6 @@ labels:
     - Transaction Sending
     - Other Transactions
 requiredAmendment: BatchV1_1
-status: not_enabled
 txIcon: other
 ---
 # Batch

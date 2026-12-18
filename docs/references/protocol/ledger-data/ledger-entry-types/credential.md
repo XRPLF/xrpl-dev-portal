@@ -1,7 +1,6 @@
 ---
 seo:
     description: A credential, which can be used to preauthorize payments or gain access to specific permissioned domains.
-status: not_enabled
 ---
 # Credential
 

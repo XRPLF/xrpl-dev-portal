@@ -1,7 +1,6 @@
 ---
 seo:
     description: Learn how a payments provider business can enable cross-currency payments using a permissioned on-chain decentralized exchange (DEX).
-status: not_enabled
 ---
 # Enable Compliance-Focused Cross-Currency Payments Using a Permissioned DEX
 
