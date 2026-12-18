@@ -63,7 +63,7 @@ You must specify one of the following combinations of fields:
 | Timed conditional with expiration | ✅            | ✅          | ✅            |
 | Conditional with expiration       |               | ✅          | ✅            |
 
-It is not possible to create a conditional escrow with no expiration, but you can specify an expiration that is very far in the future.
+A conditional escrow with no `FinishAfter` time must have an expiration. A timed conditional XRP escrow may have no `CancelAfter` time; in that case it never expires and cannot be canceled.
 
 
 ## Error Cases
