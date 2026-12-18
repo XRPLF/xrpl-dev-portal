@@ -55,5 +55,12 @@
     "jsonrpc_url": "https://clio.devnet.rippletest.net:51234/",
     "shortname": "Devnet-clio",
     "longname": "clio.devnet.rippletest.net (Devnet Public Cluster with Clio)"
+  },
+  {
+    "id": "connection-alphanet",
+    "ws_url": "wss://alphanet.ws.xrplf.org/",
+    "jsonrpc_url": "https://alphanet.rpc.xrplf.org/",
+    "shortname": "Alphanet",
+    "longname": "alphanet.ws.xrplf.org (Alphanet Public Server)"
   }
 ]

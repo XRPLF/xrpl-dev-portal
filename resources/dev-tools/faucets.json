@@ -39,6 +39,14 @@
             "faucetHost": "wasm-devnet-faucet.dev.ripplex.io",
             "shortName": "WASM Devnet",
             "desc": "Preview of XLS-100d Smart Escrows and other WASM-based programmability."
+        },
+        {
+            "id": "faucet-select-alphanet",
+            "wsUrl": "wss://alphanet.ws.xrplf.org/",
+            "jsonRpcUrl": "https://alphanet.rpc.xrplf.org/",
+            "faucetHost": "alphanet.faucet.xrplf.org",
+            "shortName": "Alphanet",
+            "desc": "Preview of XRP Ledger features in development."
         }
     ]
 }
