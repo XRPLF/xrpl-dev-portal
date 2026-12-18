@@ -451,15 +451,30 @@ escrow_cancel = EscrowCancel(
 
 ### Conditional escrow (crypto-conditions)
 
+A conditional escrow releases only when someone submits the secret (fulfillment) that matches the condition set at creation. XRPL supports the PREIMAGE-SHA-256 type. Generate the pair yourself; no extra library is needed for a 32-byte preimage.
+
 ```python
+import os, hashlib, time
 from xrpl.models.transactions import EscrowCreate, EscrowFinish
+from xrpl.utils import xrp_to_drops
+
+def make_condition_pair() -> tuple[str, str]:
+    """Return (condition_hex, fulfillment_hex) for a fresh 32-byte preimage."""
+    preimage = os.urandom(32)
+    fulfillment = "A0228020" + preimage.hex().upper()
+    condition = "A0258020" + hashlib.sha256(preimage).hexdigest().upper() + "810120"
+    return condition, fulfillment
+
+condition, fulfillment = make_condition_pair()
+# Store `fulfillment` like a private key: in a secret store, never in logs,
+# memos, prompts, or tool output. Anyone holding it can finish the escrow.
 
 escrow_create = EscrowCreate(
     account=wallet.address,
     destination="rRecipientAddress",
     amount=xrp_to_drops(50),
-    condition="A0258020...",   # PREIMAGE-SHA-256 hex condition
-    cancel_after=unix_to_ripple_time(time.time() + 604800),
+    condition=condition,
+    cancel_after=unix_to_ripple_time(time.time() + 604800),  # always set: refund path
 )
 # → hand `escrow_create` to the XRPL Agent Wallet skill; keep its result.
 
@@ -467,13 +482,27 @@ escrow_finish = EscrowFinish(
     account="rRecipientAddress",
     owner=wallet.address,
     offer_sequence=create_result.result["Sequence"],
-    condition="A0258020...",
-    fulfillment="A0228020...",   # preimage that satisfies the condition
+    condition=condition,
+    fulfillment=fulfillment,
 )
-# → hand `escrow_finish` to the XRPL Agent Wallet skill: it autofills, applies SourceTag if
-#   absent, previews to the human, signs locally, persists the hash, and
-#   submitAndWaits. Do NOT autofill, sign, or submit here.
+# → hand `escrow_finish` to the XRPL Agent Wallet skill. EscrowFinish with a
+#   fulfillment costs more than a normal transaction:
+#   at least 10 drops x (33 + fulfillment size in bytes / 16) at base load.
+#   Autofill calculates this; a hand-set Fee that is too low fails.
+#   A fulfillment that does not match returns tecCRYPTOCONDITION_ERROR.
 ```
+
+### Pattern: pay an agent on delivery
+
+Conditional escrow maps directly onto agent-to-agent work: the buyer locks payment before work starts, and the fulfillment is only revealed once the delivery has been checked.
+
+1. **Bind the job to the escrow.** Put a SHA-256 hash of the task specification in a `Memos` entry on the `EscrowCreate`, so the on-ledger escrow can be matched to the agreed spec later.
+2. **Lock before work starts.** The seller can confirm the escrow exists on a validated ledger (`account_objects` with `type: "escrow"` on the buyer's account) before doing any work.
+3. **Keep the fulfillment with the party that checks delivery.** This is the buyer, or a verifier the buyer and seller both agreed to. Never send it to the seller in advance.
+4. **Check delivery, then release.** Prefer checks the ledger can answer: a payment or mint transaction hash, NFT ownership via `account_nfts`, or a wallet's `Domain` field. For off-chain output (code, text, data), check it against the spec before revealing the fulfillment.
+5. **Always set `CancelAfter`.** If delivery never passes, the buyer reclaims the funds with `EscrowCancel` once `CancelAfter` has passed. A conditional escrow without `CancelAfter` can lock funds indefinitely if the fulfillment is lost.
+
+Once an `EscrowFinish` validates, the fulfillment is public on the ledger, so use a new condition for every escrow.
 
 ---
 
