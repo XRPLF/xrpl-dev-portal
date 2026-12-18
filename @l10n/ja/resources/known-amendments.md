@@ -216,6 +216,19 @@ XRP Ledgerを使用して資格情報およびコンプライアンス要件を�
 詳細については、[XLS-70: Credentials specification](https://github.com/XRPLF/XRPL-Standards/tree/master/XLS-0070-credentials)を参照してください。
 
 
+### ConfidentialMPTKeyRotation
+[ConfidentialMPTKeyRotation]: #confidentialmptkeyrotation
+
+| Amendment    | ConfidentialMPTKeyRotation |
+|:-------------|:---------------------------|
+| Amendment ID | 21443807BD06F33664D679289C81B3649E4B97BEB3F0314C39D0C1781B2BE775 |
+| ステータス     | 開発中 |
+| デフォルトの投票(最新の安定版) | いいえ |
+| Amendment前の機能は廃止? | いいえ |
+
+[Confidential Transfer](../docs/concepts/tokens/fungible-tokens/confidential-transfers.md)で使用する暗号化鍵のローテーションをサポートします。保有者のElGamal暗号化鍵のローテーションや復旧、または保留中の復旧のキャンセルを行う`ConfidentialMPTHolderKeyUpdate`トランザクションを追加します。また、保有者についての発行者用と監査人用の暗号化された金額を、ゼロ知識証明を使って更新する`ConfidentialMPTMirrorUpdate`トランザクションを追加します。発行者が自身の暗号化鍵をローテーションできるように`MPTokenIssuanceSet`を拡張し、他のConfidential MPTトランザクションで鍵のエポックを追跡します。
+
+
 ### ConfidentialTransfer
 [ConfidentialTransfer]: #confidentialtransfer
 
@@ -229,6 +242,19 @@ XRP Ledgerを使用して資格情報およびコンプライアンス要件を�
 高度な暗号技術(EC-ElGamalとZKP)を使用して、Multi-Purpose Token(MPT)に機関水準のプライバシーをもたらします。個々の残高と送金額は公開レジャーから遮蔽される一方で、権限を持つ当事者（発行者、監査人、指定された組織）が総供給量を検証し規制上の義務を果たせるよう、コンプライアンスの仕組みは維持されます。
 
 詳細については、[XLS-96: Confidential Transfers](https://opensource.ripple.com/docs/xls-96-confidential-transfers)を参照してください。
+
+
+### Cosign
+[Cosign]: #cosign
+
+| Amendment    | Cosign |
+|:-------------|:-------|
+| Amendment ID | B37D84617C705B74B7291E9D03CF1F1195DD3A71E746494C4272D86E43F26A37 |
+| ステータス     | 開発中 |
+| デフォルトの投票(最新の安定版) | いいえ |
+| Amendment前の機能は廃止? | いいえ |
+
+`TransactionProposalCreate`トランザクションと`TransactionProposalCancel`トランザクションを追加します。また、署名されていないトランザクションをレジャーに掲載し、時間をかけて署名を集められるようにする`TransactionProposal`レジャーエントリを追加します。提案されたトランザクションは、そのトランザクション自身のアカウント(またはそのアカウントの委任先)が署名したとき、または集まった署名の重みがアカウントのクォーラムを満たしたときに、完全に署名された状態になります。その時点で、誰でも保存されたトランザクションをコピーして送信できます。
 
 
 ### CryptoConditions
@@ -712,6 +738,19 @@ fix1623 Amendmentは、固定金額の[CheckCashトランザクション][]（`A
 この修正が適用されない場合、Amendmentが有効になるための最小閾値は、信頼できるバリデータの204/256を丸めた値であり、これはその時の信頼できるバリデータの数に依存します。例えば、36人中28人(約77.8%)のバリデータがあれば、補正は有効になりえます。この修正により、実際に必要な最小限のバリデータの数は、信頼できるバリデータの80％を下回ることはありません。
 
 
+### fixAMMClawbackRounding
+[fixAMMClawbackRounding]: #fixammclawbackrounding
+
+| Amendment    | fixAMMClawbackRounding |
+|:-------------|:--------|
+| Amendment ID | 5E9586DB3D765B4C5794658FB6BB385071E9838DF4016027E6E26820C8526724 |
+| ステータス     | {% amendment-disclaimer name="fixAMMClawbackRounding" statusOnly=true /%} |
+| デフォルトの投票(最新の安定版) | いいえ |
+| Amendment前の機能は廃止? | いいえ |
+
+最後のLPトークン保有者に対して`AMMClawback`トランザクションを実行したときに発生しうる、会計上のエラーを修正します。丸め誤差により、AMMの`LPTokenBalance`が保有者のトラストラインの残高と一致しないことがあります。このAmendmentは、回収の前に`LPTokenBalance`をトラストラインの残高に合わせて調整し、不変性チェックがエラーなく通るようにします。
+
+
 ### fixAMMOverflowOffer
 [fixAMMOverflowOffer]: #fixammoverflowoffer
 
@@ -816,6 +855,159 @@ Adds several fixes to Automated Market Maker code, specifically:
 Checksトランザクションがアカウントのメタデータに影響を及ぼす方法を変更し、Checksが受信アカウントの[アカウント](../docs/concepts/accounts/index.md)履歴に適切に追加されるようにします。（具体的には、受信アカウントの[AccountRootオブジェクト](../docs/references/protocol/ledger-data/ledger-entry-types/accountroot.md)の`PreviousTxnID`フィールドと`PreviousTxnLedgerSeq`フィールドを更新します。これは、アカウントと、アカウントが所有するオブジェクトに影響を及ぼしたトランザクションの「スレッド」を追跡するために使用できます。）
 
 この修正を適用しない場合、Checksトランザクション（[CheckCreate][]、[CheckCash][]、および[CheckCancel][]）は送信者のアカウント履歴のみを更新します。この修正を適用した場合、これらのトランザクションは、送信アカウントにも受信アカウントにも影響します。この修正は、[Checks Amendment](#checks)も有効でないかぎり効果がありません。
+
+
+### fixCleanup3_1_3
+[fixCleanup3_1_3]: #fixcleanup3_1_3
+
+| Amendment    | fixCleanup3_1_3 |
+|:-------------|:----------------|
+| Amendment ID | 303ACB16CF8DBD3B5C34F131A9D19A7DE01AE05F480A8A682B869D1B4AAC8CFC |
+| ステータス     | {% amendment-disclaimer name="fixCleanup3_1_3" statusOnly=true /%} |
+| デフォルトの投票(最新の安定版) | はい |
+| Amendment前の機能は廃止? | いいえ |
+
+このAmendmentは、NFT、許可型ドメイン、Vault、レンディングプロトコルに関する修正をまとめたものです。
+
+- 期限切れの`NFTokenOffer`エントリがレジャーに残り続ける問題を修正します。このAmendmentが有効な場合、期限切れの`NFTokenOffer`に対して`NFTokenAcceptOffer`トランザクションを使用すると、トランザクション処理の一部としてそのエントリが削除されます。
+- 失敗したトランザクションによって許可型ドメインが変更されないことを確認する不変性チェックを追加します。
+- Vaultの資産を引き出す際に、トラストラインのトークンの限度額のチェックが省かれていた問題を修正します。このAmendmentが有効な場合、Vaultのシェアと資産のどちらを指定した`VaultWithdraw`トランザクションでも、宛先アドレスのトラストラインのトークンの限度額が守られます。
+- Vaultに未返済のローンがある場合に、`Amount`が`0`の`VaultClawback`トランザクションが、Vaultで利用可能な額より多くの資産を回収していた問題を修正します。このAmendmentが有効な場合、金額がゼロの回収は、ゼロ以外の金額の場合と同じく、Vaultの`AssetsAvailable`の残高までに制限されます。
+- ローンがデフォルト、減損、または減損解除された場合に、関連する`Loan`、`LoanBroker`、`Vault`エントリのローンの会計情報が更新されなかった問題を修正します。
+- 超過支払いを許可していないローンに超過支払いをしようとした場合の`LoanPay`のエラーを変更し、`temINVALID_FLAG`ではなく`tecNO_PERMISSION`を返します。
+- `LoanBroker`の不変性チェックに、記録された`CoverAvailable`が関連する疑似アカウントの保有資産と正確に一致することを確認するチェックを追加します。
+
+
+### fixCleanup3_2_0
+[fixCleanup3_2_0]: #fixcleanup3_2_0
+
+| Amendment    | fixCleanup3_2_0 |
+|:-------------|:----------------|
+| Amendment ID | 21B8D2F76F68E11E9C077A43BBBC394136E9987E99DDB73966DD68419467E431 |
+| ステータス     | {% amendment-disclaimer name="fixCleanup3_2_0" statusOnly=true /%} |
+| デフォルトの投票(最新の安定版) | いいえ |
+| Amendment前の機能は廃止? | いいえ |
+
+このAmendmentは、Single Asset Vault、レンディングプロトコル、許可型DEX、Multi-Purpose Token、許可型ドメインに関する修正をまとめたものです。
+
+- Single Asset Vaultとレンディングプロトコルの精度と丸めに関する修正を追加します。
+- 有効なオファーの削除で`ValidPermissionedDEX`不変性チェックが作動する問題を修正します。
+- 正規形でないMulti-Purpose Tokenの金額を検証します。
+- 許可型ドメインに、ゼロの`DomainID`のチェックを追加します。
+- 削除されたアカウントが、直接アクセスできるデータを残していないことを確認する`AccountRootsDeletedClean`不変性チェックを追加します。
+
+
+### fixCleanup3_3_0
+[fixCleanup3_3_0]: #fixcleanup3_3_0
+
+| Amendment    | fixCleanup3_3_0 |
+|:-------------|:----------------|
+| Amendment ID | 3298D47E1F3A8A24FECAA30F699B8FE1DD234E072834BA099AD8180FFCE0FEC4 |
+| ステータス     | {% amendment-disclaimer name="fixCleanup3_3_0" statusOnly=true /%} |
+| デフォルトの投票(最新の安定版) | いいえ |
+| Amendment前の機能は廃止? | いいえ |
+
+このAmendmentは、Single Asset Vault、レンディングプロトコル、自動マーケットメーカー(AMM)、許可型DEX、Check、疑似アカウントに関する修正をまとめたものです。
+
+- `VaultDeposit`、`VaultWithdraw`、`AMMDeposit`、`AMMWithdraw`、`LoanBrokerCoverDeposit`、`LoanBrokerCoverWithdraw`トランザクションで、疑似アカウントとの間の送金に対するフリーズとディープフリーズのチェックを統一します。
+- `CheckCash`と`CheckCancel`を変更し、すべてゼロの`CheckID`を、処理中の`tecNO_ENTRY`ではなく、事前チェック(preflight)の段階で`temMALFORMED`として拒否します。
+- ハイブリッドオファーを作成したアカウントが許可型ドメインへのアクセスを失ったときに、そのオファーがオープンなオーダーブックから削除される問題を修正します。
+- 許可型DEXのオーダーブックの品質の見積もりに、自動マーケットメーカーの流動性が含まれる問題を修正します。
+- `AMMWithdraw`を変更し、計算の分母がゼロになる唯一の`EPrice`の値に対して、ゼロで除算する代わりに`tecAMM_FAILED`を返します。このAmendmentがない場合、除算が例外を発生させ、トランザクションは`tefEXCEPTION`で失敗します。
+- `fixAMMv1_3` Amendmentも有効な場合に、`AMMDeposit`、`AMMWithdraw`、`AMMClawback`に精度損失のチェックを追加します。
+- `ValidAMM`不変性チェックを変更し、AMMを削除できるのが`AMMWithdraw`、`AMMClawback`、`AMMDelete`トランザクションだけであることを確認します。
+- 疑似アカウントに裏付けられたレジャーエントリを削除すると、その疑似アカウントも削除されることを確認する`ObjectHasPseudoAccount`不変性チェックを追加します。
+- Single Asset Vaultとレンディングプロトコルの精度と丸めに関する修正をさらに追加します。
+- 疑似アカウントが署名したトランザクションを、`tefBAD_AUTH`で失敗するように変更します。このチェックは、`LendingProtocol`または`BatchV1_1` Amendmentが有効な場合にも適用されます。
+- `CredentialCreate`を変更し、`Subject`フィールドの疑似アカウントを`tecPSEUDO_ACCOUNT`で拒否します。
+- `DepositPreauth`を変更し、`Authorize`フィールドの疑似アカウントを`tecPSEUDO_ACCOUNT`で拒否します。
+
+
+### fixCleanup3_4_0
+[fixCleanup3_4_0]: #fixcleanup3_4_0
+
+| Amendment    | fixCleanup3_4_0 |
+|:-------------|:----------------|
+| Amendment ID | 98433DD001A5737F773D74F8CA2A25A065089C73B2E611C760BAF369E4FECA76 |
+| ステータス     | {% amendment-disclaimer name="fixCleanup3_4_0" statusOnly=true /%} |
+| デフォルトの投票(最新の安定版) | いいえ |
+| Amendment前の機能は廃止? | いいえ |
+
+このAmendmentは、Single Asset Vault、レンディングプロトコル、自動マーケットメーカー(AMM)、許可型DEX、トラストライン、NFT、MPT、Escrow、スポンサーシップ、トランザクションの署名、権限の委任に関する修正をまとめたものです。
+
+- `VaultClawback`を変更し、保有者が疑似アカウントの場合に`tecPSEUDO_ACCOUNT`で拒否します。
+- `VaultDeposit`、`VaultWithdraw`、`VaultClawback`の丸めをより正確にし、Vaultの資産が過剰または過少に引き渡されないようにします。
+- `VaultWithdraw`を変更し、完全に減損したVaultからのシェア数を指定した引き出しが、失敗するのではなく、ゼロの資産を移動できるようにします。
+- `ValidVault`不変性チェックを変更し、発生した利息だけで`AssetsTotal`が`AssetsMaximum`を超えた場合に、`VaultSet`が妨げられないようにします。
+- `VaultWithdraw`に`CredentialIDs`のサポートを追加します。
+- ローンの延滞、減損、デフォルトのチェックを変更し、支払期日を厳密に過ぎていることを条件とします。
+- ローンのデフォルト時のブローカーからVaultへの送金を、フリーズ、ディープフリーズ、MPTのロックの対象外とします。
+- 受取人がすでにその資産を保有している場合、`LoanSet`、`LoanPay`、`LoanBrokerCoverWithdraw`、`VaultWithdraw`で発行者の`DefaultRipple`のチェックを省略します。トランザクションが受取人のトラストラインを作成する必要があり、発行者が`DefaultRipple`を有効にしていない場合、そのトランザクションは`terNO_RIPPLE`で失敗します。
+- 手数料がゼロのプールで、`AMMBid`がゼロまたはごくわずかな価格でオークションスロットを取得できないようにします。
+- `AMMClawback`を変更し、LPトークンの額が保有者の残高と一致する場合に全額を引き出すようにします。これにより、最後の保有者から完全に回収できます。
+- `AMMClawback`を変更し、丸めるとゼロになる金額を拒否し、準備金のチェックを省略し、AMMのトラストラインのフリーズとディープフリーズを無視するようにします。
+- `AMMDeposit`と`AMMWithdraw`を変更し、範囲外の金額に対して`tefEXCEPTION`ではなく`tecAMM_FAILED`を返します。
+- `OfferCreate`と`Payment`を変更し、指定されたドメインが存在することを確認し、処理中に期限切れの資格情報を削除します。
+- すべてゼロの資格情報IDを`temMALFORMED`で拒否します。
+- `ValidPermissionedDEX`不変性チェックを変更し、削除されたドメインを無視し、オファーがそのドメインのオーダーブックと一致することを必須とします。
+- 認可トラストラインを変更し、相手方が疑似アカウントの場合は暗黙的に認可します。
+- `asfDisallowIncomingTrustline`を拡張し、`OfferCreate`もブロックします。
+- XRP以外の金額に通貨コード`XRP`を使用するNFTオファーを`temBAD_CURRENCY`で拒否します。
+- IOUの発行者を、自身の通貨建てのNFTオファーについて、自身のグローバルフリーズの対象外とします。
+- MPTの発行(issuance)が破棄された後は、保有者がロックされたMPTokenを削除できるようにします。それ以外の場合、ロックされたMPTokenの認可解除は、`SingleAssetVault` Amendmentが有効でなくても`tecNO_PERMISSION`を返します。
+- `EscrowCancel`と`EscrowFinish`を変更し、返却または引き渡される金額によって保有が再作成される前に、エスクローの所有者準備金を解放します。
+- スポンサーシップの終了を変更し、被スポンサーがその後自力で準備金を負担できることを確認します。
+- `SponsorSignature`と`CounterpartySignature`に別々の署名プレフィックスを追加し、署名をある役割から別の役割に流用できないようにします。
+- `PaymentBurn`のみを委任された支払いを変更し、残高がゼロをまたいで発行(mint)になる金額を、委任先が`PaymentMint`も持っていない限り拒否します。
+
+
+### fixCleanup3_5_0
+[fixCleanup3_5_0]: #fixcleanup3_5_0
+
+| Amendment    | fixCleanup3_5_0 |
+|:-------------|:----------------|
+| Amendment ID | 7300E10109D19BF1E87ACE63D3A79CD4ED6B9851C37D93ED94DE9BD41CF56835 |
+| ステータス     | {% amendment-disclaimer name="fixCleanup3_5_0" statusOnly=true /%} |
+| デフォルトの投票(最新の安定版) | いいえ |
+| Amendment前の機能は廃止? | いいえ |
+
+このAmendmentは、トランザクションの署名、支払い、自動マーケットメーカー(AMM)、MPT、Escrow、Batch、Single Asset Vault、レンディングプロトコル、疑似アカウントに関する修正をまとめたものです。
+
+- トランザクションの署名鍵、`AccountSet`の`MessageKey`、`PaymentChannelCreate`と`PaymentChannelClaim`の公開鍵、XChainのアテステーショントランザクションの公開鍵について、無効であることが分かっているEd25519公開鍵のエンコーディングを拒否します。無効な署名鍵は`temBAD_SIGNATURE`で失敗し、その他のフィールドは`temMALFORMED`で失敗します。
+- マルチシグの`SponsorSignature`、`CounterpartySignature`、`BatchSigner`で、`SigningPubKey`が存在するが空である場合に、`temBAD_SIGNATURE`で拒否します。
+- `PaymentChannelClaim`を変更し、`PublicKey`があるが`Signature`がないトランザクションを`temMALFORMED`で拒否します。
+- `Payment`を変更し、正規形でないパス要素を`temBAD_PATH`で拒否します。
+- All or Nothingの`Batch`を変更し、内部トランザクションがすでに消費済みの`Sequence`または`Ticket`を使用している場合に、オープンレジャーで拒否されるようにします。このAmendmentがない場合、そのバッチは外部トランザクションの手数料を支払った上で、必ず失敗します。
+- XRPとMPTの金額のint64オーバーフローを検出し、オーダーブックの品質計算で無効なXRPの金額を範囲内に収め、`Payment`のMPTのコストに正確な整数演算を使用します。これにより、支払いが`SendMax`を超える額を請求することはなくなります。
+- アカウントが`AMMBid`でLPトークンを使用する前、または`OfferCreate`でLPトークンを取得する前に、AMMプールの両方の資産について認可されていることを必須とします。オファーのクロス時に、所有者がプールの資産について認可されなくなったLPトークンのオファーを削除します。
+- 価格または焼却額が丸められてゼロLPトークンになる場合に、`AMMBid`が失敗するように変更します。このAmendmentがない場合、入札者はオークションスロットを無料で取得します。
+- LPトークンを焼却するとAMMのLPトークン残高が`sqrt(asset1 * asset2) / 10,000`を下回る場合に、`AMMBid`が`tecAMM_FAILED`で失敗するように変更します。
+- テイカーの価格が表現できない場合に、パッシブな`OfferCreate`がすべてのオファーを受け入れる問題を修正します。
+- 支払いストランドがオファーを削除対象としたのが、同じ支払いの前のパスで所有者の資金が使い切られたためだけである場合、資金のあるそのオファーをオーダーブックに残します。
+- オーダーブックの先頭にある使用できないオファーによって前のランク付けが歪められた場合に、支払いストランドを再度ランク付けします。これにより、複数パスの支払いはランク順にストランドを埋めます。
+- 送金手数料を適用すると先頭のオファーの品質がオーバーフローする場合、その支払いストランドをランク付けから除外します。このAmendmentがない場合、トランザクションは`tecINTERNAL`で失敗します。
+- IOUのステップの金額を合計する際にオーバーフローした場合、支払いストランドを正常に失敗させます。
+- `EscrowFinish`を変更し、不正な形式のconditionとfulfillmentを事前チェック(preflight)の段階で拒否します。
+- `VaultWithdraw`が、引き出しを行うアカウントとは別のアカウントに資産を送る場合、どちらも発行者でなければ、その資産の送金手数料を請求します。このAmendmentがない場合、Vaultからの引き出しで送金手数料が支払われることはありません。
+- `VaultClawback`を変更し、存在しない保有者を、トランザクション手数料を請求する前に拒否します。
+- 資産の範囲外となる`VaultCreate`、`VaultSet`、レンディングプロトコルの金額を拒否します。
+- `LoanBrokerDelete`で資産の認可を必須とし、ローンのデフォルトと`LoanBrokerDelete`で`CanTransfer`のチェックを免除し、`LoanSet`を変更して100%以上の超過支払い手数料を拒否します。
+- `SponsorshipTransfer`を変更してすべてゼロのオブジェクトIDを拒否し、`LedgerStateFix`を変更してすべてゼロの`BookDirectory`を拒否します。
+- 疑似アカウントが所有できるのは、そのAMM、Vault、またはローンブローカーに属するレジャーエントリだけであることを確認する不変性チェックを追加します。
+- どのトランザクションもMPTの発行(issuance)のフラグをクリアできないことを確認する不変性チェックを追加します。
+
+
+### fixDirectoryLimit
+[fixDirectoryLimit]: #fixdirectorylimit
+
+| Amendment    | fixDirectoryLimit |
+|:-------------|:--------|
+| Amendment ID | 41765F664A8D67FF03DDB1C1A893DE6273690BA340A6C2B07C8D29D0DD013D3A |
+| ステータス     | {% amendment-disclaimer name="fixDirectoryLimit" statusOnly=true /%} |
+| デフォルトの投票(最新の安定版) | いいえ |
+| Amendment前の機能は廃止? | いいえ |
+
+このAmendmentは、ディレクトリのページ数の上限を撤廃します。オブジェクトの準備金要件が、XRP Ledgerに不要なオブジェクトを作成しないための十分な動機となります。
 
 
 ### fixDisallowIncomingV1
@@ -930,6 +1122,26 @@ With this amendment enabled, if an LP token is associated with a liquidity pool 
 2. The holder can receive frozen LP tokens, but can't send them out (similar to frozen trust lines).
 
 
+### fixIncludeKeyletFields
+[fixIncludeKeyletFields]: #fixincludekeyletfields
+
+| Amendment    | fixIncludeKeyletFields |
+|:-------------|:--------|
+| Amendment ID | 6143A27B71F7DAF9330ECA7C5EC3D54C8083A4FDEF7016737EEC06AB61E82EE0 |
+| ステータス     | {% amendment-disclaimer name="fixIncludeKeyletFields" statusOnly=true /%} |
+| デフォルトの投票(最新の安定版) | いいえ |
+| Amendment前の機能は廃止? | いいえ |
+
+このAmendmentは、あるフィールドがレジャーエントリIDを構成する識別情報の一部である場合に、そのフィールドをレジャーエントリに追加します。
+  - `Escrow`と`PayChannel`エントリに`Sequence`フィールドを追加します。
+  - `SignerList`エントリに`Owner`フィールドを追加します。
+  - `Oracle`エントリに`OracleDocumentID`フィールドを追加します。
+
+このAmendmentがない場合、一部のレジャーエントリは、レジャーエントリIDの作成に使われたデータのすべてを保存していません。このAmendmentが有効になった後は、これらの種類のレジャーエントリが作成または変更されるときに、これらのフィールドが追加されます。Amendmentの前に作成されたレジャーエントリは、トランザクションによって変更されるまで変わりません。
+
+Escrowレジャーエントリに`Sequence`フィールドがあることは、特に有用です。エスクローを完了またはキャンセルするにはこの値が必要で、このフィールドがなければ、エスクローを作成したトランザクションのシーケンス番号を調べなければならない場合があるためです。
+
+
 ### fixInnerObjTemplate
 [fixInnerObjTemplate]: #fixinnerobjtemplate
 
@@ -998,6 +1210,19 @@ Adds flag checks for `CredentialCreate`, `CredentialAccept`, `CredentialDelete`,
 この修正を適用しない場合、ユーザは、レギュラーキーがマスターキーと一致するように設定し、その後マスターキーを無効にすることで、意図せずアカウントを「ブラックホール」にしてしまうおそれがあります。ネットワークは、マスターキーペアとレギュラーキーペアの両方で署名されたトランザクションを拒否します。コードは、トランザクションが現在有効なレギュラーキーで署名されていると認識する前に、無効なマスターキーで署名されていると解釈するためです。
 
 この修正を有効にした場合、SetRegularKeyトランザクションはレギュラーキーがマスターキーに一致するよう設定できないため、そのようなトランザクションでは、トランザクションコードが`temBAD_REGKEY`になります。また、この修正により、署名検証コードが変更されるため、レギュラーキーがマスターキーに一致するよう_すでに_設定しているアカウントは、そのキーペアを使用して正常にトランザクションを送信できます。
+
+
+### fixMPTDeliveredAmount
+[fixMPTDeliveredAmount]: #fixmptdeliveredamount
+
+| Amendment    | fixMPTDeliveredAmount |
+|:-------------|:--------|
+| Amendment ID | AB8D932A5F338903FE5BCBD80B611FFED70839ABA3170E9CE01D947C0EDEDCF2 |
+| ステータス     | {% amendment-disclaimer name="fixMPTDeliveredAmount" statusOnly=true /%} |
+| デフォルトの投票(最新の安定版) | いいえ |
+| Amendment前の機能は廃止? | いいえ |
+
+このAmendmentは、MPTの直接の`Payment`トランザクションに欠けていた、`DeliveredAmount`と`delivered_amount`のメタデータフィールドを追加します。このAmendmentがない場合、MPTの直接支払いは全額を送金しますが、送金された額を示すメタデータフィールドがありません。
 
 
 ### fixNFTokenDirV1
@@ -1169,6 +1394,21 @@ Without this amendment, transactions can create a payment channel whose `CancelA
 この修正がない場合、一部のレジャーエントリにこれら2つのフィールドがないため、それらのレジャーエントリの変更履歴を追跡することが難しくなります。
 
 
+### fixPriceOracleOrder
+[fixPriceOracleOrder]: #fixpriceoracleorder
+
+| Amendment    | fixPriceOracleOrder |
+|:-------------|:--------|
+| Amendment ID | FF2D1E13CF6D22427111B967BD504917F63A900CECD320D6FD3AC9FA90344631 |
+| ステータス     | {% amendment-disclaimer name="fixPriceOracleOrder" statusOnly=true /%} |
+| デフォルトの投票(最新の安定版) | いいえ |
+| Amendment前の機能は廃止? | いいえ |
+
+価格オラクルの作成時と更新時とで、資産ペアのデータの順序が異なる問題を修正します。
+
+このAmendmentにより、資産ペアが常に正規の順序に従うようになり、資産の価格を予測どおりに検索できます。
+
+
 ### fixQualityUpperBound
 [fixQualityUpperBound]: #fixqualityupperbound
 
@@ -1286,6 +1526,21 @@ XRP Ledger内にドライオファーを残す可能性がある[オートブリ
 この修正を行わなければ、ドライオファーがレジャー上に残り、所有者の[必要準備金](../docs/concepts/accounts/reserves.md#所有者準備金)に加算されることになり、所有者に何も利益をもたらしません。正しいタイプとクオリティで掛け合わせた別のオファーによって、ドライオファーを除去することができます。ただし、タイプとクオリティがうまく掛け合わされたオファーがめったにない場合、ドライオファーの除去には時間がかかることがあります。
 
 この修正により、これらのドライオファーがオートブリッジで一致した場合に、XRP Ledgerによって除去されます。
+
+
+### fixTokenEscrowV1
+[fixTokenEscrowV1]: #fixtokenescrowv1
+
+| Amendment    | fixTokenEscrowV1 |
+|:-------------|:--------|
+| Amendment ID | 32B8614321F7E070419115ABEAB1742EA20F3E3AF34432B5E2F474F8083260DC |
+| ステータス     | {% amendment-disclaimer name="fixTokenEscrowV1" statusOnly=true /%} |
+| デフォルトの投票(最新の安定版) | いいえ |
+| Amendment前の機能は廃止? | いいえ |
+
+MPTのエスクローにおける会計上のエラーを修正します。具体的には、送金手数料のあるMPTをエスクローが解放する際に、システムがMPT発行者のロック済みトークン残高を、純額(手数料あり)ではなく総額(手数料なし)で誤って減らします。これにより、トークンの総供給量の会計に不一致が生じます。
+
+このAmendmentにより、エスクローされたMPTが解放される際に、発行者のロック済みの額が純額だけ減り、総供給量が送金手数料の分だけ減るようになります。
 
 
 ### fixTrustLinesToSelf
@@ -1450,6 +1705,47 @@ XRP Ledgerの分散型取引所において、オファーの掛け合わせの�
 - アカウントを削除する際、そのアカウントの`DirectoryNode`、`SignerList`、`NFTokenPage`、`AMM`ディレクトリなど、特定のタイプのレジャーエントリも一緒に削除されることを確認します。
 
 
+### LendingProtocol
+[LendingProtocol]: #lendingprotocol
+
+| Amendment    | LendingProtocol |
+|:-------------|:--------|
+| Amendment ID | 565B90CA1AB2B9D42208ED10884188C64F9E19083DECB9634AAF06EB03299509 |
+| ステータス     | {% amendment-disclaimer name="LendingProtocol" statusOnly=true /%} |
+| デフォルトの投票(最新の安定版) | いいえ |
+| Amendment前の機能は廃止? | いいえ |
+
+レンディングプロトコルは、Single Asset Vaultにプールされた資金を使用する、オンチェーンの固定期間・無担保のローンを可能にします。この実装は、借り手の信用力の評価をオフチェーンの審査とリスク管理に依存しますが、設定可能なピアツーピアのローンを提供します。
+
+仕様: [XLS-66](https://github.com/XRPLF/XRPL-Standards/tree/master/XLS-0066-lending-protocol)。
+
+
+### LendingProtocolV1_1
+[LendingProtocolV1_1]: #lendingprotocolv1_1
+
+| Amendment    | LendingProtocolV1_1 |
+|:-------------|:--------------------|
+| Amendment ID | A360E2BFD775A5B0DCE1C36C16DF31B72735A57584FD163655D2F9564F8E7AC8 |
+| ステータス     | {% amendment-disclaimer name="LendingProtocolV1_1" statusOnly=true /%} |
+| デフォルトの投票(最新の安定版) | いいえ |
+| Amendment前の機能は廃止? | いいえ |
+
+[LendingProtocol][]と[SingleAssetVault][]のAmendmentを拡張し、新しい _クローズドエンド型_ のVaultと _現金主義_ の会計を追加します。クローズドエンド型のVaultには、募集(subscription)、運用(investment)、償還(redemption)の3つのフェーズに分かれた、定められたライフサイクルがあります。これらのフェーズによって、Vaultに資産を預け入れられる時期、ローンを組成できる時期、資産を償還できる時期が決まります。このAmendmentが有効になった後は、新しいローンブローカーはクローズドエンド型のVaultに対してのみ作成できます。現金主義の会計では、支払いが実際に行われたときにのみ利息を収益として認識するように、Vaultの会計が変わります。これは、ローンの組成時に予定されたすべての利息を認識する _利息の即時認識_ モデルからの移行です。
+
+
+### LendingProtocolV1_2
+[LendingProtocolV1_2]: #lendingprotocolv1_2
+
+| Amendment    | LendingProtocolV1_2 |
+|:-------------|:--------------------|
+| Amendment ID | 5AE2B8F0B54FFB81E7B27BD7005C8401D9555E4F399369CA22D041F22815C824 |
+| ステータス     | 開発中 |
+| デフォルトの投票(最新の安定版) | いいえ |
+| Amendment前の機能は廃止? | いいえ |
+
+[LendingProtocolV1_1][] Amendmentを拡張します。新しいVaultは固定精度の会計を使用します。これにより、新しいVaultのIOUのスケールの最大値が18から10に下がり、`VaultSet`では`AssetsMaximum`がVaultのスケールで正確に表現できることが必須になります。また、`LoanBrokerSet`の`DomainID`フィールドによってローンブローカーでの許可型ドメインのサポートを追加し、Single Asset Vaultとレンディングプロトコルのトランザクションを`Batch`の内部トランザクションにできるようにします。
+
+
 ### MPTokensV1
 [MPTokensV1]: #mptokensv1
 
@@ -1480,6 +1776,21 @@ _Multi-Purpose Token(MPT)_ と呼ばれる新しいタイプの代替可能ト�
 
 - (新規) `mpt_holders`メソッド - 特定のMPT発行を保有するアカウントのリストを返します。
 - (更新) `ledger_entry`メソッド - MPTokenとMPTokenIssuanceのレジャーエントリタイプを検索できます。
+
+
+### MPTokensV2
+[MPTokensV2]: #mptokensv2
+
+| Amendment    | MPTokensV2 |
+|:-------------|:-----------|
+| Amendment ID | BE2D87DF21B690ED1497B593FDC013CC04276302380B1BD50A033DCF8DEFB2EB |
+| ステータス     | 開発中 |
+| デフォルトの投票(最新の安定版) | いいえ |
+| Amendment前の機能は廃止? | いいえ |
+
+XRPLの分散型取引所を拡張し、Multi-Purpose Token(MPT)を取引可能な資産クラスとしてネイティブにサポートします。MPTは、OfferCreate、Payment、AMM、Checkなどの既存のDEXトランザクションで、XRP、トラストライントークン、または他のMPTとペアにできます。
+
+詳細については、[XLS-82: MPT DEX Integration](https://opensource.ripple.com/docs/xls-82-mpt-dex)を参照してください。
 
 
 ### MultiSign
@@ -1664,6 +1975,19 @@ Allows accounts to delegate some permissions to other accounts.
 Specification: [XLS-75](https://github.com/XRPLF/XRPL-Standards/tree/master/XLS-0075-permission-delegation).
 
 
+### PermissionDelegationV1_1
+[PermissionDelegationV1_1]: #permissiondelegationv1_1
+
+| Amendment    | PermissionDelegationV1_1 |
+|:-------------|:---------------------|
+| Amendment ID | 0F48FF561C709540328F31F1C97FD512ACC8B4E42138A161CB0E21ECA292540B |
+| ステータス     | {% amendment-disclaimer name="PermissionDelegationV1_1" statusOnly=true /%} |
+| デフォルトの投票(最新の安定版) | いいえ |
+| Amendment前の機能は廃止? | いいえ |
+
+アカウントが一部の権限を他のアカウントに委任できるようにします。このAmendmentは[PermissionDelegation](#permissiondelegation)を置き換えるもので、この機能の元の実装で見つかった[重大なバグ](../blog/2025/vulnerabilitydisclosurereport-bug-sep2025.md)を修正します。標準: [XLS-75](https://github.com/XRPLF/XRPL-Standards/tree/master/XLS-0075-permission-delegation)。
+
+
 ### PermissionedDEX
 [PermissionedDEX]: #permissioneddex
 
@@ -1758,6 +2082,21 @@ Creates a structure for aggregating assets from multiple depositors. This is int
 Specification: [XLS-65](https://github.com/XRPLF/XRPL-Standards/tree/master/XLS-0065-single-asset-vault).
 
 
+### SmartEscrow
+[SmartEscrow]: #smartescrow
+
+| Amendment    | SmartEscrow   |
+|:-------------|:--------------|
+| Amendment ID | 78ECD9CE17B0BF5B83BB3B275921FB5F5E0F672E9D24BD2E848B7C6277AE296E |
+| ステータス     | 開発中 |
+| デフォルトの投票(最新の安定版) | いいえ |
+| Amendment前の機能は廃止? | いいえ |
+
+Smart Escrow Amendmentは、WebAssembly(WASM)エンジンを基盤とする新しいプログラマビリティのレイヤーをXRPLに導入します。開発者は、エスクローをいつ完了できるかを制御するカスタム関数を書くことができます。
+
+詳細については、[XLS-100: Smart Escrows](https://opensource.ripple.com/docs/xls-100-smart-escrows)を参照してください。
+
+
 ### SortedDirectories
 [SortedDirectories]: #sorteddirectories
 
@@ -1771,6 +2110,23 @@ Specification: [XLS-65](https://github.com/XRPLF/XRPL-Standards/tree/master/XLS-
 [DirectoryNodeレジャーオブジェクト](../docs/references/protocol/ledger-data/ledger-entry-types/directorynode.md)内の項目をソートして、削除されるべき所有者ディレクトリのページが場合によっては削除されないというバグを修正します。
 
 {% admonition type="danger" name="警告" %}このが適用されていない旧バージョンの`xrpld`は、新しいルールでソートされたDirectoryNodeによって機能が停止するおそれがあります。この問題を回避するには、`xrpld`バージョン0.80.0以降に[アップグレード](../docs/infrastructure/installation/index.md)してください。{% /admonition %}
+
+
+### Sponsor
+[Sponsor]: #sponsor
+
+| Amendment    | Sponsor |
+|:-------------|:--------|
+| Amendment ID | BE1F90581635DBCEBFC4678C4B54FEDDC1A17B50FD02CFE765A4132A342126AC |
+| ステータス     | {% amendment-disclaimer name="Sponsor" statusOnly=true /%} |
+| デフォルトの投票(最新の安定版) | いいえ |
+| Amendment前の機能は廃止? | いいえ |
+
+Sponsor Amendmentは、企業、トークン発行者、その他の組織がエンドユーザのトランザクションコストと準備金要件を肩代わりできるようにすることで、オンボーディングの障壁を取り除きます。スポンサーは、トランザクションに共同で署名するか、スポンサーシップに事前に資金を供給することで、手数料と準備金を負担できます。一方、被スポンサーは自身のアカウントと鍵を完全に管理し続けます。
+
+[fixCleanup3_4_0](#fixcleanup3_4_0) Amendmentは、このAmendmentの[準備金の会計に関するバグ](../blog/2026/vulnerabilitydisclosurereport-bug-aug2026.md)を修正します。
+
+詳細については、[XLS-68: Sponsored Fees and Reserves](https://opensource.ripple.com/docs/xls-68-sponsored-fees-and-reserves)を参照してください。
 
 
 ### SusPay
