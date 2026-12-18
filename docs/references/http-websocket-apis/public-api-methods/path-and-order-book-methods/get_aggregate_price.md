@@ -92,7 +92,7 @@ The request contains the following parameters:
 | `base_asset`                 | String | Yes       | The currency code of the asset to be priced. |
 | `quote_asset`                | String | Yes       | The currency code of the asset to quote the price of the base asset. |
 | `trim`                       | Number | No        | The percentage of outliers to trim. Valid trim range is 1-25. If included, the API returns statistics for the `trimmed mean`. |
-| `trim_threshold`             | Number | No        | Defines a time range in seconds for filtering out older price data. Default value is 0, which doesn't filter any data. |
+| `time_threshold`             | Number | No        | Defines a time range in seconds for filtering out older price data. Default value is 0, which doesn't filter any data. |
 | `oracles`                    | Array  | Yes       | An array of oracle identifier objects. You must list between 1 and 200 oracle identifiers. |
 
 Each member of the `oracles` array is an oracle identifier object with the following fields:
@@ -136,6 +136,7 @@ An example of the response format:
 | `entire_set.mean`                | String - Number | The simple mean. |
 | `entire_set.size`                | Number          | The size of the data set to calculate the mean. |
 | `entire_set.standard_deviation`  | String - Number | The standard deviation. |
+| `median`                         | String - Number | The median of the collected oracle prices. |
 | `trimmed_set`                    | Object          | The trimmed statistics from the collected oracle prices. Only appears if the `trim` field was specified in the request. |
 | `trimmed_set.mean`               | String - Number | The simple mean of the trimmed data. |
 | `trimmed_set.size`               | Number          | The size of the data to calculate the trimmed mean. |
@@ -156,7 +157,7 @@ An example of the response format:
 
 - Any of the [universal error types][].
 - `invalidParams` - One or more fields are specified incorrectly, or one or more required fields are missing.
-- `internal` - The `trim_threshold` setting removed all prices.
+- `internal` - The `time_threshold` setting removed all prices.
 - `objectNotFound` - There are no prices in the dataset.
 - `oracleMalformed` - The `oracles` array is malformed. At least one object field is specified incorrectly or missing, or the number of objects is outside the bounds of 1 to 200.
 
