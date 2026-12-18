@@ -9,6 +9,8 @@ labels:
 # Public Servers
 If you don't [run your own `xrpld` server](../infrastructure/installation/index.md), you can use the following public servers to submit transactions or read data from the ledger.
 
+{% admonition type="danger" name="Warning" %}You must trust the operator of any server you connect to. The server sees every request you send and controls every response you get back. A compromised or dishonest server can report false balances and transaction results, or hold back the transactions you submit. For production or business use, such as running an exchange or a wallet, [run your own `xrpld` server](../infrastructure/installation/index.md) or have a contractual agreement with the operator of the server you use.{% /admonition %}
+
 ## Non-Commercial
 | Operator  | [Network][] | JSON-RPC URL | WebSocket URL | Notes                |
 |:----------|:------------|:-------------|:--------------|:---------------------|
