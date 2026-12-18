@@ -38,7 +38,7 @@ In addition to the [common fields](../common-fields.md), {% code-page-name /%} e
 | `HolderEncryptionKey`         | String               | Blob              | No        | The holder's ElGamal public key for confidential balances. Present when the holder has a confidential balance. {% amendment-disclaimer name="ConfidentialTransfer" /%} |
 | `IssuerEncryptedBalance`      | String               | Blob              | No        | Copy of the holder's total confidential balance encrypted for the issuer to audit supply. Present when the holder has a confidential balance. {% amendment-disclaimer name="ConfidentialTransfer" /%} |
 | `LockedAmount`                | String - Number      | UInt64        | No        | The amount of tokens currently locked up (for example, in escrow). {% amendment-disclaimer name="TokenEscrow" /%} |
-| `MPTAmount`                   | String - Number      | UInt64        | Yes       | The amount of tokens currently held by the owner. The minimum is 0 and the maximum is 2<sup>63</sup>-1. |
+| `MPTAmount`                   | String - Number      | UInt64        | No        | The amount of tokens currently held by the owner. The minimum is 0 and the maximum is 2<sup>63</sup>-1. If omitted, the value is `0`. |
 | `MPTokenIssuanceID`           | String - Hexadecimal | UInt192       | Yes       | The `MPTokenIssuance` identifier. |
 | `OwnerNode`                   | String               | UInt64        | Yes       | A hint indicating which page of the owner directory links to this entry, in case the directory consists of multiple pages. |
 | `PreviousTxnID`               | String - [Hash][]    | UInt256       | Yes       | The identifying hash of the transaction that most recently modified this entry. |
