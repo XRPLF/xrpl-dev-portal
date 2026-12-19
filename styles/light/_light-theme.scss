@@ -598,6 +598,10 @@ pre {
     content: url("../img/wallets/lightmode/joey.svg");
   }
 
+  #wallet-ondex {
+    content: url("../img/uses/lightmode/ondex-wallet.png");
+  }
+
   #wallet-bitget {
     content: url("../img/wallets/lightmode/bitget.svg");
   }  
@@ -710,6 +714,7 @@ pre {
     'xumm-wallet': 'svg',
     'bifrost-wallet': 'svg',
     'bitget-wallet': 'svg',
+    'ondex-wallet': 'png',
     'sologenic-dex': 'svg',
     'joey-wallet': 'svg',
     'Crossmark': 'png'
