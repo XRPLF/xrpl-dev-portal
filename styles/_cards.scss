@@ -156,7 +156,7 @@ a.card:hover h3 {
 .light .circled-logo {
   border: none;
 }
-@for $i from 1 through 10 {
+@for $i from 1 through 11 {
   .cols-of-#{$i} {
     grid-template-rows: repeat(#{$i}, min-content);
   }
