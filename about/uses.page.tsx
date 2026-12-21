@@ -32,7 +32,7 @@ const logos = {
   ],
   developer_tooling: ["cryptum", "evernode", "threezy", "tokenize"],
   interoperability: ["multichain"],
-  wallet: ["crossmark", "edge", "gem-wallet", "xumm", "joey-wallet", "bifrost-wallet", "bitget-wallet"],
+  wallet: ["crossmark", "edge", "gem-wallet", "xumm", "joey-wallet", "bifrost-wallet", "bitget-wallet", "ondex-wallet"],
   nfts: [
     "aesthetes",
     "audiotarky",
@@ -437,6 +437,15 @@ const cardsData = [
     category_name: "Wallet",
     link: "https://web3.bitget.com/",
   },
+  {
+    id: "ondex-wallet",
+    title: "Ondex",
+    description:
+      "Ondex is a self-custodial XRP Ledger wallet for iOS, Android, and Chrome. Users can send and receive XRP, swap tokens, and connect to decentralized applications.",
+    category_id: "wallet",
+    category_name: "Wallet",
+    link: "https://ondex.money/",
+  },
 ];
 
 const featured_categories = {
@@ -483,7 +492,7 @@ const uses = [
   {
     id: "wallet",
     title: "Wallet",
-    number: 7,
+    number: logos.wallet.length,
     description:
       "Build digital wallets to store passwords and interact with various blockchains to send and receive digital assets, including XRP."
   },
@@ -767,7 +776,7 @@ export default function Uses() {
       let bottomRow = [];
       let bottomRowStyle = {};
 
-      if (logoArray.length === 7) {
+      if (logoArray.length === 7 || logoArray.length === 8) {
         topRow = logoArray.slice(0, 4);
         bottomRow = logoArray.slice(4);
       } else if (logoArray.length === 6) {

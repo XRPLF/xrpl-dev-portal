@@ -26,6 +26,7 @@ const softwallets = [
   { href: "https://gatehub.net/", id: "wallet-gatehub", alt: "Gatehub", imgclasses: "invertible-img" },
   { href: "https://gemwallet.com/", id: "wallet-gem", alt: "Gem Wallet" },
   { href: "https://joeywallet.xyz/", id: "wallet-joey", alt: "Joey Wallet" },
+  { href: "https://ondex.money/", id: "wallet-ondex", alt: "Ondex" },
   { href: "https://trustwallet.com/", id: "wallet-trust", alt: "Trust Wallet" },
   { href: "https://xaman.app/", id: "wallet-xumm", alt: "Xaman" }
 ];

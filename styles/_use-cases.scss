@@ -4,7 +4,7 @@
 $infrastructure-logos: "xrp-ledger", "gatehub", "towolabs", "xrpscan", "xrp-toolkit", "bithomp", "onthedex";
 $developer-tooling-logos: "cryptum", "evernode", "threezy", "tokenize";
 $interoperability-logos: "multichain";
-$wallet-logos: "crossmark", "edge", "gem-wallet", "xumm", "joey-wallet", "bifrost-wallet", "bitget-wallet";
+$wallet-logos: "crossmark", "edge", "gem-wallet", "xumm", "joey-wallet", "bifrost-wallet", "bitget-wallet", "ondex-wallet";
 $nfts-logos: "aesthetes", "audiotarky", "nftmaster", "peerkat", "sologenic_dex", "xrp-cafe", "xrp-oval";
 $exchanges-logos: "sologenic_dex", "xpmarket", "orchestra-finance", "moai-finance", "first-ledger-bot";
 $gaming-logos: "forte", "ledger-city", "futureverse", "zerpmon";
@@ -27,6 +27,11 @@ $custody-logos: "gatehub", "bitgo";
       }
     }
   }
+}
+
+// Keep four wallet logos per row at the narrowest desktop width.
+.modal-uses.wallet .logo-item {
+  margin: 0;
 }
 
 .modal-uses.exchanges {
@@ -82,6 +87,13 @@ $custody-logos: "gatehub", "bitgo";
 }
 
 #use_case_companies_list {
+  #ondex-wallet {
+    .biz-logo {
+      max-height: 40px;
+      content: url("../img/uses/modallogos/ondex-wallet.png");
+    }
+  }
+
   #threezy {
     .biz-logo {
       max-height: 40px;
@@ -92,6 +104,10 @@ $custody-logos: "gatehub", "bitgo";
 }
 
 html.light {
+  .logo-item.joey-wallet {
+    content: url("../img/uses/lightmode/joey-wallet.svg");
+  }
+
   .cryptum {
     content: url(../img/uses/lightmode/cryptum.jpg) !important;
     height: 58px;
