@@ -202,7 +202,15 @@ logo:
   srcSet: ./static/img/XRPLedger_DevPortal-black.svg light ./static/img/XRPLedger_DevPortal-white.svg dark
   altText: XRP Ledger Developer Portal
   link: /
-# navbar.items is no longer used — the BDS-2026 React navbar
+# Site-wide pencil banner (Redocly's built-in Banner component, rendered by
+# the ejected navbar in @theme/components/Navbar/Navbar.tsx).
+# Docs: https://redocly.com/docs/platform/config/banner
+# To remove the banner, delete this block (or set endAt to an ISO 8601 UTC
+# time to hide it automatically).
+banner:
+  - content: "Building a quantum-resilient XRP Ledger by Q1 2027. [Learn more](https://xrpl.org/blog/)."
+    target: "**"
+# navbar.items is no longer used — the BDS-2026 React navbar:
 # (@theme/components/Navbar) reads its data directly from
 # @theme/components/Navbar/constants/navigation.ts and bypasses
 # themeConfig.navbar entirely. The top-nav.yaml file is kept on disk

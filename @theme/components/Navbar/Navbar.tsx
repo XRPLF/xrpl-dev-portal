@@ -2,6 +2,7 @@ import * as React from "react";
 import { useLocation } from "react-router-dom";
 import { useSearchDialog } from "@redocly/theme/core/hooks";
 import { SearchDialog } from "@redocly/theme/components/Search/SearchDialog";
+import { Banner } from "@redocly/theme/components/Banner/Banner";
 
 // Import from modular components
 import { AlertBanner } from "./components/AlertBanner";
@@ -21,7 +22,8 @@ interface NavbarProps extends React.HTMLAttributes<HTMLElement> {}
 /**
  * Main Navbar Component.
  * Renders the complete navigation bar including:
- * - Alert banner (when enabled)
+ * - Pencil banner (Redocly Banner, configured under `banner` in redocly.yaml)
+ * - Legacy alert banner (when enabled)
  * - Logo
  * - Navigation items with desktop submenus
  * - Control buttons (search, theme toggle, language)
@@ -206,6 +208,15 @@ export function Navbar({
         Tobias) should be preloaded per-landing-page instead.
       */}
       <link rel="preload" href="/font/Booton-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      {/*
+        Redocly's built-in pencil banner. Content, targeting, color, and
+        scheduling come from `banner` in redocly.yaml (or page front matter).
+        It renders nothing when no banner matches the current page, and sets
+        --banner-height on <html>, which sizes the spacer below so the banner
+        doesn't cover the navbar.
+      */}
+      <Banner />
+      <div className="bds-banner-spacer" aria-hidden="true" />
       <AlertBanner {...alertBanner} />
       {/* Backdrop blur overlay when submenu is open or closing */}
       <div 

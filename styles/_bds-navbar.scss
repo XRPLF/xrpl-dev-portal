@@ -363,7 +363,72 @@ $bds-navbar-padding-mobile: 0 20px;
   }
 }
 
-// When alert banner is shown, add margin to navbar
+// Redocly's Banner (redocly.yaml `banner`) is absolutely positioned at the top
+// of the page and publishes its rendered height as --banner-height on <html>
+// (0px when no banner shows). This spacer, rendered just before the navbar,
+// reserves that much room so the banner never covers the navbar. (A spacer
+// rather than margin-top on .bds-navbar: that margin would collapse through
+// the parent and push the banner down along with the navbar.)
+.bds-banner-spacer {
+  height: var(--banner-height, 0px);
+  transition: height 0.4s ease-out;
+}
+
+// The banner's content is rendered through the Markdown component, so the
+// content stylesheet's article padding and bottom rule would inflate it and
+// draw a line under the whole message.
+[data-component-name="Banner/Banner"] [data-component-name="Markdown/Markdown"] article {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+// Banner typography, link, and close button, per the XRPL brand "Banner"
+// component in Figma. Colors are tokens in @theme/styles.css (--banner-*).
+[data-component-name="Banner/Banner"] {
+  // Site content styles set paragraphs to 16px/24px; the banner is 14px/22px.
+  p {
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 400;
+  }
+
+  // The banner's Markdown link renders as an inline .xrpl-link, whose own
+  // color, weight, and padding would override the banner's, as would Redocly's
+  // Markdown link weight. Specificity (0,5,2) beats the link component's
+  // per-mode state rules (0,4,1) and Redocly's (0,2,1). Every tone's link
+  // color equals its text color, so inherit it from the paragraph.
+  html:is(.light, .dark) & a.xrpl-link.xrpl-link {
+    font-weight: 500;
+    padding: 0;
+    text-underline-offset: 4px;
+
+    &,
+    &:visited,
+    &:hover,
+    &:active,
+    &:focus {
+      color: inherit;
+      text-decoration-color: currentColor;
+    }
+  }
+
+  a.xrpl-link {
+    // Focus ring on a solid color: #111 in light mode, black in dark.
+    @include xrpl-link-focus(on-saturated);
+  }
+
+  a.xrpl-link:focus-visible {
+    border-radius: 4px;
+  }
+
+  // Close button (only when `dismissible: true`): 24px, 6px radius, 16px icon.
+  [data-component-name="Button/Button"] {
+    border-radius: 6px;
+    @include xrpl-link-focus(on-saturated);
+  }
+}
+
+// When the legacy alert banner is shown, add margin to navbar
 .bds-navbar--with-banner {
   margin-top: 52px;
 }
@@ -421,6 +486,8 @@ body:has(.bds-navbar) {
   body:has(.bds-navbar) [data-component-name="Sidebar/Sidebar"],
   body:has(.bds-navbar) [data-component-name="TableOfContent/TableOfContent"] > div {
     --navbar-height: 0px;
+    // --navbar-offset is zeroed for these elements in @theme/styles.css
+    // (PurgeCSS would strip it here because this stylesheet never reads it).
   }
 }
 
