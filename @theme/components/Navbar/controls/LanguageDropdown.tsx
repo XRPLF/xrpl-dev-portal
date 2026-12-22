@@ -1,5 +1,7 @@
 import * as React from "react";
 import { useLanguagePicker, useThemeHooks } from "@redocly/theme/core/hooks";
+import { useNavigate } from "react-router";
+import { withPathPrefix } from "@redocly/theme/core/utils";
 
 interface LanguageDropdownProps {
   isOpen: boolean;
@@ -12,7 +14,9 @@ interface LanguageDropdownProps {
  * Based on Figma design: dark background with rounded corners.
  */
 export function LanguageDropdown({ isOpen, onClose }: LanguageDropdownProps) {
-  const { currentLocale, locales, setLocale } = useLanguagePicker();
+  const { currentLocale, locales, getLocaleUrl } = useLanguagePicker();
+  const navigate = useNavigate();
+  const loadAndNavigate = useThemeHooks().useLoadAndNavigate();
   const { useL10n, useTranslate } = useThemeHooks();
   const { changeLanguage } = useL10n();
   const { translate } = useTranslate();
@@ -52,7 +56,7 @@ export function LanguageDropdown({ isOpen, onClose }: LanguageDropdownProps) {
   }
 
   const handleLanguageSelect = (localeCode: string) => {
-    setLocale(localeCode);
+    loadAndNavigate({ navigate, to: withPathPrefix(getLocaleUrl(localeCode)) });
     changeLanguage(localeCode);
     onClose();
   };

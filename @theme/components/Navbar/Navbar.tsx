@@ -1,7 +1,9 @@
 import * as React from "react";
-import { useLocation } from "react-router-dom";
-import { useSearchDialog } from "@redocly/theme/core/hooks";
+import { useLocation } from "react-router";
+import { useSearchDialog, useThemeHooks } from "@redocly/theme/core/hooks";
 import { SearchDialog } from "@redocly/theme/components/Search/SearchDialog";
+import { NavigationTabs } from '@redocly/theme/components/NavigationTabs/NavigationTabs';
+import { toNavigationTabsConfig } from '@redocly/theme/core/utils';
 
 // Import from modular components
 import { AlertBanner } from "./components/AlertBanner";
@@ -32,6 +34,10 @@ export function Navbar({
   onMouseLeave,
   ...headerProps
 }: NavbarProps = {}) {
+  const { useNavigationTabs } = useThemeHooks();
+  const navigationTabs = useNavigationTabs();
+  const navigationTabsConfig = toNavigationTabsConfig({ state: navigationTabs });
+
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [activeSubmenu, setActiveSubmenu] = React.useState<string | null>(null);
   const [closingSubmenu, setClosingSubmenu] = React.useState<string | null>(null);
@@ -226,6 +232,7 @@ export function Navbar({
           <NavControls onSearch={onSearchOpen} />
           <HamburgerButton onClick={handleHamburgerClick} isOpen={mobileMenuOpen} />
         </div>
+        {navigationTabsConfig && <NavigationTabs config={navigationTabsConfig} />}
         {/* Submenus positioned relative to navbar */}
         <div onMouseEnter={() => activeSubmenu && handleSubmenuMouseEnter(activeSubmenu)}>
           <DevelopSubmenu isActive={activeSubmenu === 'Develop'} isClosing={closingSubmenu === 'Develop'} onClose={handleSubmenuClose} />

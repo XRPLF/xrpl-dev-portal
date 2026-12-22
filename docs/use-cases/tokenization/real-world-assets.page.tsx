@@ -377,7 +377,7 @@ function TokenVideoSection() {
             intention="neutral"
             emphasis="strong"
             className="small-100"
-            href="/static/pdf/Whitepaper_the_future_of_asset_tokenization.pdf"
+            href="/pdf/Whitepaper_the_future_of_asset_tokenization.pdf"
             target="_blank"
             rel="noopener"
             download
@@ -417,7 +417,7 @@ function TokenHeroSection() {
             intention="brand"
             emphasis="strong"
             target="_blank"
-            href="/static/pdf/Whitepaper_the_future_of_asset_tokenization.pdf"
+            href="/pdf/Whitepaper_the_future_of_asset_tokenization.pdf"
             iconEnd={<XrplArrowInternalLinkIcon />}
           >
             {translate("Get Started Now")}
