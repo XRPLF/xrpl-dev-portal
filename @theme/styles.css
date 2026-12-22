@@ -192,7 +192,6 @@ ul.nav.navbar-nav {
   --link-decoration-hover: underline;
 
   --link-color-visited: white;
-  --link-visited-decoration: underline;
 
   --bg-color: var(--color-gray-1);  /* was --color-gray-10 */
   --bg-color-raised: var(--color-gray-2);
@@ -228,6 +227,7 @@ ul.nav.navbar-nav {
   --border-radius-md: 4px;
 
   --code-block-bg-color: var(--color-gray-2);
+  --panel-samples-code-block-bg-color: var(--code-block-bg-color);
   --code-block-controls-bg-color: var(--color-gray-2);
   --code-block-controls-border: none;
   --code-block-padding: 0 2rem 1.5rem 2rem;
@@ -278,6 +278,7 @@ ul.nav.navbar-nav {
   --link-color-visited: black;
   --text-color-secondary: black;
   --code-block-bg-color: var(--color-gray-9);
+  --panel-samples-code-block-bg-color: var(--code-block-bg-color);
   --code-block-controls-bg-color: var(--color-gray-8);
   --code-block-controls-border: none;
 
@@ -314,6 +315,7 @@ ul.nav.navbar-nav {
 
   --code-block-text-color: var(--color-gray-1);
   --code-block-tokens-comment-color: var(--color-gray-4);
+  --code-block-tree-view-comment-color: var(--input-content-placeholder-color);
   --code-block-tokens-constant-color: var(--color-gray-1);
   --code-block-tokens-function-color: var(--color-red-4);
   --code-block-tokens-keyword-color: var(--color-magenta-4);
@@ -344,6 +346,7 @@ ul.nav.navbar-nav {
 
   --code-block-text-color: var(--color-gray-9);
   --code-block-tokens-comment-color: var(--color-gray-7);
+  --code-block-tree-view-comment-color: var(--input-content-placeholder-color);
   --code-block-tokens-constant-color: var(--color-gray-9);
   --code-block-tokens-keyword-color: var(--color-magenta-8);
   --code-block-tokens-string-color: var(--color-blue-8);
@@ -353,6 +356,7 @@ ul.nav.navbar-nav {
 
   --code-panel-bg-color: var(--color-blue-3);
   --layer-color-hover: var(--color-gray-3);
+  --code-block-highlighted-bg-color-legacy: color-mix(in srgb, var(--color-warm-grey-4) 40%, transparent);
   --bg-raised-gradient: "";
 
   /* The base value (--color-gray-4) is tuned for the light background; dark mode
@@ -485,6 +489,8 @@ button[role="tab"].active {
    as the framework sets it. */
 body:has(.bds-navbar) .code-walkthrough [data-component-name="Markdoc/CodeWalkthrough/CodePanel"] {
   --navbar-height: 0px;
+  --navbar-stack-height: var(--navbar-height);
+  --navbar-offset: calc(var(--navbar-stack-height) + var(--banner-height));
 }
 /* The sticky filter bar (Node / Web on the JavaScript and TypeScript pages)
    has the same offset baked into its `top`, so pin it flush as well. */

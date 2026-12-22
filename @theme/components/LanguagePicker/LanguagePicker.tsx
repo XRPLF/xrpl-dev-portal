@@ -3,12 +3,13 @@
 import styled from 'styled-components';
 
 import { DropdownMenu } from '@redocly/theme/components/Dropdown/DropdownMenu';
-import { breakpoints } from '@redocly/theme/core/utils';
+import { breakpoints, withPathPrefix } from '@redocly/theme/core/utils';
 import { useLanguagePicker, useThemeHooks } from '@redocly/theme/core/hooks';
 import { GlobalOutlinedIcon } from '@redocly/theme/icons/GlobalOutlinedIcon/GlobalOutlinedIcon';
 import { Button } from '@redocly/theme/components/Button/Button';
 import { Dropdown } from '@redocly/theme/components/Dropdown/Dropdown';
 import { CheckmarkIcon } from '@redocly/theme/icons/CheckmarkIcon/CheckmarkIcon';
+import { useNavigate } from 'react-router';
 
 export type LanguagePickerProps = {
   onChangeLanguage: (newLang: string) => void;
@@ -18,7 +19,9 @@ export type LanguagePickerProps = {
 };
 
 export function LanguagePicker(props: LanguagePickerProps): JSX.Element | null {
-  const { currentLocale, locales, setLocale } = useLanguagePicker();
+  const { currentLocale, locales, getLocaleUrl } = useLanguagePicker();
+  const navigate = useNavigate();
+  const loadAndNavigate = useThemeHooks().useLoadAndNavigate();
   const { useTelemetry, useTranslate } = useThemeHooks();
   const telemetry = useTelemetry();
   const { translate } = useTranslate();
@@ -39,7 +42,7 @@ export function LanguagePicker(props: LanguagePickerProps): JSX.Element | null {
   const languageItems = locales.map((locale) => ({
     content: locale.name || locale.code || '',
     onAction: () => {
-      setLocale(locale.code);
+      loadAndNavigate({ navigate, to: withPathPrefix(getLocaleUrl(locale.code)) });
       props.onChangeLanguage(locale.code);
       telemetry.send('language_picker_locale_changed', { locale: locale.code });
     },
