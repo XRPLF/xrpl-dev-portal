@@ -63,6 +63,6 @@ Besides errors that can occur for all transactions, {% code-page-name /%} transa
 | `tecNO_ENTRY`       | The loan specified by `LoanID` doesn't exist. |
 | `tecNO_PERMISSION`  | - The transaction is attempting to modify a defaulted loan, or a fully paid loan.<br>- The transaction is attempting to change the loan's impairment status to the one it already has. |
 | `tecTOO_SOON`       | The loan can't be marked as defaulted or impaired before its payment due date and grace period have passed. {% amendment-disclaimer name="fixCleanup3_4_0" mode="updated" /%} |
-| `tecLIMIT_EXCEEDED` | Marking the loan as impaired creates a loss greater than the vault's oustanding assets, which would put the vault in an invalid state. |
+| `tecLIMIT_EXCEEDED` | Marking the loan as impaired creates a loss greater than the vault's outstanding assets, which would put the vault in an invalid state. |
 
 {% raw-partial file="/docs/_snippets/common-links.md" /%}
