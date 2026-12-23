@@ -208,7 +208,7 @@ logo:
 # To remove the banner, delete this block (or set endAt to an ISO 8601 UTC
 # time to hide it automatically).
 banner:
-  - content: "Building a quantum-resilient XRP Ledger by Q1 2027. [Learn more](https://xrpl.org/blog/)."
+  - content: "Building a quantum-resilient XRP Ledger by Q1 2027. [Learn more](blog/2026/accelerating-post-quantum-readiness-on-xrpl)."
     target: "**"
 # navbar.items is no longer used — the BDS-2026 React navbar:
 # (@theme/components/Navbar) reads its data directly from
