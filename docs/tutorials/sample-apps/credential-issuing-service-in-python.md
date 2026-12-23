@@ -38,7 +38,7 @@ The Credential Issuer microservice, mostly implemented in `issuer_service.py`, p
 
 {% admonition type="info" name="Note" %}Some of the methods have `/admin` in the path because they are intended to be used by the microservice's administrator. However, the sample code does not implement any authentication.{% /admonition %}
 
-The sample code also contains a simple commmandline interface for a user account to accept a credential issued to it, as `accept_credential.py`.
+The sample code also contains a simple command-line interface for a user account to accept a credential issued to it, as `accept_credential.py`.
 
 The other files contain helper code that is used by one or both tools.
 
