@@ -2,7 +2,7 @@
 html: ticksize.html
 parent: decentralized-exchange.html
 seo:
-    description: Issuers can set custom tick sizes for currencies to reduce churn in order books over miniscule differences in exchange rates.
+    description: Issuers can set custom tick sizes for currencies to reduce churn in order books over minuscule differences in exchange rates.
 labels:
   - Decentralized Exchange
   - Tokens
