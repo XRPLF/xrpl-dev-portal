@@ -115,7 +115,7 @@ Each member of the `books` array, if provided, is an object with the following f
 | `both`       | Boolean              | No        | If `true`, return both sides of the order book. The default is `false`. |
 | `domain`     | String - [Hash][]    | No        | The ledger entry ID of a permissioned domain. If provided, subscribe to the order books for the corresponding [permissioned DEX](../../../../concepts/tokens/decentralized-exchange/permissioned-dexes.md) instead of the open DEX. {% amendment-disclaimer name="PermissionedDEX" /%} |
 | `snapshot`   | Boolean              | No        | If `true`, return the current state of the order book once when you subscribe before sending updates. The default is `false`. |
-| `taker`      | String - [Address][] | No        | The acount to use as a perspective for viewing offers. This affects the funding status and fees of [offers](../../../../concepts/tokens/decentralized-exchange/offers.md). |
+| `taker`      | String - [Address][] | No        | The account to use as a perspective for viewing offers. This affects the funding status and fees of [offers](../../../../concepts/tokens/decentralized-exchange/offers.md). |
 
 
 ## Response Format
