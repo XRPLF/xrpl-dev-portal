@@ -8,7 +8,7 @@ labels:
 
 Setting up an IOU-IOU bridge enables you to move tokens between chains.
 
-{% admonition type="info" name="Note" %}The code samples on this page illustrate how to bridge a hypotethical "TST" token from *Devnet* to *Sidechain-Devnet*, using a supported [client library](/docs/references/client-libraries.md) to query and submit transactions.{% /admonition %}
+{% admonition type="info" name="Note" %}The code samples on this page illustrate how to bridge a hypothetical "TST" token from *Devnet* to *Sidechain-Devnet*, using a supported [client library](/docs/references/client-libraries.md) to query and submit transactions.{% /admonition %}
 
 {% amendment-disclaimer name="XChainBridge" /%}
 
