@@ -486,6 +486,61 @@ button[role="tab"].active {
 body:has(.bds-navbar) .code-walkthrough [data-component-name="Markdoc/CodeWalkthrough/CodePanel"] {
   --navbar-height: 0px;
 }
+/* Pencil banner (Redocly Banner/Banner, configured under `banner` in
+   redocly.yaml), per the XRPL brand "Banner" component in Figma (XRPL Phase 2,
+   node 2293:134512). The design is the same in light and dark mode. Link and
+   close-icon colors match the text color; warning is the only dark-text tone.
+   Typography, link states, and the close button's shape are in
+   styles/_bds-navbar.scss. Tokens live here, not in the SCSS, because
+   PurgeCSS strips custom properties that stylesheet never reads. */
+:root, :root.dark {
+  --banner-padding: 8px;
+  --banner-min-height: 38px;
+  --banner-button-size: 24px;
+  --banner-button-padding: 4px;
+
+  --banner-info-bg-color: #1F7CFF;
+  --banner-info-text-color: #FFFFFF;
+  --banner-info-icon-color: var(--banner-info-text-color);
+  --banner-info-link-color: var(--banner-info-text-color);
+  --banner-info-link-decoration: underline 1px var(--banner-info-link-color);
+  --banner-info-link-decoration-hover: underline 2px var(--banner-info-link-color);
+
+  --banner-success-bg-color: #1CB854;
+  --banner-success-text-color: #FFFFFF;
+  --banner-success-icon-color: var(--banner-success-text-color);
+  --banner-success-link-color: var(--banner-success-text-color);
+  --banner-success-link-decoration: underline 1px var(--banner-success-link-color);
+  --banner-success-link-decoration-hover: underline 2px var(--banner-success-link-color);
+
+  --banner-warning-bg-color: #FFA02E;
+  --banner-warning-text-color: #000000;
+  --banner-warning-icon-color: var(--banner-warning-text-color);
+  --banner-warning-link-color: var(--banner-warning-text-color);
+  --banner-warning-link-decoration: underline 1px var(--banner-warning-link-color);
+  --banner-warning-link-decoration-hover: underline 2px var(--banner-warning-link-color);
+
+  --banner-error-bg-color: #F9316D;
+  --banner-error-text-color: #FFFFFF;
+  --banner-error-icon-color: var(--banner-error-text-color);
+  --banner-error-link-color: var(--banner-error-text-color);
+  --banner-error-link-decoration: underline 1px var(--banner-error-link-color);
+  --banner-error-link-decoration-hover: underline 2px var(--banner-error-link-color);
+}
+
+/* The docs sidebar and table of contents take their sticky `top` from
+   --navbar-offset (navbar height + --banner-height), which the framework
+   resolves on :root, so the --navbar-height override in
+   styles/_bds-navbar.scss doesn't reach it. The navbar and the pencil banner
+   both scroll away, so zero the offset to pin these flush to the top. Lives
+   here rather than in the SCSS because PurgeCSS strips custom properties that
+   stylesheet never reads. Scoped to >=960px, as in the SCSS. */
+@media screen and (min-width: 960px) {
+  body:has(.bds-navbar) [data-component-name="Sidebar/Sidebar"],
+  body:has(.bds-navbar) [data-component-name="TableOfContent/TableOfContent"] > div {
+    --navbar-offset: 0px;
+  }
+}
 /* The sticky filter bar (Node / Web on the JavaScript and TypeScript pages)
    has the same offset baked into its `top`, so pin it flush as well. */
 body:has(.bds-navbar) .code-walkthrough [data-component-name="Markdoc/CodeWalkthrough/CodeFilters"] {

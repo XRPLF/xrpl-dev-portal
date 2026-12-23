@@ -2,7 +2,7 @@
 #   show: true
 #   message: This is the draft Redocly version of the site!
 #   button: Cool
-#   link: https://github.com/ripple/xrpl-org-dev-portal
+#   link: https://github.com/xrplf/xrpl-dev-portal
 
 # nav:
 # Mirrors @theme/components/Navbar/constants/navigation.ts (the BDS-2026
