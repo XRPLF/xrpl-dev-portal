@@ -806,6 +806,7 @@
             - page: docs/infrastructure/testing-and-auditing/advance-the-ledger-in-stand-alone-mode.md
             - page: docs/infrastructure/testing-and-auditing/test-amendments.md
             - page: docs/infrastructure/testing-and-auditing/run-private-network-with-docker.md
+            - page: docs/infrastructure/testing-and-auditing/start-a-private-network-from-an-existing-ledger.md
         - page: docs/infrastructure/troubleshooting/index.md
           expanded: false
           items:
