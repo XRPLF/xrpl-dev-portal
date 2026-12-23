@@ -1020,7 +1020,7 @@ After finishing this step the application should look like this:
 </html>
 ````
 
-Here we basically added the [Boostrap Framework](https://getbootstrap.com/) and a little custom styling to our application. We'll leave it at that for this Step - to get the application running at this stage of development, run the following command:
+Here we basically added the [Bootstrap Framework](https://getbootstrap.com/) and a little custom styling to our application. We'll leave it at that for this Step - to get the application running at this stage of development, run the following command:
 
 ```console
 npm run start

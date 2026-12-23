@@ -48,7 +48,7 @@ The Credential Issuer microservice, mostly implemented in `issuer_service.js`, p
 
 {% admonition type="info" name="Note" %}Some of the methods have `/admin` in the path because they are intended to be used by the microservice's administrator. However, the sample code does not implement any authentication.{% /admonition %}
 
-The sample code also contains a simple commmandline interface for a user account to accept a credential issued to it, as `accept_credential.js`.
+The sample code also contains a simple command-line interface for a user account to accept a credential issued to it, as `accept_credential.js`.
 
 The other files contain helper code that is used by one or both tools.
 
@@ -243,7 +243,7 @@ It returns a `Wallet` instance in the `initWallet()` function, with the subject 
 
 {% code-snippet file="/_code-samples/issue-credentials/js/accept_credential.js" language="js" from="const XRPL_SERVER" before="async function main()" /%}
 
-The `main()` function contains the core logic for the script. At the begining of the function it sets up the XRPL client, and calls `initWallet()` to instantiate a `Wallet` object:
+The `main()` function contains the core logic for the script. At the beginning of the function it sets up the XRPL client, and calls `initWallet()` to instantiate a `Wallet` object:
 
 {% code-snippet file="/_code-samples/issue-credentials/js/accept_credential.js" language="js" from="async function main()" before="const pendingCredentials =" /%}
 
@@ -277,7 +277,7 @@ A function called `handleAppError(...)` is defined to handle errors thrown by th
 
 {% code-snippet file="/_code-samples/issue-credentials/js/issuer_service.js" language="js" from="// Error handling" before="async function main()" /%}
 
-The `main()` function contains the core logic for the script. At the begining of the function it sets up the XRPL client, and calls `initWallet()` to instantiate a `Wallet` object:
+The `main()` function contains the core logic for the script. At the beginning of the function it sets up the XRPL client, and calls `initWallet()` to instantiate a `Wallet` object:
 
 {% code-snippet file="/_code-samples/issue-credentials/js/issuer_service.js" language="js" from="async function main()" before="// Define Express app" /%}
 

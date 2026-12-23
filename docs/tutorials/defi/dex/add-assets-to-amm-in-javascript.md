@@ -363,7 +363,7 @@ Report the transaction results in the standby account log.
 
 ### Vote on Trading Fees
 
-Trading fees are applied to any transaction that interacts with the AMM. As with the `addAssets()` function, this one checks the combination of assets provided to modifty the `ammVote` transaction.
+Trading fees are applied to any transaction that interacts with the AMM. As with the `addAssets()` function, this one checks the combination of assets provided to modify the `ammVote` transaction.
 
 ```javascript
 async function voteFees() {

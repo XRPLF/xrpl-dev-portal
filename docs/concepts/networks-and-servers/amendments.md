@@ -15,7 +15,7 @@ The amendment system uses the consensus process to approve any changes that affe
 {% admonition type="info" name="Note" %}Bug fixes that change transaction processes also require amendments.{% /admonition %}
 
 <!-- TODO: Move this to an amendment tutorial.
-Every amendment has a unique identifying hex value and a short name. The short name is for readability only; servers can use different names to describe the same amendement ID, and the names aren't guaranteed to be unique. The amendment ID should be the SHA-512Half hash of the amendment's short name.
+Every amendment has a unique identifying hex value and a short name. The short name is for readability only; servers can use different names to describe the same amendment ID, and the names aren't guaranteed to be unique. The amendment ID should be the SHA-512Half hash of the amendment's short name.
 -->
 
 ## Amendment Process

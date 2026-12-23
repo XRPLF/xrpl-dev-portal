@@ -20,7 +20,7 @@ Currently, the default configuration for XRP Ledger servers uses two lists: one 
 
 Anyone can publish a signed list of validators in the correct format, which is a JSON document containing signed binary data. For more information on the format of a recommended list, see [Validator List Method](/docs/references/http-websocket-apis/peer-port-methods/validator-list/).
 
-Recommended validator lists need to be updated over time, to add more quality validators and remove validators that aren't as reliable or are retiring. Typically, a recommended validator list has an expiration time, because the publisher expects to have made an update available by that time. Lists also have a sequence number, such that the highest sequence number is the newest version of that list and supercedes any older versions. Lists can also have an activation date so that servers can coordinate when to switch to the new version, and the updated list has time to propagate to all servers that use it.
+Recommended validator lists need to be updated over time, to add more quality validators and remove validators that aren't as reliable or are retiring. Typically, a recommended validator list has an expiration time, because the publisher expects to have made an update available by that time. Lists also have a sequence number, such that the highest sequence number is the newest version of that list and supersedes any older versions. Lists can also have an activation date so that servers can coordinate when to switch to the new version, and the updated list has time to propagate to all servers that use it.
 
 Publishers aren't involved in day-to-day validation of new transactions, but they do wield significant power in selecting which validators are widely trusted. Server operators should be cautious in selecting which validator list publishers they trust, because carelessness on the part of the publishers could affect the reliability of the servers using those lists.
 
@@ -30,7 +30,7 @@ Each publisher can define their own criteria for being listed. However, the crit
 
 - Run a validator with high uptime for at least a year and high agreement with the rest of the network.
 - Set up [domain verification](/docs/references/xrp-ledger-toml/#domain-verification) for your validator.
-- Be a separate and recognizeable entity in the XRP Ledger community—not, for example, an employee of a company that already runs a validator.
+- Be a separate and recognizable entity in the XRP Ledger community—not, for example, an employee of a company that already runs a validator.
 - Run the validator in a separate physical location than most other validators. (So that, for example, an outage at a single data center does not cause many validators to go down.)
 
 Validator list operators may interview candidates for inclusion in the recommended list to confirm that they meet these and other requirements and that they have a commitment to continuing to run the server in the future.
