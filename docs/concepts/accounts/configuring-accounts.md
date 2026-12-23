@@ -878,7 +878,7 @@ To configure an Issuer account:
 3. Choose the _Issuer_ **Account Configuration Template**.
    The configuration flag checkboxes update with the 6 standard configuration choices. You can choose more or fewer 
    configuration settings to customize the account to your needs.
-4. Enter the **Domain**, a URL to the server where your `xrp-ledger.toml` resides. Note that you enter a human readable URL, which is converted to a hexidecimal string when you get the account information. If you want to reconfigure the account, you'll need to re-enter the **Domain** URL.
+4. Enter the **Domain**, a URL to the server where your `xrp-ledger.toml` resides. Note that you enter a human readable URL, which is converted to a hexadecimal string when you get the account information. If you want to reconfigure the account, you'll need to re-enter the **Domain** URL.
 5. Enter the **Transfer Rate**, a percentage fee to charge whenever counterparties transfer the currency you issue.
 6. Enter the **Tick Size**, which truncates the number of significant digits in the exchange.
 7. If you choose to include signers, this example module requires that you add valid account IDs in **Signer1 Account**, **Signer2 Account**, and **Signer3 Account**, a **Signer Weight** for each, and a **Signer Quorum** value. 
