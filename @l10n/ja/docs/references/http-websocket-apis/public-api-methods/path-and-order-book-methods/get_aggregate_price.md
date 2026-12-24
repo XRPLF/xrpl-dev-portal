@@ -95,7 +95,7 @@ _([PriceOracle amendment][])_
 | `base_asset`     | 文字列 | はい   | 価格を計算する資産の通貨コード。 |
 | `quote_asset`    | 文字列 | はい   | 基軸資産の価格を計算する資産の通貨コード。 |
 | `trim`           | 数値   | いいえ | 外れ値を削除する割合。有効な削除範囲は1-25。削除範囲が含まれている場合、APIは整形された平均値の統計情報を返します。 |
-| `trim_threshold` | 数値   | いいえ | 古い価格データをフィルタリングする秒単位の時間範囲を定義します。デフォルト値は0で、データをフィルタリングしません。 |
+| `time_threshold` | 数値   | いいえ | 古い価格データをフィルタリングする秒単位の時間範囲を定義します。デフォルト値は0で、データをフィルタリングしません。 |
 | `oracles`        | 配列   | はい   | Oracleを識別するオブジェクトの配列。Oracleオブジェクトは1から200のOracleの識別子をリストする必要があります。 |
 
 `oracles`配列の各メンバーは、次のフィールドを持つOracleオブジェクトです。
@@ -139,6 +139,7 @@ _([PriceOracle amendment][])_
 | `entire_set.mean`                | 文字列 - 数値 | 単純な平均値。 |
 | `entire_set.size`                | 数値          | 平均値を計算するデータセットのサイズ。 |
 | `entire_set.standard_deviation`  | 文字列 - 数値 | 標準偏差。 |
+| `median`                         | 文字列 - 数値 | 収集されたOracleの価格の中央値。 |
 | `trimmed_set`                    | オブジェクト  | 整形されたOracleの価格の統計情報。`trim`フィールドがリクエストに指定されている場合にのみ表示されます。 |
 | `trimmed_set.mean`               | 文字列 - 数値 | 整形されたデータの単純な平均値。 |
 | `trimmed_set.size`               | 数値          | 整形された平均値を計算するデータセットのサイズ。 |
@@ -147,6 +148,7 @@ _([PriceOracle amendment][])_
 
 {% admonition type="info" name="注記" %}
 
+- `oracles`配列内で重複する`{account, oracle_document_id}`のペアは無視されるため、同じOracleの価格が複数回数えられることはありません。
 - 指定されたOracleの最新の`Oracle`オブジェクトが取得されます。
 - すべてのオブジェクトの中で最も新しい`LastUpdateTime`が上限時間として選択されます。
 - `Oracle`オブジェクトは、指定された`base_asset`/`quote_asset`ペアを含み、`AssetPrice`フィールドを持ち、その`LastUpdateTime`が指定された時間範囲内である場合、集計データセットに含まれます。
@@ -159,9 +161,8 @@ _([PriceOracle amendment][])_
 
 - すべての[汎用エラータイプ][]。
 - `invalidParams` - 1つ以上のフィールドが正しく指定されていないか、1つ以上の必須フィールドが欠けています。
-- `internal` - `trim_threshold`の設定によりすべての価格が削除された。
+- `internal` - `time_threshold`の設定によりすべての価格が削除された。
 - `objectNotFound` - データセットに価格がない。
 - `oracleMalformed` - `oracles`配列が不正。少なくとも1つのオブジェクトフィールドが正しく指定されていないか、オブジェクトの数が1から200の範囲外です。
-- 
 
 {% raw-partial file="/@l10n/ja/docs/_snippets/common-links.md" /%}
