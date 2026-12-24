@@ -67,3 +67,9 @@ Markdown is an efficient format for providing documentation context to an AI. Ev
 - View the page as an `.md` file.
 - Open **Claude** or **ChatGPT** with the contents of the page automatically loaded as context.
 - Set up the xrpl.org MCP server in **VS Code** or **Cursor** with one click.
+
+### VeerSwap Multi-Chain Address & XRP Destination Tag MCP Server
+
+**Repository**: [naonao7k7k-cloud/veerswap-mcp-http](https://github.com/naonao7k7k-cloud/veerswap-mcp-http)
+
+An open-source (MIT) stateless read-only MCP server maintained by [VeerSwap](https://veerswap.com/) for pre-flight validation of XRP Ledger classic addresses (`r...`) and unsigned 32-bit Destination Tags alongside 25+ other blockchains, helping AI agents prevent missing-tag or wrong-network transfer errors before execution.
