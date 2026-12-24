@@ -112,10 +112,13 @@ The response follows the [standard format][], with a successful result containin
 | `ledger.total_coins`           | String  | Total number of XRP drops in the network, as a quoted integer. (This decreases as transaction costs destroy XRP.) |
 | `ledger.transaction_hash`      | String  | [Hash](../../../protocol/data-types/basic-data-types.md#hashes) of the transaction information included in this ledger. |
 | `ledger.transactions`          | Array   | _(Omitted unless requested)_ Transactions applied in this ledger version. By default, members are the transactions' identifying [Hash][] strings. If the request specified `expand` as true, members are full representations of the transactions instead, in either JSON or binary depending on whether the request specified `binary` as true. Each expanded transaction includes a `ctid` field with its [compact transaction identifier](../../api-conventions/ctid.md). {% badge href="https://xrpl.org/blog/2026/xrpld-3.5.0" %}Updated in: xrpld 3.5.0{% /badge %} |
-| `ledger_hash`                  | String  | The unique identifying hash of the entire ledger, as hexadecimal. |
-| `ledger_index`                 | Number  | The [Ledger Index][] of this ledger. |
+| `ledger_hash`                  | String  | _(Omitted for the open ledger)_ The unique identifying hash of the entire ledger, as hexadecimal. |
+| `ledger_index`                 | Number  | _(Omitted for the open ledger)_ The [Ledger Index][] of this ledger. |
+| `ledger_current_index`         | Number  | _(Only for the open ledger)_ The [Ledger Index][] of the open ledger, returned instead of `ledger_hash` and `ledger_index` when the request specifies the open ledger, for example with `"ledger_index": "current"`. |
 | `validated`                    | Boolean | _(May be omitted)_ If `true`, this is a validated ledger version. If omitted or set to `false`, this ledger's data is not final. |
 | `queue_data`                   | Array   | _(Omitted unless requested with the `queue` parameter)_ Array of objects describing queued transactions, in the same order as the queue. If the request specified `expand` as true, members contain full representations of the transactions, in either JSON or binary depending on whether the request specified `binary` as true. |
+
+If the request doesn't specify `ledger_hash` or `ledger_index`, `xrpld` doesn't return the fields above at the top level. Instead, the result has two fields, `closed` and `open`, which each contain a `ledger` object with the header data (`ledger.account_hash`, `ledger.close_time`, and so on) for the latest closed ledger and the current open ledger. The `transactions`, `expand`, `owner_funds`, and `binary` fields have no effect in this case. Clio doesn't return this form of response; it treats a request without a ledger version like `"ledger_index": "validated"`.
 
 The `ledger.accountState` field (omitted unless requested with `"full": true` or `"accounts": true`) is deprecated.
 
