@@ -4,7 +4,6 @@ seo:
 labels:
   - Batch
   - Transactions
-status: not_enabled
 ---
 # Batchトランザクション
 

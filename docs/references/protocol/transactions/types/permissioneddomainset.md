@@ -7,7 +7,6 @@ labels:
     - Decentralized Storage
 requiredAmendment: PermissionedDomains
 txIcon: create
-status: not_enabled
 ---
 # PermissionedDomainSet
 {% source-link path="src/libxrpl/tx/transactors/permissioned_domain/PermissionedDomainSet.cpp" /%}

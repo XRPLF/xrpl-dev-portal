@@ -3,7 +3,6 @@ html: amm_info.html
 parent: path-and-order-book-methods.html
 seo:
     description: 自動マーケットメーカ(AMM)の情報を取得する。
-status: not_enabled
 labels:
   - 分散型取引所
   - クロスカレンシー
