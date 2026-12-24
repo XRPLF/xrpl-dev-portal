@@ -143,6 +143,37 @@ LedgerConsensus:ERR Potential Censorship: Eligible tx E08D6E9754025BA2534A787076
 
 
 
+## rotating validatedSeq
+
+次のログは、[オンライン削除](../configuration/data-retention/online-deletion.md)が始まったことを示します。警告レベル（`WRN`）で記録されますが、このメッセージ自体は異常を意味しません。
+
+```text
+SHAMapStore:WRN rotating  validatedSeq 54635511 lastRotated 54635255 deleteInterval 256 canDelete_ 4294967295 state full age 4s. Complete ledgers: 54635000-54635511
+```
+
+検索するには、`grep -E "rotating +validatedSeq|finished rotation" /var/log/xrpld/debug.log`を実行します（「rotating」の後にはスペースが2つあります）。
+
+各項目の直後に、その値が表示されます。
+
+| 項目 | 意味 |
+|---|---|
+| `validatedSeq` | オンライン削除が始まった時点で検証済みのレジャーのインデックス。 |
+| `lastRotated` | 古い読み取り専用データベースが保持するレジャー範囲の末尾のインデックス。オンライン削除では、このレジャーより前のレジャーが削除されます。 |
+| `deleteInterval` | オンライン削除後に保持するレジャーの数。`online_delete` で設定します。 |
+| `canDelete_` | 指示による削除を使う場合に、サーバが削除してよい最新のレジャーのインデックス。指示による削除を使わない場合、この値は無視されます。 |
+
+オンライン削除が完了すると、次のログが出ます。
+
+```text
+SHAMapStore:WRN finished rotation. validatedSeq: 54635511, lastRotated: 54635511. Complete ledgers: 54635300-54635511
+```
+
+完了ログの `validatedSeq` は開始ログの `validatedSeq` と同じで、完了ログの2つの値は等しくなります。次の実行では、この値が `lastRotated` になります。
+
+削除中にサーバが同期を失うと、サーバは待機して再試行します。完了できるまでの間は、`Waiting 2000ms for node to stabilize` のようなログが記録されます（以前のバージョンでは `Not deleting` と記録されていました）。
+
+可能な限り、`rotating` のログが出てから `finished rotation` のログが出るまでの間は、サーバを停止しないでください。この間に再起動した後、長時間同期できなくなった事例が1件報告されています（XRPLF/rippled [#8518](https://github.com/XRPLF/rippled/issues/8518)、未解決）。
+
 ## Unable to determine hash of ancestor
 
 以下のようなログメッセージは、サーバがピアからの検証メッセージを認識するけれども、サーバが基盤としている親レジャーバージョンを認識しない場合に発生します。これは、サーバがネットワークの他の部分と同期していない場合に発生することがあります。
