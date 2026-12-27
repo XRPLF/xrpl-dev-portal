@@ -33,7 +33,7 @@ navbar.usecases.payments: 決済
 navbar.usecases.tokenization: トークン化
 navbar.usecases.tokenization.stablecoin: ステーブルコイン
 navbar.usecases.credit: 融資
-navbar.usecases.credit.lending: Lending（投票受付中）
+navbar.usecases.credit.lending: レンディング（投票中）
 navbar.usecases.trading: 取引
 navbar.community.community: コミュニティ
 navbar.community.events: イベント
@@ -145,7 +145,7 @@ footer.about.xrpl-overview: XRPLの概要
 footer.about.use-cases-projects: 活用事例とプロジェクト
 footer.about.history: 歴史
 footer.about.impact: 環境への影響
-footer.about.xrpl-foundation: XRPL Foundation
+footer.about.xrpl-foundation: XRPL財団
 footer.about.faq: よくある質問
 footer.about.privacy-policy: プライバシーポリシー
 footer.docs.xrpl-documentation: XRPLドキュメント
@@ -160,13 +160,13 @@ footer.resources.dev-tools: 開発者ツール
 footer.resources.xrpl-learning-portal: XRPL Learning Portal
 footer.resources.xrpl-brand-kit: XRPLブランドキット
 footer.resources.explorer: エクスプローラ
-footer.resources.known-amendments: Known Amendments（既知のAmendment）
+footer.resources.known-amendments: 既知のAmendment
 footer.resources.contribute-code: コードへの貢献
 footer.resources.contribute-documentation: ドキュメントへの貢献
 footer.community.community: コミュニティ
 footer.community.events: イベント
-footer.community.funding: Developer Funding（開発者向け資金提供）
-footer.community.xrpl-jobs: XRPLの仕事
+footer.community.funding: 開発者向け資金提供
+footer.community.xrpl-jobs: XRPL関連の求人
 footer.community.dev-blog: 開発者ブログ
 footer.community.xrpl-grants: XRPL Grants
 footer.community.github: GitHub
@@ -294,7 +294,7 @@ home.compliance-focused.title: "コンプライアンス重視"
 "Simple APIs and built-in compliance and custody infrastructure for Fintechs and PSPs to integrate, launch and scale stablecoin payments": "フィンテック企業や決済サービスプロバイダ（PSP）によるステーブルコイン決済の導入・立ち上げ・拡大を支える、シンプルなAPIと組み込みのコンプライアンス・カストディ基盤。"
 "Trading": "取引"
 "Built-in trading infrastructure that blends order book precision with AMM efficiency and gives institutions the efficiency they need, with the control they expect": "オーダーブックの精密さとAMMの効率性を融合した、組み込みの取引基盤。金融機関が求める効率性と管理性を両立します。"
-"Lending (Coming Soon)": "Lending（近日公開）"
+"Lending (Coming Soon)": "レンディング（提供予定）"
 "Native lending protocol enabling onchain credit origination with fixed-term, interest-accruing loans, and off-chain underwriting and risk management": "固定期間・利息付きローンによるオンチェーンでの与信と、オフチェーンでの審査・リスク管理を可能にする、ネイティブのレンディングプロトコル。"
 "The Future of Finance is Already Onchain": "金融の未来は、\u200Bすでに\u200Bオンチェーンに"
 "XRPL delivers immediate value: faster, cheaper settlement with broad access and full-stack flexibility. XRPL is built for the evolving financial system.": "XRPLなら、より速く低コストな決済、幅広いアクセス、フルスタックの柔軟性をすぐに活用できます。進化し続ける金融システムのために作られたブロックチェーンです。"

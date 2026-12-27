@@ -31,3 +31,8 @@
     }
   }
 }
+
+// The theme puts the external link icon directly against the label.
+footer:lang(ja) a [data-component-name="icons/LaunchIcon/LaunchIcon"] {
+  margin-left: 4px;
+}
