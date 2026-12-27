@@ -455,6 +455,12 @@ $bds-carousel-featured-variants-light: (
   margin: 0;
   // Dark mode default: light text on dark background
   color: $white;
+
+  // Japanese titles have no trailing colon, so use weight to set them apart
+  // from the description.
+  &:lang(ja) {
+    font-weight: 600;
+  }
 }
 
 .bds-carousel-featured__feature-description {

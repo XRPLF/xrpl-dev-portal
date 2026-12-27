@@ -100,6 +100,37 @@ $bds-card-stat-transition-timing: $bds-transition-timing;
     }
   }
 
+  // Japanese characters are taller than digits at the same font size, so shrink
+  // units in Japanese to match.
+  &__unit:lang(ja) {
+    font-size: 0.6em;
+    line-height: 1;
+    letter-spacing: 0;
+    margin-left: 0.08em; // Offsets the negative letter-spacing after the digits
+  }
+
+  // In Japanese, cap the display-lg sizes by the card width so that
+  // "0.000011 XRP" (about 5.3em wide) fits on one line.
+  &__text:lang(ja) {
+    container-type: inline-size;
+  }
+
+  &__statistic:lang(ja) {
+    font-size: min(64px, 18.6cqi);
+
+    @include media-breakpoint-up(md) {
+      font-size: min(72px, 18.6cqi);
+    }
+
+    @include media-breakpoint-up(lg) {
+      font-size: min(92px, 18.6cqi);
+    }
+
+    @include media-breakpoint-up(xl) {
+      font-size: min(112px, 18.6cqi);
+    }
+  }
+
   // Buttons section
   &__buttons {
     display: flex;
