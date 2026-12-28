@@ -68,7 +68,7 @@ async function main() {
   };
 
   console.log("Submitting transaction:", tx);
-  const response = await client.submit(tx, { autofill: true, wallet });
+  const response = await client.submitAndWait(tx, { autofill: true, wallet });
   console.log("Response:", response);
 
   await client.disconnect();

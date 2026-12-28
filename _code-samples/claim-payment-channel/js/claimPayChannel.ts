@@ -65,7 +65,7 @@ async function claimPayChannel(): Promise<void> {
   }
 
   console.log("Submitting a PaymentChannelClaim transaction...")
-  const channelClaimResponse = await client.submit(paymentChannelClaim, {
+  const channelClaimResponse = await client.submitAndWait(paymentChannelClaim, {
     wallet: wallet2,
   })
   console.log("PaymentChannelClaim transaction response:")
