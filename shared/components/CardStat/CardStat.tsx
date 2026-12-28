@@ -63,6 +63,9 @@ export interface CardStatProps {
 /** Default span configuration */
 const DEFAULT_SPAN: SpanConfig = { base: 4, md: 4, lg: 4 };
 
+/** Splits a number from a trailing Japanese unit or "XRP", so the unit can be styled separately */
+const STATISTIC_UNIT = /^([\d.,]+\s*)([\p{Script=Han}\p{Script=Katakana}ー]+|XRP)$/u;
+
 export const CardStat: React.FC<CardStatProps> = ({
   statistic,
   superscript,
@@ -87,12 +90,14 @@ export const CardStat: React.FC<CardStatProps> = ({
   // Check if superscript is a number (one or more digits), excluding + or - signs
   const isNumericSuperscript = superscript && /^[0-9]+$/.test(superscript);
 
+  const [, amount = statistic, unit] = STATISTIC_UNIT.exec(statistic) ?? [];
+
   return (
     <PageGridCol span={span} as="li" className={classNames}>
       {/* Text section */}
       <div className="bds-card-stat__text">
         <div className="bds-card-stat__statistic">
-          {statistic}{superscript && <sup className={isNumericSuperscript ? 'bds-card-stat__superscript--numeric' : ''}>{superscript}</sup>}</div>
+          {amount}{unit && <span className="bds-card-stat__unit">{unit}</span>}{superscript && <sup className={isNumericSuperscript ? 'bds-card-stat__superscript--numeric' : ''}>{superscript}</sup>}</div>
         <div className="body-r">{label}</div>
       </div>
 

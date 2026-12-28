@@ -94,7 +94,10 @@ export default function Index() {
         "Access the documentation you need to get started working with the XRPL.",
       ),
       callsToAction: [
-        { children: translate("Documentation"), href: "/docs" },
+        {
+          children: translate("home.documentation.button", "Documentation"),
+          href: "/docs",
+        },
       ] as const,
     },
     {
@@ -125,14 +128,14 @@ export default function Index() {
           >
             {translate("Python")}
           </Link>
-          ,{" "}
+          {translate("home.list-separator", ", ")}
           <Link
             variation="inline"
             href="/docs/tutorials/get-started/get-started-java"
           >
             {translate("Java")}
           </Link>
-          ,{" "}
+          {translate("home.list-separator", ", ")}
           <Link
             variation="inline"
             href="/docs/tutorials/get-started/get-started-javascript?environment=Node"
@@ -146,7 +149,7 @@ export default function Index() {
           >
             {translate("HTTP APIs")}
           </Link>
-          .
+          {translate("home.client-libraries.end", ".")}
         </span>
       ),
       callsToAction: [
@@ -174,11 +177,11 @@ export default function Index() {
           <Link variation="inline" href="https://learn.xrpl.org/">
             {translate("DeFi")}
           </Link>
-          ,{" "}
+          {translate("home.list-separator", ", ")}
           <Link variation="inline" href="/docs/use-cases/tokenization">
             {translate("tokenization")}
           </Link>
-          ,{" "}
+          {translate("home.list-separator", ", ")}
           <Link
             variation="inline"
             href="/docs/concepts/tokens/decentralized-exchange"
@@ -246,7 +249,10 @@ export default function Index() {
                 ),
               },
               {
-                title: translate("Compliance-Focused:"),
+                title: translate(
+                  "home.compliance-focused.title",
+                  "Compliance-Focused:",
+                ),
                 description: translate(
                   "10+ years of enterprise-grade resilience and continuous performance",
                 ),

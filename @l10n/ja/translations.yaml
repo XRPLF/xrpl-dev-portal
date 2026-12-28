@@ -17,7 +17,38 @@ navbar.docs: ドキュメント
 navbar.resources: リソース
 navbar.community: コミュニティ
 navbar.showcase: ショーケース
-footer.about: 概要
+# Header menu. Items not listed here (Escrow, DEX, Bug Bounty, etc.) intentionally stay in English.
+navbar.develop: 開発
+navbar.develop.home: 開発者ホーム
+navbar.develop.learn: 学ぶ
+navbar.develop.code-samples: サンプルコード
+navbar.develop.docs: ドキュメント
+navbar.develop.docs.api-reference: APIリファレンス
+navbar.develop.docs.tutorials: チュートリアル
+navbar.develop.docs.concepts: 概念
+navbar.develop.docs.infrastructure: インフラストラクチャ
+navbar.develop.client-libraries: クライアントライブラリ
+navbar.usecases: 活用事例
+navbar.usecases.payments: 決済
+navbar.usecases.tokenization: トークン化
+navbar.usecases.tokenization.stablecoin: ステーブルコイン
+navbar.usecases.credit: 融資
+navbar.usecases.credit.lending: レンディング（投票中）
+navbar.usecases.trading: 取引
+navbar.community.community: コミュニティ
+navbar.community.events: イベント
+navbar.community.blog: ブログ
+navbar.community.contribute: 貢献する
+navbar.community.contribute.research: リサーチ
+navbar.community.ecosystem-map: エコシステムマップ
+navbar.network: ネットワーク
+navbar.network.resources: リソース
+navbar.network.resources.about: XRPLについて
+navbar.network.resources.brand-kit: XRPLブランドキットをダウンロード
+navbar.network.insights: インサイト
+navbar.network.insights.explorers: エクスプローラ
+navbar.network.insights.amendment-voting-status: Amendmentの投票状況
+footer.about: XRPLについて
 footer.docs: ドキュメント
 footer.resources: リソース
 footer.community: コミュニティ
@@ -111,7 +142,7 @@ topnav.community.github: GitHub
 topnav.community.report-a-scam: 詐欺の報告
 
 footer.about.xrpl-overview: XRPLの概要
-footer.about.use-cases-projects: ユースケースとプロジェクト
+footer.about.use-cases-projects: 活用事例とプロジェクト
 footer.about.history: 歴史
 footer.about.impact: 環境への影響
 footer.about.xrpl-foundation: XRPL財団
@@ -119,14 +150,14 @@ footer.about.faq: よくある質問
 footer.about.privacy-policy: プライバシーポリシー
 footer.docs.xrpl-documentation: XRPLドキュメント
 footer.docs.introduction: はじめに
-footer.docs.use-cases: ユースケース
-footer.docs.concepts: 基本概念
+footer.docs.use-cases: 活用事例
+footer.docs.concepts: 概念
 footer.docs.tutorials: チュートリアル
 footer.docs.references: リファレンス
-footer.docs.infrastructure: インフラ
+footer.docs.infrastructure: インフラストラクチャ
 footer.resources.code-samples: サンプルコード
 footer.resources.dev-tools: 開発者ツール
-footer.resources.xrpl-learning-portal: XRPL学習ポータル
+footer.resources.xrpl-learning-portal: XRPL Learning Portal
 footer.resources.xrpl-brand-kit: XRPLブランドキット
 footer.resources.explorer: エクスプローラ
 footer.resources.known-amendments: 既知のAmendment
@@ -135,7 +166,7 @@ footer.resources.contribute-documentation: ドキュメントへの貢献
 footer.community.community: コミュニティ
 footer.community.events: イベント
 footer.community.funding: 開発者向け資金提供
-footer.community.xrpl-jobs: XRPLの仕事
+footer.community.xrpl-jobs: XRPL関連の求人
 footer.community.dev-blog: 開発者ブログ
 footer.community.xrpl-grants: XRPL Grants
 footer.community.github: GitHub
@@ -196,13 +227,13 @@ Choose a path, and bring your project to life on the XRP Ledger: XRP Ledger上�
 Where to Start: 最初の一歩
 Documentation: ドキュメント
 Access everything you need to get started working with the XRPL: XRPLを使うためのあらゆる情報にアクセスできます
-Guided Tutorials: チュートリアルガイド
+Guided Tutorials: "チュートリアル\u200Bガイド"
 Follow step-by-step guides for frequent tasks: ステップバイステップのガイドを使って頻出の作業をサポートします
 XRPL Fundamentals: XRPLの基礎知識
 Read about the XRPL’s foundational concepts: XRPLの基本概念について学びましょう
 Choose a Language: 開発言語の選択
 Find tools, documentation, and sample code in Python, Java, Javascript, or use HTTP APIs: Python、Java、Javascriptのツール、ドキュメント、サンプルコードを検索したり、HTTP APIを使用することができます
-Get Inspired: インスピレーション
+Get Inspired: "開発事例から\u200Bアイデアを得る"
 See what your peers have built on the XRPL: 他のユーザがXRPLで構築したものを見てみましょう
 Our Shared Vision for XRPL’s Future: XRPLの未来に対する私たちの共有のビジョン
 Together, we're building the greenest infrastructure to drive blockchain innovation that doesn't sacrifice utility or performance, to bring the developer community's vision to life.: 私たちは、開発者コミュニティのビジョンを実現するために、実用性や性能を犠牲にすることなく、ブロックチェーンのイノベーションを推進する最も環境に配慮したインフラストラクチャを共に構築しています
@@ -220,6 +251,90 @@ Non-Fungible Tokens: 非代替性トークン
 'Connect at XRPL.org, a community by and for the developers ': XRPL.orgは、XRPLを利用する開発者と
 ' and entrepreneurs who rely on the XRPL.': 起業家のためのコミュニティです。
 Get Involved: 参加する
+
+# index.page.tsx (current home page)
+"XRPL home graphic": "XRPLのホーム画像"
+# \u2060 keeps "レイヤー1" on one line
+"A decentralized public Layer 1 blockchain for creating, transferring, and exchanging digital assets with a focus on compliance. ": "デジタル資産の発行・移転・交換を可能にする、コンプライアンスを重視した分散型のパブリックレイヤー\u20601\u200Bブロックチェーン。"
+# \u200B marks where a heading may wrap (see styles/_home-ja.scss)
+"Blockchain Trusted at Scale": "大規模利用に応える、\u200B信頼性の高い\u200Bブロックチェーン"
+"Streamline development and build powerful RWA tokenization solutions with XRP Ledger's comprehensive developer toolset.": "XRP Ledgerの充実した開発者向けツールを使えば、RWA（現実資産）をトークン化する高度なソリューションを効率よく開発できます。"
+"14 Years": "14年"
+"Continuous uptime": "連続稼働実績"
+"8M": "800万"
+"Funded accounts": "有効アカウント数"
+"$1T": "1兆ドル"
+"Value Moved": "累計送金額"
+"Predictable, ultra-low fees": "低く安定した手数料"
+"Built for Finance": "金融に最適な設計"
+"Low Cost, High-Speed:": "低コスト・高速"
+"Transactions settle in 3-5 seconds for fractions of a cent": "トランザクションは3〜5秒で決済され、手数料は1セント未満です"
+home.compliance-focused.title: "コンプライアンス重視"
+"10+ years of enterprise-grade resilience and continuous performance": "企業利用に応える堅牢性で、10年以上安定稼働"
+"Multi Asset Support:": "多様な資産に対応"
+"From stablecoins to tokenized real-world assets": "ステーブルコインから、トークン化した現実資産まで"
+# \n always starts a new line in the panel headings (see styles/_home-ja.scss)
+"Powered by Developers": "開発者が育てる\nエコシステム"
+"$1B+ XRP Grants Program:": "10億ドル超の助成プログラム"
+"Available for developers and projects building on XRPL": "XRPLで開発する個人やプロジェクトが対象です"
+"Easy-to-Integrate APIs:": "導入しやすいAPI"
+"Build with common languages and skip complex smart contract development": "使い慣れた言語で開発でき、複雑なスマートコントラクトは不要です"
+"Full Lifecycle Support:": "開発から成長まで一貫して支援"
+"From dev tools and testnets to deployment and growth-stage": "開発ツールやテストネットの提供から、本番公開、事業の成長まで支えます"
+"Trusted by Institutions": "金融機関に選ばれる\n信頼性"
+"Utilized by Ripple:": "Rippleも採用"
+"One of the leading names in enterprise blockchain": "企業向けブロックチェーンを代表する1社です"
+"Institutional-Grade Infrastructure:": "金融機関の要求に応えるインフラ"
+"Trusted network of on/off ramps, custodians, and compliance providers": "法定通貨との交換、資産の保管、コンプライアンスを担う、信頼できる事業者のネットワーク"
+"70+ Institutional Partners:": "70以上の機関と提携"
+"A growing ecosystem of regulated issuers, fintechs, and builders": "規制下にある発行体やフィンテック企業、開発者の参加が広がっています"
+"The Compliance-Focused Financial Blockchain": "コンプライアンスを\u200B重視した\u200B金融向け\u200Bブロックチェーン"
+"Tokenization solutions that make it easy to bring financial markets on-chain and enable dynamic, transparent and efficient financing": "金融市場のオンチェーン化を容易にし、柔軟で透明性が高く効率的な資金調達を実現するトークン化ソリューション。"
+"Find Out More": "詳しく見る"
+"Simple APIs and built-in compliance and custody infrastructure for Fintechs and PSPs to integrate, launch and scale stablecoin payments": "フィンテック企業や決済サービスプロバイダ（PSP）によるステーブルコイン決済の導入・立ち上げ・拡大を支える、シンプルなAPIと組み込みのコンプライアンス・カストディ基盤。"
+"Trading": "取引"
+"Built-in trading infrastructure that blends order book precision with AMM efficiency and gives institutions the efficiency they need, with the control they expect": "オーダーブックの精密さとAMMの効率性を融合した、組み込みの取引基盤。金融機関が求める効率性と管理性を両立します。"
+"Lending (Coming Soon)": "レンディング（提供予定）"
+"Native lending protocol enabling onchain credit origination with fixed-term, interest-accruing loans, and off-chain underwriting and risk management": "固定期間・利息付きローンによるオンチェーンでの与信と、オフチェーンでの審査・リスク管理を可能にする、ネイティブのレンディングプロトコル。"
+"The Future of Finance is Already Onchain": "次世代の金融を\u200B支えるインフラ"
+"XRPL delivers immediate value: faster, cheaper settlement with broad access and full-stack flexibility. XRPL is built for the evolving financial system.": "速くて低コストな決済を、すぐに導入できます。誰でも利用でき、用途に合わせて柔軟に開発できるため、変化し続ける金融のニーズに応えられます。"
+"Institutions": "金融機関"
+"Banks, asset managers, PSPs, and fintechs use XRPL to build financial products and DeFi solutions efficiently and with more flexibility.": "銀行、資産運用会社、PSP、フィンテック企業は、XRPLを使って金融商品やDeFiソリューションを効率的かつ柔軟に構築しています。"
+"Explore Institutional Use Cases": "金融機関向けの\u200B活用事例"
+"Image of institutions using XRPL": "XRPLを利用する金融機関のイメージ"
+"Developers": "開発者"
+"Open-source tools, SDKs in multiple languages, and a thriving global community make XRPL the ideal environment to build.": "オープンソースのツール、複数言語のSDK、活発なグローバルコミュニティが揃うXRPLは、開発に最適な環境です。"
+"Image of developers using XRPL": "XRPLを利用する開発者のイメージ"
+"Explore the Developer Hub": "Developer Hubを見る"
+"View All": "すべて見る"
+"Ondo Finance logo": "Ondo Financeのロゴ"
+"Archax logo": "Archaxのロゴ"
+"Vert logo": "Vertのロゴ"
+"Begin Your Journey": "XRPLで\u200B開発を\u200B始めよう"
+"Access the documentation you need to get started working with the XRPL.": "XRPLでの開発を始めるために必要なドキュメントが揃っています。"
+"Follow step-by-step tutorials for frequent tasks.": "よくある作業を、手順に沿ったチュートリアルで進められます。"
+home.documentation.button: "ドキュメントを見る"
+"Start Tutorials": "チュートリアルを始める"
+"Read about the XRPL's foundational concepts.": "XRPLの基本概念を学べます。"
+"Foundational Concepts": "基本概念を学ぶ"
+"Client Libraries": "クライアント\u200Bライブラリ"
+"Find tools, documentation, and sample code in": "ツール、ドキュメント、サンプルコード："
+home.list-separator: "、"
+home.client-libraries.end: " "
+", or use": "、または"
+"HTTP APIs": "HTTP\u00A0API"
+"Explore Client Libraries": "ライブラリ一覧を見る"
+"See what your peers have built on the XRPL.": "XRPLを使ったプロジェクトを紹介しています。"
+"Built on the XRPL": "開発事例を見る"
+"XRPL Learning Portal": "XRPL Learning Portal"
+"Start with the basics and then learn about": "基礎から始めて、"
+"tokenization": "トークン化"
+"trading, or how to issue stablecoins.": "取引、ステーブルコインの発行方法まで学べます。"
+"Learn Now": "学習を始める"
+"Stay Connected": "最新情報を\u200Bチェック"
+"Join our community and stay in the loop. Get the latest insights on payments, tokenization, trading, and more — straight to your inbox.": "コミュニティに参加して、最新情報を受け取りましょう。決済、トークン化、取引などに関する最新の知見をメールでお届けします。"
+"Sign Up for Newsletter": "ニュースレターに登録"
+"Image of community members working together": "協力して作業するコミュニティメンバーのイメージ"
 
 # about/index.page.tsx
 about.index.h1part1: ビジネスに衝撃を
@@ -363,7 +478,7 @@ Gaming: ゲーム
 The XRPL supports gaming at high speed given its reliable throughput, low fees, and sidechain interoperability.: 信頼性の高いスループット、低い手数料、サイドチェーンの相互運用性からXRPLは高速なゲームに最適です。
 Security: セキュリティ
 Build services and tools that help prevent and combat fraudulent activity with the XRPL.: XRPLを使った不正行為の防止や対策に役立つサービスやツールを構築します。
-Payments: ペイメント
+Payments: 決済
 Leverage the efficiency and speed of the XRP Ledger to move value all over the globe.: 高効率かつ高速なXRP Ledgerを活用して、世界中で価値を移動させます。
 CBDC: CBDC
 A private version of the XRP Ledger provides Central Banks a secure, controlled, and flexible solution to issue and manage Central Bank Issued Digital Currencies (CBDCs).: XRP Ledgerのプライベートバージョンは、中央銀行が中央銀行発行デジタル通貨（CBDC）を発行・管理するための、安全で統制のとれた柔軟なソリューションを提供します。

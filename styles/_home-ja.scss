@@ -1,0 +1,145 @@
+// Japanese typography for the home page.
+//
+// The type scale in _font.scss is tuned for Latin text. Japanese characters fill
+// more of the em box, so the same sizes look larger, and they need more line
+// height and slightly open letter spacing. The page is matched by .page-home and
+// the language by :lang(ja), so other pages and languages are not affected.
+//
+// Size ratio to body text (desktop / phone):
+//   section heading 2.6 / 1.75, card heading 1.65 / 1.4, lead 1.5 / 1.25
+
+@mixin _ja-type($mobile, $tablet, $desktop, $line-height, $letter-spacing: 0) {
+  font-size: $mobile;
+  line-height: $line-height;
+  letter-spacing: $letter-spacing;
+
+  @include media-breakpoint-up(md) {
+    font-size: $tablet;
+  }
+
+  @include media-breakpoint-up(lg) {
+    font-size: $desktop;
+  }
+}
+
+.page-home:lang(ja) {
+  // Section headings
+  .bds-section-header__heading,
+  .bds-carousel-featured__heading,
+  .bds-callout-media-banner__heading,
+  .bds-feature-two-column__title,
+  .bds-feature-single-topic__title {
+    @include _ja-type(28px, 36px, 44px, 1.35, 0.02em);
+    // The heading font has no Japanese characters, so mixed text such as
+    // "XRPLで" would show in two typefaces.
+    font-family: $font-family-sans-serif;
+    // At 500, common Japanese system fonts fall back to regular while the Latin
+    // letters turn medium, so the two would not match.
+    font-weight: 400;
+  }
+
+  // The default 392px is too narrow for the larger Japanese heading.
+  .bds-carousel-featured__heading {
+    max-width: none;
+    white-space: pre-line; // Keep the line breaks in the translation
+  }
+
+  .bds-callout-media-banner__subheading {
+    @include _ja-type(20px, 22px, 26px, 1.7, 0.03em);
+  }
+
+  // Card headings
+  .sh-lg-l {
+    @include _ja-type(22px, 24px, 28px, 1.4, 0.02em);
+  }
+
+  .bds-standard-card__headline {
+    @include _ja-type(22px, 24px, 28px, 1.4, 0.02em);
+  }
+
+  // Body text
+  .body-l,
+  .bds-feature-two-column__description {
+    @include _ja-type(16px, 16px, 17px, 1.9, 0.04em);
+  }
+
+  // Smaller than other body text, to contrast with the card headline. After
+  // .body-l, which these descriptions also have.
+  .bds-standard-card__description {
+    @include _ja-type(15px, 15px, 16px, 1.8, 0.03em);
+  }
+
+  .body-r {
+    @include _ja-type(15px, 15px, 16px, 1.5, 0.03em);
+  }
+
+  // After .body-r, which these titles also have
+  .bds-carousel-featured__feature-title {
+    @include _ja-type(18px, 20px, 22px, 1.5, 0.02em);
+  }
+
+  .label-l {
+    @include _ja-type(15px, 15px, 16px, 1.8, 0.03em);
+  }
+
+  // Japanese has no spaces, so browsers may wrap in the middle of a word. Wrap
+  // headings only at punctuation or a zero-width space (\200B) in the
+  // translation, and keep the lines close in length.
+  .bds-section-header__heading,
+  .bds-carousel-featured__heading,
+  .bds-callout-media-banner__heading,
+  .bds-feature-two-column__title,
+  .bds-feature-single-topic__title,
+  .bds-standard-card__headline {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  // Never start a line with a small kana or a long vowel mark. Browsers that
+  // support auto-phrase also wrap between phrases.
+  .bds-callout-media-banner__subheading,
+  .bds-feature-two-column__description,
+  .body-l,
+  .label-l {
+    line-break: strict;
+    word-break: auto-phrase;
+  }
+
+  // Phone spacing: keep related text close together and separate the groups.
+  @include media-breakpoint-down(md) {
+    .bds-section-header,
+    .bds-link-text-card {
+      gap: $bds-space-md; // 12px
+    }
+
+    // The default fixed height leaves the lower half of the card empty.
+    .bds-card-stat {
+      min-height: 0;
+      padding: $bds-space-lg; // 16px
+    }
+
+    .bds-carousel-featured__header {
+      margin-bottom: $bds-space-2xl; // 24px
+    }
+
+    .bds-carousel-featured__feature {
+      gap: $bds-space-xs; // 4px
+
+      &:not(:first-child) {
+        padding-top: $bds-space-2xl; // 24px
+      }
+    }
+
+    // An empty button area still adds a gap above the image.
+    .bds-carousel-featured__cta:not(:has(a, button)) {
+      display: none;
+    }
+
+    // The default minimum height pushes the heading and description apart.
+    .bds-feature-single-topic__content {
+      gap: $bds-space-lg; // 16px
+      min-height: 0;
+    }
+  }
+}
