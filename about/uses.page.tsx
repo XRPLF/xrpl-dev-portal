@@ -1,6 +1,6 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
-import { useThemeHooks } from '@redocly/theme/core/hooks';
+import { useIsMarkdownRender, useThemeHooks } from '@redocly/theme/core/hooks';
 import Button from "shared/components/Button";
 import { Link } from "shared/components/Link";
 import {
@@ -614,6 +614,7 @@ export default function Uses() {
   const theme = useThemeFromClassList(["dark", "light"]);
   const { useTranslate } = useThemeHooks();
   const { translate } = useTranslate();
+  const isMarkdownRender = useIsMarkdownRender();
   const [displayModal, setDisplayModal] = React.useState(false);
   const [currentIndex, setCurrentIndex] = React.useState(0);
   const [modalPortalTarget, setModalPortalTarget] = React.useState<HTMLElement | null>(null);
@@ -927,6 +928,15 @@ export default function Uses() {
                 </li>
               ))}
             </ul>
+            {isMarkdownRender && (
+              <ul>
+                {uses.map((use) => (
+                  <li key={use.id}>
+                    <strong>{translate(use.title)}</strong> ({use.number}): {translate(use.description)}
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
           <div
             className={`modal modal-uses ${modalData?.id} ${displayModal ? "d-block" : ""}`}

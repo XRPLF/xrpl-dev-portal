@@ -1,4 +1,4 @@
-import { useThemeHooks } from "@redocly/theme/core/hooks"
+import { useIsMarkdownRender, useThemeHooks } from "@redocly/theme/core/hooks"
 import { useRef, useState } from "react"
 import clsx from "clsx"
 import Button from "shared/components/Button"
@@ -32,6 +32,7 @@ export function TopicSection({
 }) {
   const { useTranslate } = useThemeHooks()
   const { translate } = useTranslate()
+  const isMarkdownRender = useIsMarkdownRender()
   const [expanded, setExpanded] = useState(false)
   const [chosenTab, setChosenTab] = useState<Tab>("official")
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
@@ -46,7 +47,8 @@ export function TopicSection({
   const hasTabs = section.community !== undefined && section.community.length > 0
   const tab = hasTabs ? resolveTab(chosenTab, visible.length, visibleCommunity.length) : chosenTab
   const showingCommunity = hasTabs && tab === "community"
-  const collapsible = !filtering && !showingCommunity && visible.length > COLLAPSE_THRESHOLD
+  // The Markdown copy of the page has no button to expand a topic, so it lists every tutorial.
+  const collapsible = !filtering && !showingCommunity && !isMarkdownRender && visible.length > COLLAPSE_THRESHOLD
   const capped = collapsible && !expanded
   const note = showingCommunity ? section.communityDescription : section.description
 

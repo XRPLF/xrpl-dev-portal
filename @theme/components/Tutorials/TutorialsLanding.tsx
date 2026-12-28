@@ -16,7 +16,7 @@ import {
   type TutorialMetadata,
 } from "./model"
 
-/** Tutorials landing page, rendered by the {% tutorials-landing /%} Markdoc tag. */
+/** Tutorials landing page, rendered by docs/tutorials/index.page.tsx. */
 export function TutorialsLanding() {
   const { useTranslate, usePageSharedData } = useThemeHooks()
   const { translate } = useTranslate()

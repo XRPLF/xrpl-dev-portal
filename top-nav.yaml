@@ -2,7 +2,7 @@
 #   show: true
 #   message: This is the draft Redocly version of the site!
 #   button: Cool
-#   link: https://github.com/ripple/xrpl-org-dev-portal
+#   link: https://github.com/xrplf/xrpl-dev-portal
 
 # nav:
 # Mirrors @theme/components/Navbar/constants/navigation.ts (the BDS-2026
@@ -37,7 +37,7 @@
         - page: ./docs/references/index.md
           label: API Reference
           labelTranslationKey: topnav.develop.api-reference
-        - page: ./docs/tutorials/index.md
+        - page: ./docs/tutorials/index.page.tsx
           label: Tutorials
           labelTranslationKey: topnav.develop.tutorials
         - page: ./docs/concepts/index.md

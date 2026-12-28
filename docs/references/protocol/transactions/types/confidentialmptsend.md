@@ -49,6 +49,7 @@ In addition to the [common fields][], {% code-page-name /%} transactions use the
 | `CredentialIDs`           | Array     | Vector256         | No        | An array of Credential IDs. If present, the transaction can only succeed if the sender is authorized by credentials that match these IDs. |
 | `Destination`             | String    | AccountID         | Yes       | The receiver's account. |
 | `DestinationEncryptedAmount` | String | Blob              | Yes       | A ciphertext credited to the receiver's inbox balance. |
+| `DestinationTag`          | Number    | UInt32            | No        | An arbitrary [destination tag](../../../../concepts/transactions/source-and-destination-tags.md) that identifies a hosted recipient or the reason for the transfer. Required if the `Destination` account [requires destination tags](../../../../concepts/transactions/source-and-destination-tags.md#requiring-tags). |
 | `IssuerEncryptedAmount`   | String    | Blob              | Yes       | A ciphertext used to update the issuer mirror balance. |
 | `MPTokenIssuanceID`       | String    | UInt192           | Yes       | The identifier of the MPT issuance being transferred. |
 | `SenderEncryptedAmount`   | String    | Blob              | Yes       | A ciphertext used to homomorphically debit the sender's spending balance. |
