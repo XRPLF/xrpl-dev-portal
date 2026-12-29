@@ -11,7 +11,7 @@ import re
 import sys
 
 from address import decode_address
-from xrpl_num import IssuedAmount
+from xrpl_num import IssuedAmount, XRPLNumber
 
 logger = logging.getLogger(__name__)
 logger.addHandler(logging.StreamHandler())
@@ -285,11 +285,10 @@ def issue_to_bytes(issue):
 
 def number_to_bytes(str_num):
     """
-    Serialize a Number-type field, which is a stand-alone quantity in the same
-    floating point format as a fungible token amount.
+    Serialize a Number-type field, which is a stand-alone quantity made of a
+    64-bit signed mantissa and a 32-bit signed exponent.
     """
-    amt = IssuedAmount(str_num)
-    return amt.to_bytes()
+    return XRPLNumber(str_num).to_bytes()
 
 def object_to_bytes(obj):
     """
